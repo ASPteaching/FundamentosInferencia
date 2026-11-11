@@ -15,7 +15,7 @@
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><style type="text/css">div.hanging-indent{margin-left:1.5em;text-indent:-1.5em;}</style>
-<style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
+<style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;margin-bottom:0em;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
 <link rel="stylesheet" href="blocks.css">
 <link rel="stylesheet" href="bs4-style.css">
 <meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   19.1 Ejercicio 1  Un guardabosque, que estudia los efectos de la fertilización en ciertos bosques de pinos en el sureste, está...">
@@ -81,7 +81,7 @@
 <span class="header-section-number">19.1</span> Ejercicio 1<a class="anchor" aria-label="anchor" href="#ejercicio-1-1"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [W_M 7.11]  -->
-<p>Un guardabosque, que estudia los efectos de la fertilización en ciertos bosques de pinos en el sureste, está interesado en estimar el promedio de área de la base de los pinos. Al estudiar áreas basales de pinos similares durante muchos años, descubrió que estas mediciones (en pulgadas cuadradas) están distribuidas normalmente con desviación estándar aproximaa de 4 pulgadas cuadradas.</p>
+<p>Un guardabosque, que estudia los efectos de la fertilización en ciertos bosques de pinos en el sureste, está interesado en estimar el promedio de área de la base de los pinos. Al estudiar áreas basales de pinos similares durante muchos años, descubrió que estas mediciones (en pulgadas cuadradas) están distribuidas normalmente con desviación estándar aproximada de 4 pulgadas cuadradas. Se modelizan las observaciones como independientes y se toma <span class="math inline">\(\sigma=4\)</span> para los cálculos.</p>
 <p>Encuentre la probabilidad de que la media muestral se encuentre a no más de 2 pulgadas cuadradas de la media poblacional si se muestrean <span class="math inline">\(n=9\)</span> árboles</p>
 <div id="solución-6" class="section level3" number="19.1.1">
 <h3>
@@ -120,7 +120,7 @@ P(-1.5 \leq Z \leq 1.5) = F_Z(1.5) - F_Z(-1.5)
 P(-1.5 \leq Z \leq 1.5) = 2 \cdot F_Z(1.5) - 1
 \]</span></p>
 <p>Procedemos a calcular <span class="math inline">\(F_Z(1.5)\)</span> en R.</p>
-<div class="sourceCode" id="cb350"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb354"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Cálculo de la probabilidad</span></span>
 <span><span class="va">p_upper</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="fl">1.5</span><span class="op">)</span> <span class="co"># CDF para Z = 1.5</span></span>
 <span><span class="va">p_interval</span> <span class="op">&lt;-</span> <span class="fl">2</span> <span class="op">*</span> <span class="va">p_upper</span> <span class="op">-</span> <span class="fl">1</span></span>
@@ -154,7 +154,7 @@ P(\mu - 1 \leq \bar{X} \leq \mu + 1) \geq 0.90
 <p><span class="math display">\[
 P(\mu - 1 \leq \bar{X} \leq \mu + 1) = P\left(-\frac{1}{\sigma_{\bar{X}}} \leq Z \leq \frac{1}{\sigma_{\bar{X}}}\right)
 \]</span></p>
-<p>Donde <span class="math inline">\(Z\)</span> es la variable normal “estándar”, <span class="math inline">\(N(0,1)\)</span>.. Sustituyendo <span class="math inline">\(\sigma_{\bar{X}} = \frac{4}{\sqrt{n}}\)</span>, la probabilidad se convierte en:</p>
+<p>Donde <span class="math inline">\(Z\)</span> es una variable normal estándar, <span class="math inline">\(N(0,1)\)</span>. Sustituyendo <span class="math inline">\(\sigma_{\bar{X}} = \frac{4}{\sqrt{n}}\)</span>, la probabilidad se convierte en:</p>
 <p><span class="math display">\[
 P\left(-\frac{1 \cdot \sqrt{n}}{4} \leq Z \leq \frac{1 \cdot \sqrt{n}}{4}\right) \geq 0.90
 \]</span></p>
@@ -168,15 +168,18 @@ P\left(-\frac{1 \cdot \sqrt{n}}{4} \leq Z \leq \frac{1 \cdot \sqrt{n}}{4}\right)
 n = (4z^*)^2
 \]</span></p>
 <p>Usaremos R para calcular <span class="math inline">\(z^*\)</span> y el tamaño de la muestra.</p>
-<div class="sourceCode" id="cb352"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb356"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Cálculo de z* y tamaño de muestra</span></span>
 <span><span class="va">z_star</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.95</span><span class="op">)</span> <span class="co"># Valor crítico para 90% de probabilidad centrada</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="op">(</span><span class="fl">4</span> <span class="op">*</span> <span class="va">z_star</span><span class="op">)</span><span class="op">^</span><span class="fl">2</span></span>
 <span><span class="va">z_star</span></span></code></pre></div>
 <pre><code>## [1] 1.644854</code></pre>
-<div class="sourceCode" id="cb354"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb358"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">n</span></span></code></pre></div>
 <pre><code>## [1] 43.2887</code></pre>
+<div class="sourceCode" id="cb360"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="va">n</span><span class="op">)</span> <span class="co"># Menor tamaño entero que garantiza al menos el 90%</span></span></code></pre></div>
+<pre><code>## [1] 44</code></pre>
 </div>
 <div id="resultado-1" class="section level3" number="19.2.2">
 <h3>
@@ -200,7 +203,7 @@ n = 44
 <span class="header-section-number">19.2.3</span> Interpretación del resultado<a class="anchor" aria-label="anchor" href="#interpretaci%C3%B3n-del-resultado"><i class="fas fa-link"></i></a>
 </h3>
 <p>El guardabosque debe medir al menos <strong>44 árboles</strong> para asegurarse de que la media muestral esté a no más de 1 pulgada cuadrada de la media poblacional con una probabilidad de al menos el 90%.</p>
-<p>Obervese que, intuitivamente tiene sentido: Con 9 árboles y una diferencia de 1.5 pulgadas cuadradas la probabilidad era inferior a 0.9. Si se desea una probabilidad más alta y un error inferior, razonablemente, necesitaremos una muestra mayor.</p>
+<p>Obsérvese que, intuitivamente, tiene sentido: con 9 árboles y un margen de 2 pulgadas cuadradas la probabilidad era inferior a 0.9. Si se desea una probabilidad más alta y un margen inferior, necesitaremos una muestra mayor.</p>
 </div>
 </div>
 <div id="ejercicio-3-1" class="section level2" number="19.3">
@@ -256,7 +259,7 @@ P\left(-\frac{0.5}{\sigma_{\bar{X}}} \leq Z \leq \frac{0.5}{\sigma_{\bar{X}}}\ri
 <span class="header-section-number">19.3.1.3</span> Cálculo numérico<a class="anchor" aria-label="anchor" href="#c%C3%A1lculo-num%C3%A9rico"><i class="fas fa-link"></i></a>
 </h4>
 <p>A continuación, calculamos <span class="math inline">\(\sigma_{\bar{X}}\)</span> y la probabilidad utilizando R.</p>
-<div class="sourceCode" id="cb356"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb362"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Parámetros</span></span>
 <span><span class="va">sigma2</span> <span class="op">&lt;-</span> <span class="fl">0.4</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">10</span></span>
@@ -301,9 +304,9 @@ P(|\bar{X} - \mu| \leq 0.5) = 0.9875807
 </h3>
 <p>En este caso, se desea determinar el tamaño muestral <span class="math inline">\(n\)</span> necesario para que la media muestral <span class="math inline">\(\bar{X}\)</span> difiera de la media poblacional <span class="math inline">\(\mu\)</span> en no más de 0.5 con una probabilidad de al menos 0.95, es decir:</p>
 <p><span class="math display">\[
-P(|\bar{X} - \mu| \leq 0.5) = 0.95
+P(|\bar{X} - \mu| \leq 0.5) \geq 0.95
 \]</span>
-que, es la misma pregunta que la del ejercicio anterior.</p>
+El ejercicio anterior fijaba el tamaño y pedía la probabilidad; aquí fijamos la probabilidad mínima y buscamos el menor tamaño entero.</p>
 <div id="condición-para-la-probabilidad" class="section level4" number="19.4.1.1">
 <h4>
 <span class="header-section-number">19.4.1.1</span> Condición para la probabilidad<a class="anchor" aria-label="anchor" href="#condici%C3%B3n-para-la-probabilidad"><i class="fas fa-link"></i></a>
@@ -311,7 +314,7 @@ que, es la misma pregunta que la del ejercicio anterior.</p>
 <p>Dado que la distancia es la misma (0.5) la única forma de que cambie la probabilidad es que se modifique el valor de <span class="math inline">\(\sigma_{\bar{X}}\)</span>, lo que sólo es posible cambiando el valor de <span class="math inline">\(n\)</span>.</p>
 <p>Es decir, nos preguntan para que valor de <span class="math inline">\(n\)</span> se verificará que:</p>
 <p><span class="math display">\[
-P\left(-\frac{0.5}{\sigma_{\bar{X}}} \leq Z \leq \frac{0.5}{\sigma_{\bar{X}}}\right) = \\ = P\left(-\frac{0.5}{\sigma\sqrt{n}} \leq Z \leq \frac{0.5}{\sigma/\sqrt{n}}\right)  = 0.95
+P\left(-\frac{0.5\sqrt{n}}{\sigma} \leq Z \leq \frac{0.5\sqrt{n}}{\sigma}\right) \geq 0.95
 \]</span></p>
 <p>Dado que <span class="math inline">\(Z\)</span> sigue una distribución normal estándar, la probabilidad acumulada de 0.95 implica que los límites se encuentran en los percentiles 2.5% y 97.5%. Esto se traduce en un valor crítico de:</p>
 <p><span class="math display">\[
@@ -340,10 +343,10 @@ n = \frac{\sigma^2 z^2}{0.5^2}
 <span class="header-section-number">19.4.1.3</span> Sustitución de valores conocidos<a class="anchor" aria-label="anchor" href="#sustituci%C3%B3n-de-valores-conocidos"><i class="fas fa-link"></i></a>
 </h4>
 <p>Utilizamos <span class="math inline">\(\sigma^2 = 0.4\)</span> y <span class="math inline">\(z = 1.96\)</span>. Realizamos los cálculos en R para obtener el tamaño muestral mínimo.</p>
-<div class="sourceCode" id="cb358"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb364"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Parámetros</span></span>
 <span><span class="va">sigma2</span> <span class="op">&lt;-</span> <span class="fl">0.4</span></span>
-<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fl">1.96</span></span>
+<span><span class="va">z</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span></span>
 <span><span class="va">threshold</span> <span class="op">&lt;-</span> <span class="fl">0.5</span></span>
 <span></span>
 <span><span class="co"># Cálculo de n</span></span>
@@ -363,7 +366,7 @@ n = \frac{\sigma^2 z^2}{0.5^2}
 <h2>
 <span class="header-section-number">19.5</span> Ejercicio 6<a class="anchor" aria-label="anchor" href="#ejercicio-6-1"><i class="fas fa-link"></i></a>
 </h2>
-<p>Suponga que <span class="math inline">\(X_{1}, X_{2}, \ldots, X_{m}\)</span> y <span class="math inline">\(Y_{1}, Y_{2}, \ldots, Y_{n}\)</span> son muestras aleatorias independientes, con las variables <span class="math inline">\(X_{i}\)</span> distribuidas normalmente con media <span class="math inline">\(\mu_{1} \mathrm{y}\)</span> varianza <span class="math inline">\(\sigma_{1}^{2} \mathrm{y}\)</span> las variables <span class="math inline">\(Y_{i}\)</span> distribuidas normalmente con media <span class="math inline">\(\mu_{2}\)</span> y varianza <span class="math inline">\(\sigma_{2}^{2}\)</span>. La diferencia entre las medias muestrales, <span class="math inline">\(\bar{X}-\bar{Y}\)</span>, es entonces una combinación lineal de <span class="math inline">\(m+n\)</span> variables aleatorias distribuidas normalmente y, por el las propiedades de las distribuciones normales, tiene una distribución normal.</p>
+<p>Suponga que <span class="math inline">\(X_{1}, X_{2}, \ldots, X_{m}\)</span> y <span class="math inline">\(Y_{1}, Y_{2}, \ldots, Y_{n}\)</span> son muestras aleatorias independientes, con las variables <span class="math inline">\(X_{i}\)</span> distribuidas normalmente con media <span class="math inline">\(\mu_{1}\)</span> y varianza <span class="math inline">\(\sigma_{1}^{2}\)</span> y las variables <span class="math inline">\(Y_{i}\)</span> distribuidas normalmente con media <span class="math inline">\(\mu_{2}\)</span> y varianza <span class="math inline">\(\sigma_{2}^{2}\)</span>. La diferencia entre las medias muestrales, <span class="math inline">\(\bar{X}-\bar{Y}\)</span>, es entonces una combinación lineal de <span class="math inline">\(m+n\)</span> variables normales independientes y, por las propiedades de las distribuciones normales, tiene una distribución normal.</p>
 <ol style="list-style-type: lower-alpha">
 <li>Encuentre <span class="math inline">\(E(\bar{X}-\bar{Y})\)</span>.</li>
 <li>Encuentre <span class="math inline">\(V(\bar{X}-\bar{Y})\)</span>.</li>
@@ -396,7 +399,7 @@ E(\bar{X} - \bar{Y}) = \mu_1 - \mu_2
 <span class="header-section-number">19.5.1.2</span> <span class="math inline">\(V(\bar{X} - \bar{Y})\)</span><a class="anchor" aria-label="anchor" href="#vbarx---bary"><i class="fas fa-link"></i></a>
 </h4>
 <p>La varianza de la suma o la resta de dos variables aleatorias independientes es la suma de sus respectivas varianzas.</p>
-<p>Si <span class="math inline">\(X\)</span> e <span class="math inline">\(Y\)</span> son independientes entonces también lo son <span class="math inline">\(\bar{X}\)</span> y <span class="math inline">\(\bar{Y}\)</span> <em>(piense como lo justificaría!)</em> por lo que se tendré:</p>
+<p>Si las dos muestras son independientes, también lo son sus funciones <span class="math inline">\(\bar{X}\)</span> y <span class="math inline">\(\bar{Y}\)</span>, por lo que se tendrá:</p>
 <p><span class="math display">\[
 V(\bar{X} - \bar{Y}) = V(\bar{X}) + V(\bar{Y})
 \]</span></p>
@@ -425,13 +428,13 @@ P\left(-1 \leq \bar{X} - \bar{Y} - (\mu_1 - \mu_2) \leq 1\right) = 0.95
 <p><span class="math display">\[
 P\left(-\frac{1}{\sigma_{\bar{X} - \bar{Y}}} \leq Z \leq \frac{1}{\sigma_{\bar{X} - \bar{Y}}}\right) = 0.95
 \]</span></p>
-<p>Sabemos que para una distribución normal estándar, un intervalo de probabilidad de 0.95 corresponde a <span class="math inline">\(z_{0.95} = 1.96\)</span>. Por tanto, tenemos:</p>
+<p>Sabemos que para una distribución normal estándar, un intervalo central de probabilidad 0.95 corresponde a <span class="math inline">\(z_{0.975} \approx 1.96\)</span>. Para resolver la ecuación del tamaño antes de redondear, tenemos:</p>
 <p><span class="math display">\[
-\frac{1}{\sigma_{\bar{X} - \bar{Y}}} = z_{0.95} \quad \text{o bien} \quad \sigma_{\bar{X} - \bar{Y}} = \frac{1}{z_{0.95}}
+\frac{1}{\sigma_{\bar{X} - \bar{Y}}} = z_{0.975} \quad \text{o bien} \quad \sigma_{\bar{X} - \bar{Y}} = \frac{1}{z_{0.975}}
 \]</span></p>
 <p>Sustituyendo <span class="math inline">\(\sigma_{\bar{X} - \bar{Y}}\)</span> con su expresión:</p>
 <p><span class="math display">\[
-\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}} = \frac{1}{z_{0.95}}
+\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}} = \frac{1}{z_{0.975}}
 \]</span></p>
 <p>Con <span class="math inline">\(n = m\)</span> y los valores dados <span class="math inline">\(\sigma_1^2 = 2\)</span> y <span class="math inline">\(\sigma_2^2 = 2.5\)</span>, la ecuación se convierte en:</p>
 <p><span class="math display">\[
@@ -450,7 +453,7 @@ P\left(-\frac{1}{\sigma_{\bar{X} - \bar{Y}}} \leq Z \leq \frac{1}{\sigma_{\bar{X
 n = \frac{4.5 \cdot 1.96^2}{1}
 \]</span></p>
 <p>Realizamos el cálculo en R para obtener el tamaño muestral mínimo.</p>
-<div class="sourceCode" id="cb360"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb366"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Parámetros</span></span>
 <span><span class="va">sigma1_sq</span> <span class="op">&lt;-</span> <span class="fl">2</span></span>
 <span><span class="va">sigma2_sq</span> <span class="op">&lt;-</span> <span class="fl">2.5</span></span>
@@ -499,12 +502,12 @@ n = 18
 <h4>
 <span class="header-section-number">19.7.1.1</span> Aproximación de la desviación estándar poblacional<a class="anchor" aria-label="anchor" href="#aproximaci%C3%B3n-de-la-desviaci%C3%B3n-est%C3%A1ndar-poblacional"><i class="fas fa-link"></i></a>
 </h4>
-<p>La desviación estándar aproximada <span class="math inline">\(\sigma\)</span> de una distribución es proporcional al rango dividido por 4.</p>
+<p>La regla <span class="math inline">\(\sigma\approx\text{rango}/4\)</span> es una orientación para distribuciones aproximadamente simétricas en las que el intervalo indicado cubre aproximadamente cuatro desviaciones estándar. No se deduce de conocer solamente los límites 5 y 8 ni es una identidad válida para cualquier distribución.</p>
 <p>Dado que los valores de pH se encuentran típicamente entre 5 y 8, estimamos:</p>
 <p><span class="math display">\[
 \sigma \approx \frac{\text{rango}}{4} = \frac{8 - 5}{4} = 0.75
 \]</span></p>
-<p>La media muestral <span class="math inline">\(\bar{X}\)</span> se distribuye normalmente con:</p>
+<p>Suponiendo observaciones independientes y usando el TCL, aproximamos la distribución de la media muestral <span class="math inline">\(\bar{X}\)</span> por una normal con:</p>
 <ul>
 <li>Media: <span class="math inline">\(\mu\)</span>
 </li>
@@ -536,7 +539,7 @@ P\left(-\frac{0.2}{\sigma_{\bar{X}}} \leq Z \leq \frac{0.2}{\sigma_{\bar{X}}}\ri
 <h4>
 <span class="header-section-number">19.7.1.3</span> Cálculo numérico en R<a class="anchor" aria-label="anchor" href="#c%C3%A1lculo-num%C3%A9rico-en-r"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb362"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb368"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Parámetros</span></span>
 <span><span class="va">sigma</span> <span class="op">&lt;-</span> <span class="fl">0.75</span></span>
 <span><span class="va">n</span> <span class="op">&lt;-</span> <span class="fl">40</span></span>
@@ -570,7 +573,7 @@ P(|\bar{X} - \mu| \leq 0.2) \approx 0.9083097
 <span class="header-section-number">19.8</span> Ejercicio 9<a class="anchor" aria-label="anchor" href="#ejercicio-9"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [W-M 7.68] -->
-<p>En 1998, el estado de Florida resultó afectado por cuatro huracanes de gran intensidad. En 2005 un estudio indicó que en 2004, <span class="math inline">\(48 \%\)</span> de las familias en Florida no tenían planes para escapar de un huracán que se aproximaba.</p>
+<p>Un estudio sobre preparación ante huracanes indicó que en 2004 el <span class="math inline">\(48\%\)</span> de las familias en Florida no tenían planes para escapar de un huracán que se aproximaba.</p>
 <p>Suponga que una muestra aleatoria reciente de 50 familias se seleccionó en Gainesville y que los miembros de 29 de las familias indicaron que tenían un plan de escape en caso de huracán.</p>
 <ol style="list-style-type: lower-alpha">
 <li><p>Si los porcentajes estatales de 2004 todavía fueran válidos para las familias recientes de Gainesville. Use R para calcular las probabilidades siguiendo una distribución binomial y también una aproximación Normal a la Binomial para determinar los valores exacto y aproximado de la probabilidad que 29 o más de las familias muestreadas tengan un plan de escape para el huracán.</p></li>
@@ -604,7 +607,7 @@ E(\hat{p}_1 - \hat{p}_2) = p_1 - p_2
 V(\hat{p}_1 - \hat{p}_2) = \frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}
 \]</span></p></li>
 </ul>
-<p>Dado que las muestras son grandes, el TCL nos permite aproximar la distribución de <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> por una distribución normal con:</p>
+<p>Suponiendo independencia dentro de cada muestra y entre ambos lagos, usamos el TCL para aproximar la distribución de <span class="math inline">\(\hat{p}_1 - \hat{p}_2\)</span> por una normal. En el lago A solo se esperan 5 presencias: la aproximación puede ser poco precisa y no debe justificarse únicamente por tener 50 observaciones. Sus parámetros son:</p>
 <ul>
 <li>Media: <span class="math inline">\(p_1 - p_2\)</span>
 </li>
@@ -645,7 +648,7 @@ P\left(-\frac{0.1}{\sigma_{\hat{p}_1 - \hat{p}_2}} \leq Z \leq \frac{0.1}{\sigma
 </li>
 </ul>
 <p>Calculamos la varianza y la probabilidad asociada en R:</p>
-<div class="sourceCode" id="cb364"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb370"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Parámetros</span></span>
 <span><span class="va">p1</span> <span class="op">&lt;-</span> <span class="fl">0.1</span></span>
 <span><span class="va">p2</span> <span class="op">&lt;-</span> <span class="fl">0.2</span></span>
@@ -720,7 +723,7 @@ P\left(-\frac{0.1}{\sigma_{\hat{p}_1 - \hat{p}_2}} \leq Z \leq \frac{0.1}{\sigma
 </div>
 </div>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-10-19.</p></div>
+<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-11-11.</p></div>
 <div class="col-12 col-md-6 mt-3"><p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p></div>
 </div></div></footer><script>(function(){var script=document.createElement("script");script.type="text/javascript";var src="true";if(src===""||src==="true")src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";if(location.protocol!=="file:")if(/^https?:/.test(src))src=src.replace(/^https?:/,'');script.src=src;document.getElementsByTagName("head")[0].appendChild(script);})();</script><script type="text/x-mathjax-config">const popovers=document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');for(let popover of popovers){const div=document.createElement('div');div.setAttribute('style','position:absolute;top:0,left:0;width:0,height:0,overflow:hidden;visibility:hidden;');div.innerHTML=popover.getAttribute('data-content');var has_math=div.querySelector("span.math");if(has_math){document.body.appendChild(div);MathJax.Hub.Queue(["Typeset",MathJax.Hub,div]);MathJax.Hub.Queue(function(){popover.setAttribute('data-content',div.innerHTML);document.body.removeChild(div)})}}</script>
 </body>

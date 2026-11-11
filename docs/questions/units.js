@@ -18,5 +18,20 @@ window.questionData = { units: [
     "id": 4,
     "title": "Vectores aleatorios",
     "file": "unit4.js"
+  },
+  {
+    "id": 5,
+    "title": "Grandes muestras",
+    "file": "unit5.js"
+  },
+  {
+    "id": 6,
+    "title": "Introducción a la inferencia y al muestreo",
+    "file": "unit6.js"
+  },
+  {
+    "id": 7,
+    "title": "Estimación puntual",
+    "file": "unit7.js"
   }
 ], banks: {} };

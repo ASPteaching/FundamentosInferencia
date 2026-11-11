@@ -2,15 +2,28 @@
 
 # Estimación puntual
 
+::::{.pedagogical-box .key}
+
+**Guía de lectura.** En una primera lectura, conviene entender qué se estima, cómo se interpreta el sesgo y el error cuadrático medio, qué significa consistencia y cómo se obtienen estimadores por momentos y máxima verosimilitud. Los ejemplos conectan cada criterio con un cálculo concreto.
+
+La información de Fisher, Cramér–Rao y la suficiencia aportan una segunda capa de comprensión. Conservamos sus resultados y ejemplos; las demostraciones señaladas como opcionales permiten profundizar después, sin interrumpir esa primera lectura. No se presupone que una fórmula deba memorizarse sin entender sus condiciones.
+
+::::
+
 ## El problema de la estimación puntual
 
 Informalmente, la estimación de parámetros consiste en buscar aproximaciones a los valores de estos, calculables a partir de una muestra, que sean lo más precisas posible. El problema, claro, es que para medir cuán precisas son estas aproximaciones sería necesario conocer los valores de los parámetros y, como estos son siempre desconocidos, debemos basarnos en el uso de estimadores con buenas propiedades que, en algún sentido, nos garanticen esa proximidad.
 Más formalmente podemos plantear el problema de la siguiente manera:
 Sea $X$ una v.a. con distribución $F_{\theta}$ donde $\theta=\left(\theta_{1}, \ldots, \theta_{k}\right) \in \Theta \subset \mathbb{R}^{k}$ y sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra de $n$ v.a. de $X$. El problema de la estimación puntual consiste en obtener alguna aproximación de $\theta$ en base a la información disponible en la muestra mediante un estimador de $\theta$ que definimos a continuación.
-Definició 2.1 Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X$ con distribución $F_{\theta}$ donde $\theta \in \Theta \subset \mathbb{R}^{k}$. Un estadístico $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ se denomina un estimador puntual de $\theta$ si $T$ es una función definida en el espacio muestral y cuyos valores pertenecen al mismo espacio paramétrico $\Theta$ que los parámetros."
+**Definición 7.1.** Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X$ con distribución $F_{\theta}$ donde $\theta \in \Theta \subset \mathbb{R}^{k}$. Un estadístico $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ se denomina un estimador puntual de $\theta$ si es una función de los datos, sin parámetros desconocidos, que se utiliza para aproximar $\theta$. Su valor observado es la estimación. El espacio de valores permitidos para las estimaciones puede incluir valores de frontera o ser más amplio que $\Theta$; si se impone que coincida con $\Theta$, deben comprobarse esas restricciones. Así se distinguen los estimadores generales de los restringidos, como en U6.
 
 
-Ejemplo 2.1.1 Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de una v.a. de Poisson $X \sim P(\lambda)$. Para estimar $\lambda$ podemos utilizar:
+::::{.ejemplo}
+
+**Ejemplo 7.1.1.**
+\nopagebreak[4]
+
+Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de una v.a. de Poisson $X \sim P(\lambda)$. Para estimar $\lambda$ podemos utilizar:
 
 $$
 \begin{aligned}
@@ -28,7 +41,15 @@ T_{4} & =X_{i}
 \end{aligned}
 $$
 
-Ejemplo 2.1.2 Sea $X_{1}, X_{2}, \ldots, X_{n}$ una m.a.s. de $X \sim B(1, p)$, con $p$ desconocido. Podemos estimar p de las siguientes maneras:
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.1.2.**
+\nopagebreak[4]
+
+Sea $X_{1}, X_{2}, \ldots, X_{n}$ una m.a.s. de $X \sim B(1, p)$, con $p$ desconocido. Podemos estimar p de las siguientes maneras:
 
 $$
 \begin{aligned}
@@ -41,33 +62,36 @@ $$
 En cada caso resulta claro que algunos estimadores no son muy razonables mientras que la decisión entre los otros no está necesariamente clara. Básicamente debemos ocuparnos de dos problemas:
 
 - Dado un modelo estadístico $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$, ¿cómo podemos obtener estimadores de $\theta$ que tengan "buenas" propiedades?
-- Dado varios estimadores para un mismo parámetro ¿cómo podemos escoger el mejor en base a algún criterio?
+- Dados varios estimadores para un mismo parámetro ¿cómo podemos escoger el mejor en base a algún criterio?
 
 Para poder alcanzar estos dos objetivos empezaremos por estudiar las propiedades de los estimadores, así como las medidas de optimalidad que podremos utilizar para decidir entre varios estimadores.
 De entrada nos restringiremos al caso en que $\Theta \subseteq \mathbb{R}$ o en que queremos aproximar alguna función $g(\theta)$ de los parámetros donde $g$ es del tipo $g: \Theta \rightarrow$ $\mathbb{R}$.
+
+
+::::
 
 ### Criterios de optimalidad de estimadores. El Riesgo
 
 Una forma de poder comparar entre diversos estimadores consiste en definir una función de pérdida que nos permita cuantificar de alguna manera la pérdida, o coste asociado, al estimar el valor real del parámetro, es decir, $\theta$, mediante la aproximación que proporciona un estimador, es decir, $t$.
 
-Definició 2.2 Una función de pérdida es una aplicación
+**Definición 7.2.** Una función de pérdida es una aplicación
 
 $$
 \begin{aligned}
-L: & \Theta \times \Theta \rightarrow \mathbb{R} \\
+L: & \Theta \times \mathcal A \rightarrow [0,\infty) \\
 & (\theta, t) \rightarrow L(\theta, t)
 \end{aligned}
 $$
 
-La función de pérdida cuantifica el coste asociado a la desviación entre un estimador $t$ y el valor verdadero del parámetro $\theta$. 
+La función de pérdida cuantifica el coste asociado a la desviación entre una estimación $t$ y el valor verdadero del parámetro $\theta$. 
 
-Para ser válida, debe cumplir los siguientes criterios: (a), (b), (c):
+Aquí $\mathcal A$ es el espacio de estimaciones permitidas. Las pérdidas que usaremos son no negativas y se anulan al acertar el parámetro. Para pérdidas que dependen de la distancia al parámetro, consideraremos también la monotonía (c); esta última no es una exigencia universal para cualquier función de pérdida:
 
-a) $L(\theta, t) \geq 0, \quad \forall \theta, t \in \Theta$
+a) $L(\theta, t) \geq 0, \quad \forall \theta\in\Theta,\ t\in\mathcal A$
 b) $L(\theta, t)=0$, si $\theta=t$
 c) $L(\theta, t) \leq L\left(\theta, t^{\prime}\right)$, si $d(\theta, t) \leq d\left(\theta, t^{\prime}\right)$ donde $d$ es una distancia en $\Theta$.
 
-Por ejemplo, son funciones de pérdida:
+Por ejemplo, son funciones de pérdida las siguientes (las relativas $L_3$ y $L_4$ requieren $\theta\ne0$):
 
 $$
 \begin{gathered}
@@ -80,7 +104,7 @@ $$
 
 <!-- Los valores que toma la función de pérdida dependen de los valores del estimador y de los del parámetro. Para una muestra dada podemos conocer el valor que toma el estimador, pero no el valor del parámetro. Una posibilidad que nos permitirá comparar los posibles estimadores, para un valor dado del parámetro, consiste en promediar los diferentes valores de $L(\theta, t)$ sobre todos los posibles valores de $T$. A este promedio lo llamamos el riesgo del estimador $T$ asociado a cada valor posible $\theta$ del parámetro y lo escribimos $R_{T}(\theta)$. -->
 
-<!-- Definició 2.3 Sea $H_{\theta}(t)$ la distribución en el muestreo de T, es decir -->
+<!-- Definición 2.3 Sea $H_{\theta}(t)$ la distribución en el muestreo de T, es decir -->
 
 <!-- $$ -->
 <!-- T\left(X_{1}, X_{2}, \ldots, X_{n}\right) \sim H_{\theta}(t)=P_{\theta}(T \leq t) -->
@@ -97,7 +121,7 @@ $$
 <!-- $$ -->
 
 <!-- El riesgo permite comparar dos estimadores. -->
-<!-- Definició 2.4 Diremos que un estimador $T_{1}$ es preferible a otro $T_{2}$ si: -->
+<!-- Definición 2.4 Diremos que un estimador $T_{1}$ es preferible a otro $T_{2}$ si: -->
 
 <!-- $$ -->
 <!-- \begin{aligned} -->
@@ -174,6 +198,14 @@ $$
 
 <!-- El ejemplo anterior es atípico, pues un solo estimador minimiza el riesgo para todos los valores de $\theta$, ya que el riesgo obtenido no depende de $\theta$. A menudo nos encontraremos con que los estimadores no son comparables, ya que el riesgo de uno es inferior al del otro para algunos valores del parámetro, mientras que la situación se invierte para otros valores. Esto hace que este criterio sea limitado, en el sentido de que no es un criterio generalmente bueno para encontrar un estimador óptimo sino para hacer una comparación puntual entre dos estimadores. -->
 
+El **riesgo** promedia la pérdida sobre todas las muestras posibles, manteniendo fijo el parámetro:
+
+$$
+R_T(\theta)=E_\theta[L(\theta,T)].
+$$
+
+Así podemos comparar procedimientos, no solo dos estimaciones aisladas. Un riesgo menor para un valor de $\theta$ no implica que sea menor para todos los valores posibles.
+
 ### El error cuadrático medio
 
 Una de las funciones de pérdida más usuales es la función de pérdida cuadrática $L_{2}(\theta, t)=(\theta-t)^{2}$. Uno de los motivos de su uso es que el riesgo asociado a esta función de pérdida $E_{\theta}\left[(\theta-T)^{2}\right]$, que llamamos error cuadrático medio $E Q M_{T}$, representa una medida de la variabilidad del estimador $T$ en torno a $\theta$ semejante a la medida de dispersión en torno a la media que representa la varianza.
@@ -199,11 +231,16 @@ $$
 b_{\theta}(T)=E_{\theta}(T)-\theta
 $$
 
-Definició 2.5 El error cuadrático medio $E Q M_{T}(\theta)$, o simplemente $E Q M$, de un estimador $T$ para estimar el parámetro $\theta$ es la suma de su varianza más el cuadrado de la diferencia entre su valor medio y el verdadero valor del parámetro, que llamamos sesgo.
+**Definición 7.3.** El error cuadrático medio $E Q M_{T}(\theta)$, o simplemente $E Q M$, de un estimador $T$ para estimar el parámetro $\theta$ es la suma de su varianza más el cuadrado de la diferencia entre su valor medio y el verdadero valor del parámetro, que llamamos sesgo.
 
 Si en la búsqueda de estimadores de mínimo riesgo nos basamos en la función de pérdida cuadrática, parece que los estimadores más deseables deberían ser aquellos en los que la varianza y el sesgo sean lo más pequeños posibles. Idealmente, quisiéramos reducir ambas cantidades a la vez. En la práctica, sin embargo, observamos que, en general, no suele ser posible reducir simultáneamente la varianza y el sesgo. Además, incluso si fuera práctico calcular el $E Q M$ para cada estimador, encontraríamos que, para la mayoría de las familias de probabilidad $P_{\theta}$, no existiría ningún estimador que minimizase el $E Q M$ para todos los valores de $\theta$. Es decir, que un estimador puede tener un $E Q M$ mínimo para algunos valores de $\theta$, mientras que otro lo tendrá en otros valores de $\theta$.
 
-Ejemplo 2.1.4 Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X \sim$ $N(\mu, \sigma)$, donde suponemos $\sigma$ conocida, y sean
+::::{.ejemplo}
+
+**Ejemplo 7.1.3.**
+\nopagebreak[4]
+
+Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X \sim$ $N(\mu, \sigma^2)$, donde suponemos $\sigma$ conocida, y sean
 
 $$
 T_{1}=\bar{X} \quad T_{2}=\frac{\sum_{i=1}^{n} X_{i}}{n+1}
@@ -227,27 +264,46 @@ $$
 \end{aligned}
 $$
 
-que son respectivamente una recta y una parábola. De manera que para algunos valores de $\mu$ tenemos que $E Q M_{\mu}\left(T_{1}\right)<E Q M_{\mu}\left(T_{2}\right)$ y para otros, al revés. La figura 2.1 muestra esta diferencia.
+que son respectivamente una recta y una parábola. De manera que para algunos valores de $\mu$ tenemos que $E Q M_{\mu}\left(T_{1}\right)<E Q M_{\mu}\left(T_{2}\right)$ y para otros, al revés. La figura \@ref(fig:u7-riesgo) muestra esta diferencia para $n=5$ y $\sigma=1$.
 
-Ejemplo 2.1.5 Un ejemplo trivial bastante interesante es el siguiente. Para estimar un parámetro $\theta$, el estimador que consiste en un valor fijo $\theta_{0}$, tiene riesgo 0 en $\theta=\theta_{0}$. Sin embargo, el riesgo aumenta considerablemente al alejarnos del valor real de $\theta$. Por lo tanto, no resulta un estimador razonable, aunque su riesgo pueda ser mínimo para algún (único) valor de $\theta$.
 
-Figura 2.1: Comparación del riesgo de dos estimadores
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.1.4.**
+\nopagebreak[4]
+
+Un ejemplo trivial bastante interesante es el siguiente. Para estimar un parámetro $\theta$, el estimador que consiste en un valor fijo $\theta_{0}$, tiene riesgo 0 en $\theta=\theta_{0}$. Sin embargo, el riesgo aumenta considerablemente al alejarnos del valor real de $\theta$. Por lo tanto, no resulta un estimador razonable, aunque su riesgo pueda ser mínimo para algún (único) valor de $\theta$.
+
+```{r u7-riesgo, echo=knitr::is_html_output(), fig.pos="H", fig.width=6.5, fig.height=4, out.width="95%", fig.align="center", fig.cap="Error cuadrático medio de la media y de su versión contraída, con n=5 y sigma=1.", fig.alt="La media tiene riesgo constante 0.2; la versión contraída tiene menor riesgo cerca de cero y mayor riesgo para medias alejadas."}
+u7_mu <- seq(-3,3,length.out=301)
+u7_risk <- data.frame(mu=rep(u7_mu,2),
+  EQM=c(rep(1/5,length(u7_mu)),(5+u7_mu^2)/36),
+  Estimador=rep(c("Media", "Suma / (n+1)"),each=length(u7_mu)))
+ggplot2::ggplot(u7_risk,ggplot2::aes(mu,EQM,colour=Estimador)) +
+  ggplot2::geom_line(linewidth=.8) + ggplot2::theme_minimal() +
+  ggplot2::labs(x="Media poblacional",y="Error cuadratico medio")
+```
 
 Los ejemplos anteriores nos muestran que los criterios de preferencia entre estimadores basados en el riesgo o en el $E Q M$ no son de gran utilidad general ya que muchos estimadores pueden ser incomparables. Ante este hecho nos planteamos si es posible completar el criterio de minimizar el riesgo mediante alguna propiedad o criterio adicional. Las posibles soluciones obtenidas a esta cuestión siguen dos vías:
 
 1. Restringir la clase de estimadores considerados a aquellos que cumplan alguna propiedad adicional de interés, eliminando estimadores indeseables para que el criterio de minimizar el riesgo permita seleccionar uno preferible a los demás. Este criterio lleva a considerar las propiedades deseables de los estimadores como falta de sesgo, consistencia, eficiencia y analizar cómo combinarlas con el criterio de mínimo riesgo. Este proceso culmina con el estudio de los Estimadores Sin Sesgo Uniformemente de Mínima Varianza (ESUMV).
 2. Reforzar el criterio de preferencia de estimadores mediante la reducción de toda la función de riesgo $R_{T}(\theta)$ a un único valor representativo que permita ordenar linealmente todos los estimadores. Este criterio nos lleva a los Estimadores Bayes y a los Estimadores Minimax.
 
+
+::::
+
 ## Estudio de las propiedades deseables de los estimadores
 
 ### El sesgo
 
-Supongamos que tenemos un modelo estadístico $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ y un estimador $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ de una función medible $g(\theta)$ del parámetro. Una forma razonable de valorar qué tan próximos son los valores de $T$ a los de $g(\theta)$ es ver si, en promedio, los valores de $T$ coinciden con el valor medio de $g(\theta)$.
+Supongamos que tenemos un modelo estadístico $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ y un estimador $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ de una función medible $g(\theta)$ del parámetro. Una forma razonable de valorar qué tan próximos son los valores de $T$ a los de $g(\theta)$ es ver si, en promedio, los valores de $T$ coinciden con el valor fijo de $g(\theta)$.
 
-Definició 2.6 Bajo las condiciones mencionadas, si $E_{\theta}(T)$ es la esperanza de $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ y $g(\theta)$ es una función del parámetro (en particular la identidad), la diferencia
+**Definición 7.4.** Bajo las condiciones mencionadas, si $E_{\theta}(T)$ es la esperanza de $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ y $g(\theta)$ es una función del parámetro (en particular la identidad), la diferencia
 
 $$
-b_{T}(\theta)=b_{T}(\theta)=E_{\theta}(T)-g(\theta)
+b_{T}(\theta)=E_{\theta}(T)-g(\theta)
 $$
 
 se denomina sesgo del estimador $T$ para estimar $g(\theta)$. Si el sesgo es nulo, es decir, si:
@@ -256,8 +312,13 @@ $$
 E_{\theta}(T)=g(\theta), \quad \forall \theta \in \Theta
 $$
 
-diremos que $T$ es un estimador insesgado de $g(\theta)$.
-Ejemplo 2.2.1 Los dos ejemplos más conocidos son el de la media y la varianza muestrales.
+diremos que $T$ es un estimador insesgado de $g(\theta)$. Para hablar de sesgo se supone $E_\theta(|T|)<\infty$; para descomponer el EQM, segundo momento finito.
+::::{.ejemplo}
+
+**Ejemplo 7.2.1.**
+\nopagebreak[4]
+
+Los dos ejemplos más conocidos son el de la media y la varianza muestrales.
 
 - La media muestral es un estimador insesgado de $\mu$.
 - La varianza muestral es un estimador con sesgo de la varianza poblacional. En concreto, su sesgo vale:
@@ -268,8 +329,16 @@ $$
 
 El uso de estimadores insesgados es conveniente en muestras de tamaño grande. En estas, $\operatorname{var}_{\theta}(T)$ es a menudo pequeña y entonces, como $E_{\theta}(T)=$ $g(\theta)+b_{T}(\theta)$, es muy probable obtener estimaciones centradas en este valor en lugar de en el entorno de $g(\theta)$.
 
-Ejemplo 2.2.2 Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X \sim$ $U(0, \theta)$. Tomemos $T=\max \left\{X_{1}, X_{2}, \ldots, X_{n}\right\}$ como el estimador del máximo de la distribución. Obviamente podemos decir que $T<\theta$ y, por lo tanto,
-la estimación siempre está sesgada. Como hemos visto en el ejemplo ??, la distribución en el muestreo de $T$ es
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.2.2.**
+\nopagebreak[4]
+
+Sea $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X \sim$ $U(0, \theta)$. Tomemos $T=\max \left\{X_{1}, X_{2}, \ldots, X_{n}\right\}$ como el estimador del máximo de la distribución. Obviamente podemos decir que $T<\theta$ y, por lo tanto,
+el estimador subestima el extremo poblacional. Su distribución en el muestreo se obtiene por independencia:
 
 $$
 H_{\theta}(t)=P_{\theta}[T \leq t]=\left(\frac{t}{\theta}\right)^{n}
@@ -278,10 +347,10 @@ $$
 y su función de densidad es
 
 $$
-f_{\theta}(\theta)=H_{\theta}^{\prime}(\theta)=\frac{n}{\theta}\left(\frac{t}{\theta}\right)^{n-1}
+f_{T,\theta}(t)=H_{\theta}^{\prime}(t)=\frac{n}{\theta}\left(\frac{t}{\theta}\right)^{n-1}
 $$
 
-Su esperanza (ver ejemplo ??) vale
+Para $0<t<\theta$, la densidad anterior permite calcular la esperanza:
 
 $$
 E_{\theta}(T)=\int_{0}^{\theta} t \cdot\left[\frac{n}{\theta}\left(\frac{t}{\theta}\right)^{n-1}\right] d t=\frac{n}{n+1} \theta
@@ -299,7 +368,14 @@ $$
 T^{\prime}=\frac{n+1}{n} T \text { que, por construcción, verifica: } E\left(T^{\prime}\right)=\theta \text {. }
 $$
 
-Consideremos el estimador de mínimo riesgo en el sentido del error cuadrático medio, es decir, el estimador que minimiza $E\left[(\theta-T)^{2}\right]$. De hecho, como hemos visto en el ejemplo ??, conviene elegir el que minimice $E\left[(\theta-T)^{2} / \theta^{2}\right]$, porque también minimiza el EQM, pero alcanza un mínimo absoluto. Este estimador es
+Comparemos los múltiplos $T_k=kT$ del máximo muestral bajo pérdida cuadrática. Sus momentos dan
+
+$$
+\frac{E_\theta[(T_k-\theta)^2]}{\theta^2}
+=1-\frac{2n}{n+1}k+\frac{n}{n+2}k^2.
+$$
+
+Esta parábola se minimiza en $k=(n+2)/(n+1)$, independientemente de $\theta$. Por tanto, **entre los múltiplos del máximo** el de menor EQM es
 
 $$
 T^{\prime \prime}=\frac{n+2}{n+1} T
@@ -316,7 +392,15 @@ El ejemplo anterior muestra que, debido a la descomposición $E Q M_{T}(\theta)=
 En general, sin embargo, eliminar el sesgo no es una mala estrategia, sobre todo porque al restringirnos a la clase de los estimadores insesgados obtenemos una solución constructiva que permitirá obtener estimadores insesgados de mínima varianza en condiciones bastante generales.
 Los siguientes ejemplos ilustran dos propiedades interesantes del sesgo. Por un lado, muestran que no siempre existe un estimador insesgado. Por otro lado, vemos cómo a veces, incluso teniendo un estimador insesgado para un parámetro $E_{\theta}(T)=\theta$, una función $g(T)$ no es necesariamente un estimador insesgado de $g(\theta)$.
 
-Ejemplo 2.2.3 Consideremos una variable $X$ con distribución de Bernoulli $B(1, p)$. Supongamos que deseamos estimar $g(p)=p^{2}$ con una única observación. Para que un estimador $T$ no tenga sesgo para estimar $p^{2}$ sería necesario que
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.2.3.**
+\nopagebreak[4]
+
+Consideremos una variable $X$ con distribución de Bernoulli $B(1, p)$. Supongamos que deseamos estimar $g(p)=p^{2}$ con una única observación. Para que un estimador $T$ no tenga sesgo para estimar $p^{2}$ sería necesario que
 
 $$
 p^{2}=E_{p}(T)=p \cdot T(1)+(1-p) \cdot T(0), \quad 0 \leq p \leq 1
@@ -328,16 +412,24 @@ $$
 p^{2}=p \cdot(T(1)-T(0))+T(0)
 $$
 
-Esto claramente no es posible, ya que la única forma en que una función lineal y una función parabólica coincidan en todo el intervalo $[0,1]$ es cuando los coeficientes $T(0)$ y $T(1)$ valen cero.
+Esto no es posible: el miembro derecho es una función afín de $p$ y no puede coincidir con $p^2$ para todo $p\in[0,1]$, cualquiera que sea la elección de $T(0)$ y $T(1)$.
 
-Ejemplo 2.2.4 El parámetro $\alpha$ de una ley exponencial con función de densidad
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.2.4.**
+\nopagebreak[4]
+
+El parámetro de tasa $\alpha>0$ de una ley exponencial con función de densidad
 
 $$
 f(x)=\alpha e^{-\alpha x} \mathbf{1}_{(0, \infty)}(x)
 $$
 
 es el inverso de la media de la distribución, es decir, $\alpha=1 / E(X)$.
-Un estimador razonable de $\alpha=g(\mu)$ puede ser $\hat{\alpha}=g(\hat{\mu})$, es decir, $\hat{\alpha}=$ $1 / \bar{X}$. Si aplicamos la propiedad de que la suma de variables aleatorias i.i.d. exponenciales sigue una ley gamma de parámetros $n$ y $\alpha$, se obtiene que este estimador tiene sesgo. Su esperanza es
+Un estimador razonable de $\alpha=g(\mu)$ puede ser $\hat{\alpha}=g(\hat{\mu})$, es decir, $\hat{\alpha}=$ $1 / \bar{X}$. Si aplicamos la propiedad de que la suma de variables aleatorias i.i.d. exponenciales sigue una ley gamma de parámetros $n$ y $\alpha$, se obtiene que este estimador tiene sesgo. Para $n>1$, su esperanza es
 
 $$
 E(\hat{\alpha})=\frac{n}{n-1} \alpha
@@ -349,11 +441,16 @@ $$
 \hat{\alpha}^{\prime}=\frac{n-1}{n} \hat{\alpha}
 $$
 
+
+::::
+
 ### Consistencia
+
+La consistencia no exige insesgadez para cada tamaño muestral. Un sesgo que tiende a cero junto con una varianza que tiende a cero es una condición suficiente, no la definición.
 
 La consistencia de un estimador es una propiedad bastante intuitiva que indica, de manera informal, que cuando aumenta el tamaño muestral, el valor del estimador se aproxima cada vez más al verdadero valor del parámetro.
 
-Definició 2.7 Sea $X_{1}, X_{2}, \ldots, X_{n}, \ldots$ una sucesión de variables aleatorias i.i.d. $X \sim F_{\theta}, \theta \in \Theta$. Una sucesión de estimadores puntuales $T_{n}=$ $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ se denomina consistente para $g(\theta)$ si
+**Definición 7.5.** Sea $X_{1}, X_{2}, \ldots, X_{n}, \ldots$ una sucesión de variables aleatorias i.i.d. $X \sim F_{\theta}, \theta \in \Theta$. Una sucesión de estimadores puntuales $T_{n}=$ $T\left(X_{1}, X_{2}, \ldots, X_{n}\right)$ se denomina consistente para $g(\theta)$ si
 
 $$
 T_{n} \xrightarrow[n \rightarrow \infty]{P} g(\theta)
@@ -367,13 +464,18 @@ $$
 
 Observemos que:
 
-1. Se trata de un concepto asintótico: Hablamos de ?sucesiones de estimadores consistentes? más que de estimadores propiamente dichos.
-2. La definición puede reforzarse si, en lugar de considerar convergencia en probabilidad (consistencia débil), consideramos convergencia casi segura o en media cuadrática:
+1. Se trata de un concepto asintótico: Hablamos de «sucesiones de estimadores consistentes» más que de estimadores propiamente dichos.
+2. Como profundización, además de la convergencia en probabilidad podemos estudiar otras nociones. La convergencia casi segura y la convergencia en media de orden $r>0$ implican convergencia en probabilidad; no son, en general, equivalentes entre sí:
 
 - $T_{n}$ es fuertemente consistente si $T_{n} \xrightarrow{\text { c.s. }} g(\theta)$
 - $T_{n}$ es consistente en media- $r$ si $E_{\theta}\left[\left|T_{n}-g(\theta)\right|^{r}\right] \longrightarrow 0$
 
-Ejemplo 2.2.5 Muchos estimadores consistentes lo son como consecuencia de las leyes de los grandes números. Recordemos que la Ley débil de los Grandes Números (Tchebychev) afirma que, dada una sucesión de v.a. independientes e idénticamente distribuidas con medias $\mu<\infty$ y varianzas $\sigma^{2}<\infty$, entonces
+::::{.ejemplo}
+
+**Ejemplo 7.2.5.**
+\nopagebreak[4]
+
+Muchos estimadores consistentes lo son como consecuencia de las leyes de los grandes números. Recordemos que la Ley débil de los Grandes Números (Tchebychev) afirma que, dada una sucesión de v.a. independientes e idénticamente distribuidas con medias $\mu<\infty$ y varianzas $\sigma^{2}<\infty$, entonces
 
 $$
 \bar{X}_{n} \xrightarrow{P} \mu
@@ -381,13 +483,21 @@ $$
 
 Como consecuencia de esta ley y dado que una muestra aleatoria simple es i.i.d., por definición, podemos afirmar que $\bar{X}_{n}$ es consistente para estimar $\mu$.
 
-Ejemplo 2.2.6 La sucesión $T_{n}=\max _{1 \leq i \leq n}\left\{X_{i}\right\}$ es consistente para estimar el máximo de una distribución uniforme en $[0, \theta]$ :
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.2.6.**
+\nopagebreak[4]
+
+La sucesión $T_{n}=\max _{1 \leq i \leq n}\left\{X_{i}\right\}$ es consistente para estimar el máximo de una distribución uniforme en $[0, \theta]$ :
 
 $$
 P\left[\left|\max _{1 \leq i \leq n}\left\{X_{i}\right\}-\theta\right|>\varepsilon\right]=P\left[\theta-\max _{1 \leq i \leq n}\left\{X_{i}\right\}>\varepsilon\right]
 $$
 
-ya que $X_{i} \in[0, \theta] y$, por lo tanto, podemos escribir:
+Para $0<\varepsilon<\theta$, ya que $X_i\in[0,\theta]$, por lo tanto, podemos escribir:
 
 $$
 \begin{aligned}
@@ -396,7 +506,7 @@ P\left[\theta-\varepsilon>\max _{1 \leq i \leq n}\left\{X_{i}\right\}\right] & =
 \end{aligned}
 $$
 
-Es inmediato comprobar que
+Si $\varepsilon\ge\theta$, la probabilidad anterior es cero. Además, se comprueba que
 
 $$
 E\left[\left(\theta-T_{n}\right)^{2}\right]=\left(1-\frac{2 n}{n+1}+\frac{n}{n+2}\right) \theta^{2}
@@ -411,13 +521,21 @@ $$
 P\left(\left|T_{n}-g(\theta)\right|>\varepsilon\right)=P\left(\left|T_{n}-E\left(T_{n}\right)\right|>\varepsilon\right) \underset{\text { Tchebychev }}{\leq} \frac{\operatorname{var}\left(T_{n}\right)}{\varepsilon^{2}}
 $$
 
-Así, para intentar establecer la consistencia de $T$, debemos probar que
+Así, una condición **suficiente** para establecer la consistencia de un estimador insesgado es probar que
 
 $$
 \frac{\operatorname{var}\left(T_{n}\right)}{\varepsilon^{2}} \underset{n \rightarrow \infty}{\longrightarrow} 0
 $$
 
-Ejemplo 2.2.7 Sea $M_{n}=\sum_{i=1}^{n} a_{i} X_{i}$ una combinación lineal de los valores de la muestra con coeficientes tales que $\sum_{i=1}^{n} a_{i}=1$ y algún $a_{i}>0$. ¿Es consistente $M_{n}$ para estimar $E(X)$ ?
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.2.7.**
+\nopagebreak[4]
+
+Sea $M_{n}=\sum_{i=1}^{n} a_{i} X_{i}$ una combinación lineal de los valores de la muestra con coeficientes deterministas (que pueden depender de $n$) tales que $\sum_{i=1}^{n}a_i=1$, y suponiendo $\operatorname{Var}(X)<\infty$. ¿Es consistente $M_{n}$ para estimar $E(X)$ ?
 Comencemos por ver que $M_{n}$ no tiene sesgo
 
 $$
@@ -427,7 +545,7 @@ E\left(M_{n}\right) & =E\left(\sum_{i=1}^{n} a_{i} X_{i}\right)=\sum_{i=1}^{n} E
 \end{aligned}
 $$
 
-[^1]Calculemos la varianza
+Calculemos la varianza
 
 $$
 \begin{aligned}
@@ -445,6 +563,9 @@ $$
 lo cual no tiene por qué tender a 0 cuando $n \rightarrow \infty$, y por lo tanto no podemos afirmar que el estimador es consistente. Por ejemplo, si $a_{1}=\frac{1}{2}, a_{2}=a_{3}=$ $\cdots=a_{n}=\frac{1}{2(n-1)}$ tendremos que $\lim _{n \rightarrow \infty} \sum a_{i}^{2}=\frac{1}{4}$.
 Observamos que el resultado obtenido no puede asegurar la consistencia de $M_{n}$ para cualquier familia de coeficientes $a_{1}, \ldots, a_{n}$, aunque, obviamente, el estimador es consistente para alguno (caso $a_{i}=1 / n$ ).
 
+
+::::
+
 ## Propiedades de los estimadores consistentes
 
 Muchas de las propiedades de los estimadores son consecuencia directa de las propiedades de la convergencia en probabilidad, que se pueden revisar, por ejemplo, en Martin Pliego (1998a) capítulo 11.
@@ -454,7 +575,7 @@ Muchas de las propiedades de los estimadores son consecuencia directa de las pro
 $a T_{1 n} \pm b T_{2 n}$ es consistente para estimar $a \theta_{1} \pm b \theta_{2}$
 $T_{1 n} \cdot T_{2 n}$ es consistente para estimar $\theta_{1} \cdot \theta_{2}$
 $T_{1 n} / T_{2 n}$ es consistente para estimar $\theta_{1} / \theta_{2}$, si $\theta_{2} \neq 0$.
-3. Sea $a_{r}=(1 / n) \sum X_{i}^{r}$ el momento muestral de orden $r$. Como se ha visto en el capítulo 1 , la esperanza de $a_{r}$ es
+3. Sea $a_{r}=(1 / n) \sum X_{i}^{r}$ el momento muestral de orden $r$. Como se ha visto en U6, si $E(|X|^{2r})<\infty$, la esperanza de $a_{r}$ es
 
 $$
 E\left(a_{r}\right)=E\left[\frac{1}{n} \sum X_{i}^{r}\right]=\frac{1}{n} \sum E\left(X^{r}\right)=\frac{1}{n} n \alpha_{r}=\alpha_{r}
@@ -464,8 +585,8 @@ donde $\alpha_{r}$ es el momento poblacional de orden $r$. Así pues, $a_{r}$ no
 
 $$
 \begin{aligned}
-\operatorname{var}\left(a_{r}\right) & =\operatorname{var}\left(\frac{1}{n} \sum X_{i}^{r}\right)=\frac{1}{n^{2}} \sum \operatorname{var}\left(X^{r}\right)=\frac{1}{n} E\left[X^{r}-E\left(X^{r}\right)\right]^{2} \\
-& =\frac{1}{n} E\left[X^{r}-\alpha_{r}\right]^{2}=\frac{1}{n} E\left(X^{2 r}+\alpha_{r}^{2}-2 \alpha_{r} X^{r}\right) \\
+\operatorname{var}\left(a_{r}\right) & =\operatorname{var}\left(\frac{1}{n} \sum X_{i}^{r}\right)=\frac{1}{n^{2}} \sum \operatorname{var}\left(X^{r}\right)=\frac{1}{n} E\left[\left(X^{r}-E\left(X^{r}\right)\right)^{2}\right] \\
+& =\frac{1}{n} E\left[\left(X^{r}-\alpha_{r}\right)^2\right]=\frac{1}{n} E\left(X^{2 r}+\alpha_{r}^{2}-2 \alpha_{r} X^{r}\right) \\
 & =\frac{1}{n}\left(\alpha_{2 r}-\alpha_{r}^{2}\right) .
 \end{aligned}
 $$
@@ -497,19 +618,27 @@ $$
 E R=\frac{E Q M_{T_{1}}(\theta)}{E Q M_{T_{2}}(\theta)}=\frac{\operatorname{var}_{\theta}\left(T_{1}\right)}{\operatorname{var}_{\theta}\left(T_{2}\right)}
 $$
 
-se denomina eficiencia relativa de $T_{1}$ respecto a $T_{2}$. Si solo hay dos estimadores de $\theta$ puede ser fácil ver cuál es el más eficiente. Si hay más, la cosa se complica. El "más eficiente", en caso de que exista, se llamará el estimador sin sesgo de mínima varianza.
+es una razón de varianzas: con esta convención, un valor menor que 1 favorece a $T_1$. También es habitual definir la eficiencia relativa mediante la razón inversa; hay que indicar siempre la convención utilizada. Si solo hay dos estimadores de $\theta$ puede ser fácil ver cuál es el más eficiente. Si hay más, la cosa se complica. El "más eficiente", en caso de que exista, se llamará el estimador sin sesgo de mínima varianza.
 
-Figura 2.2: Comparación de la eficiencia de dos estimadores para un $\theta$ dado
+```{r u7-dispersion, echo=knitr::is_html_output(), fig.pos="H", fig.width=6.5, fig.height=4, out.width="95%", fig.align="center", fig.cap="Dos estimadores insesgados de una media normal: una observación y la media de cinco.", fig.alt="Dos densidades centradas en cero; la media de cinco es más concentrada que una sola observación."}
+u7_axis <- seq(-4,4,length.out=401)
+u7_dens <- data.frame(valor=rep(u7_axis,2),
+  densidad=c(dnorm(u7_axis),dnorm(u7_axis,sd=1/sqrt(5))),
+  Estimador=rep(c("Primera observacion", "Media de cinco"),each=length(u7_axis)))
+ggplot2::ggplot(u7_dens,ggplot2::aes(valor,densidad,colour=Estimador)) +
+  ggplot2::geom_line(linewidth=.8) + ggplot2::theme_minimal() +
+  ggplot2::labs(x="Valor del estimador",y="Densidad")
+```
 
-Definició 2.8 Sea $\mathcal{S}(\theta)$ la clase de los estimadores sin sesgo de $\theta$ y con varianza. Si para todos los estimadores de esta clase $T \in \mathcal{S}(\theta)$ se verifica que
+**Definición 7.6.** Sea $\mathcal{S}(\theta)$ la clase de los estimadores sin sesgo de $\theta$ y con varianza. Si para todos los estimadores de esta clase $T \in \mathcal{S}(\theta)$ se verifica que
 
 $$
-\operatorname{var}_{\theta}(T) \leq \operatorname{var}_{\theta}\left(T^{*}\right) \quad \forall T \in \mathcal{S}(\theta)
+\operatorname{var}_{\theta}\left(T^{*}\right) \leq \operatorname{var}_{\theta}(T) \quad \forall T \in \mathcal{S}(\theta)
 $$
 
 diremos que $T^{*}$ es un estimador sin sesgo de mínima varianza de $\theta$. Si la desigualdad es cierta $\forall \theta \in \Theta$, diremos que $T^{*}$ es un estimador sin sesgo uniforme de mínima varianza (ESUMV) ${ }^{2}$.
 
-## Información de Fisher y cota de CramerRao
+## Información de Fisher y cota de Cramér–Rao
 
 Obviamente, en un problema de estimación lo ideal es disponer de un ESUMV, pero esto no siempre es posible. Nos enfrentamos a varios problemas:
 
@@ -518,7 +647,7 @@ Obviamente, en un problema de estimación lo ideal es disponer de un ESUMV, pero
 
 Este problema tiene solución, bajo ciertas condiciones, utilizando los teoremas de Lehmann-Scheffé y Rao-Blackwell y el concepto de suficiencia, que se discute más adelante.
 
-[^2]Una solución parcial aparece gracias al Teorema de Cramer-Rao, que permite establecer una cota mínima para la varianza de un estimador. Cuando un estimador alcanza esta cota, sabemos que es un estimador de varianza mínima.
+Una solución parcial aparece gracias al Teorema de Cramer-Rao, que permite establecer una cota mínima para la varianza de un estimador. Cuando un estimador alcanza esta cota, sabemos que es un estimador de varianza mínima.
 Informalmente, este resultado sugiere que, bajo ciertas condiciones de regularidad, si $T$ es un estimador insesgado de un parámetro $\theta$, su varianza está acotada por una expresión que llamamos cota de Cramer-Rao $\operatorname{CCR}(\theta)$
 
 $$
@@ -529,10 +658,10 @@ Antes de establecer con precisión este teorema, consideremos el concepto de inf
 
 ## Información y verosimilitud de un modelo estadístico
 
-Una idea bastante razonable es esperar que un estimador funcione mejor en su intento de aproximarse al valor de un parámetro cuanto más información tenga para hacerlo. Por este motivo, la varianza del estimador y la información se presentan como cantidades opuestas: a mayor información, menor error (varianza) en la estimación:
+Una idea bastante razonable es esperar que un estimador funcione mejor en su intento de aproximarse al valor de un parámetro cuanto más información tenga para hacerlo. Por este motivo, la información y precisión están relacionadas. En modelos regulares, la información determina una cota inferior para la varianza de estimadores insesgados:
 
 $$
-\operatorname{var}\left(T_{n}\right) \propto \frac{1}{I_{n}(\theta)}
+\operatorname{var}_{\theta}(T_n)\ge\frac{1}{I_n(\theta)}
 $$
 
 Ahora nos encontramos con el problema de cómo definir la cantidad de información (contenida en una muestra/de un modelo), para que se ajuste a la idea intuitiva de información. Fisher lo hizo a través de la función de verosimilitud.
@@ -544,7 +673,12 @@ $$
 
 La función de verosimilitud se obtiene si consideramos, en la expresión anterior, que lo que queda fijado es la muestra y no el parámetro. Es decir, fijada una muestra x, la función de verosimilitud indica qué tan verosímil resulta, para cada valor del parámetro, que el modelo la haya generado.
 
-Ejemplo 2.3.1 Supongamos que tenemos una m.a.s. $x_{1}, x_{2}, \ldots, x_{n}$ de tamaño n de una variable aleatoria $X$, que sigue una ley de Poisson de parámetro $\lambda$ desconocido.
+::::{.ejemplo}
+
+**Ejemplo 7.5.1.**
+\nopagebreak[4]
+
+Supongamos que tenemos una m.a.s. $x_{1}, x_{2}, \ldots, x_{n}$ de tamaño n de una variable aleatoria $X$, que sigue una ley de Poisson de parámetro $\lambda$ desconocido.
 
 $$
 X \sim F_{\lambda}=P(\lambda), \quad \lambda>0
@@ -562,27 +696,44 @@ $$
 L\left(x_{1}, x_{2}, \ldots, x_{n} ; \lambda\right)=\prod_{i=1}^{n} e^{-\lambda} \frac{\lambda^{x_{i}}}{x_{i}!}=e^{-n \lambda} \frac{\lambda^{\sum x_{i}}}{\prod_{i=1}^{n} x_{i}!}
 $$
 
-Aunque la forma funcional de $g_{\lambda}(\mathbf{x})$ y $L(\mathbf{x} ; \lambda)$ es la misma, su aspecto es diferente, como se puede comprobar en la figura 2.3, donde damos valores a $g_{\lambda}(\mathbf{x})$, variando $\mathbf{x}$ o a $L(\lambda ; \mathbf{x})$ variando $\lambda$.
+Aunque la forma funcional de $g_{\lambda}(\mathbf{x})$ y $L(\mathbf{x} ; \lambda)$ es la misma, su aspecto es diferente, como se puede comprobar en la figura \@ref(fig:u7-verosimilitud). A la izquierda varía la suma observada bajo un parámetro fijo; a la derecha varía el parámetro para una muestra fija. La verosimilitud basada en la suma es proporcional a la de la muestra completa, pues el factor que las distingue no depende de $\lambda$.
+
+
+::::
 
 ## Información de Fisher
 
-Para calcular la cantidad de información de Fisher contenida en una muestra sobre un parámetro, es necesario considerar modelos estadísticos regulares, es decir, donde se cumplen las siguientes condiciones de regularidad.
+Para las identidades de información y la cota de Cramér–Rao que utilizaremos, supondremos modelos regulares. La información como esperanza del cuadrado del score puede estudiarse en otros casos, pero las identidades siguientes no deben trasladarse automáticamente fuera de estas hipótesis.
 
-Definició 2.9 Diremos que $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ es un modelo estadístico regular si se verifican las siguientes condiciones:
+**Definición 7.7.** Diremos que $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ es un modelo estadístico regular si se verifican las siguientes condiciones:
 
-1. La población de donde proviene la muestra presenta un ?campo de variación? o soporte $S_{\theta}=\{x \mid f(x ; \theta)>0\}=S$ que no depende de $\theta$.
+1. La población de donde proviene la muestra presenta un «campo de variación» o soporte $S_{\theta}=\{x \mid f(x ; \theta)>0\}=S$ que no depende de $\theta$.
 2. La función $L(\mathbf{x} ; \theta)$ admite, al menos, las dos primeras derivadas.
 3. Las operaciones de derivación e integración son intercambiables.
 
-Definició 2.10 Sea $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ un modelo estadístico regular, es decir, donde se verifican las condiciones de regularidad 1-3 anteriores. Si $Z=\frac{\partial}{\partial \theta} \log L(\mathbf{X} ; \theta)$, la cantidad de información de Fisher es
+**Definición 7.8.** Sea $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ un modelo estadístico regular, es decir, donde se verifican las condiciones de regularidad 1-3 anteriores. Si $Z=\frac{\partial}{\partial \theta} \log L(\mathbf{X} ; \theta)$, la cantidad de información de Fisher es
 
 $$
 I_{n}(\theta)=\operatorname{var}_{\theta}(Z)=\operatorname{var}_{\theta}\left(\frac{\partial}{\partial \theta} \log L(\mathbf{X} ; \theta)\right)
 $$
 
-Figura 2.3: Probabilidad de la suma de $n=5$ valores muestrales para 10 muestras de la ley de Poisson con $\lambda=3$ versus la función de verosimilitud para una muestra observada.
+```{r u7-verosimilitud, echo=knitr::is_html_output(), fig.pos="H", fig.width=7, fig.height=3.8, out.width="100%", fig.align="center", fig.cap="Probabilidades de una suma Poisson para lambda=3 y verosimilitud relativa al observar suma 15 en cinco observaciones.", fig.alt="Panel izquierdo: masas Poisson de parámetro 15. Panel derecho: verosimilitud relativa que alcanza su máximo en lambda=3."}
+u7_lambda <- seq(.1,8,length.out=301)
+u7_prob <- data.frame(valor=0:35,altura=dpois(0:35,15),panel="Parametro fijo: lambda=3")
+u7_lik <- data.frame(valor=u7_lambda,
+  altura=exp(-5*u7_lambda+15*log(u7_lambda)-(-15+15*log(3))),
+  panel="Datos fijos: suma=15, n=5")
+u7_panels <- c("Parametro fijo: lambda=3", "Datos fijos: suma=15, n=5")
+u7_prob$panel <- factor(u7_prob$panel,levels=u7_panels)
+u7_lik$panel <- factor(u7_lik$panel,levels=u7_panels)
+ggplot2::ggplot() +
+  ggplot2::geom_segment(data=u7_prob,ggplot2::aes(x=valor,xend=valor,y=0,yend=altura),colour="#356a9a") +
+  ggplot2::geom_line(data=u7_lik,ggplot2::aes(valor,altura),colour="#2f7d4a",linewidth=.8) +
+  ggplot2::facet_wrap(~panel,scales="free") + ggplot2::theme_minimal() +
+  ggplot2::labs(x="Suma (izquierda) / lambda (derecha)",y="Probabilidad / verosimilitud relativa")
+```
 
-Las condiciones de regularidad son necesarias para calcular $E_{\theta}\left(Z^{2}\right)$.
+Bajo estas condiciones el score tiene esperanza cero, por lo que su varianza coincide con $E_\theta(Z^2)$. La existencia de esta esperanza fuera de un modelo regular no justifica por sí sola las identidades ni la cota.
 A continuación, presentamos algunas propiedades de la información de Fisher. Puedes ver la demostración en Ruiz-Maya y Pliego (1995).
 
 1. La información de Fisher se puede expresar como:
@@ -602,11 +753,9 @@ E(Z) & =E\left(\frac{\partial \log L(\mathbf{X} ; \theta)}{\partial \theta}\righ
 \end{aligned}
 $$
 
-:::
-
 De forma que $E(Z)=0$, y por lo tanto, tendremos que $\operatorname{var}_{\theta}(Z)=$ $E_{\theta}\left(Z^{2}\right)$.
-2. $I_{n}(\theta)=0$ si y solo si $L(\mathbf{x} ; \theta)$ no depende de $\theta$.
-3. Dadas dos m.a.s. $\mathbf{x}_{1}, \mathbf{x}_{2}$ de tamaños $n_{1}, n_{2}$ de la misma población, se verifica:
+2. Si la verosimilitud no depende de $\theta$, su score y su información son cero. En cambio, información nula en un punto aislado no basta para concluir que todo el modelo sea independiente del parámetro.
+3. Dadas dos m.a.s. independientes $\mathbf{x}_{1}, \mathbf{x}_{2}$ de tamaños $n_{1}, n_{2}$ de la misma población, se verifica:
 
 $$
 I_{n_{1}, n_{2}}(\theta)=I_{n_{1}}(\theta)+I_{n_{2}}(\theta)
@@ -621,16 +770,21 @@ $$
 Es decir
 
 $$
-E\left(\frac{\partial \log (L(\mathbf{X} ; \theta))}{\partial \theta}\right)=n E\left(\frac{\partial \log f(X ; \theta)}{\partial \theta}\right)
+I_n(\theta)=nE_\theta\left[\left(\frac{\partial\log f(X;\theta)}{\partial\theta}\right)^2\right]
 $$
 
 4. Se verifica la siguiente relación:
 
 $$
-I_{n}(\theta)=E\left[\left(\frac{\partial \log L(\mathbf{X} ; \theta)}{\partial \theta}\right)^{2}\right]=-E\left[\frac{\partial^{2} \log L(\mathbf{X} ; \theta)}{\partial^{2} \theta}\right]
+I_{n}(\theta)=E\left[\left(\frac{\partial \log L(\mathbf{X} ; \theta)}{\partial \theta}\right)^{2}\right]=-E\left[\frac{\partial^{2} \log L(\mathbf{X} ; \theta)}{\partial \theta^{2}}\right]
 $$
 
-Ejemplo 2.3.2 Vamos a calcular la cantidad de información de Fisher contenida en una m.a.s. extraída de una población $N(\mu, \sigma)$ con $\sigma=\sigma_{0}$ conocida. La función de verosimilitud es
+::::{.ejemplo}
+
+**Ejemplo 7.6.1.**
+\nopagebreak[4]
+
+Vamos a calcular la cantidad de información de Fisher contenida en una m.a.s. extraída de una población $N(\mu, \sigma^2)$ con $\sigma=\sigma_{0}$ conocida. La función de verosimilitud es
 
 $$
 L(\mathbf{x} ; \mu)=\prod_{i=1}^{n} \frac{1}{\sqrt{2 \pi} \sigma_{0}} e^{-\frac{\left(x_{i}-\mu\right)^{2}}{2 \sigma_{0}^{2}}}=\left(2 \pi \sigma_{0}^{2}\right)^{-n / 2} \exp \left(-\sum_{i=1}^{n} \frac{\left(x_{i}-\mu\right)^{2}}{2 \sigma_{0}^{2}}\right)
@@ -645,14 +799,14 @@ $$
 Si derivamos respecto a $\mu$
 
 $$
-\frac{\partial \log L(\mathbf{x} ; \mu)}{\mu}=\frac{\sum_{i=1}^{n}\left(x_{i}-\mu\right)}{\sigma_{0}^{2}}
+\frac{\partial \log L(\mathbf{x} ; \mu)}{\partial\mu}=\frac{\sum_{i=1}^{n}\left(x_{i}-\mu\right)}{\sigma_{0}^{2}}
 $$
 
 de donde
 
 $$
 \begin{aligned}
-I_{n}(\mu) & =E\left(\frac{\partial \log L(\mathbf{X} ; \mu)}{\partial \mu}\right)^{2}=E\left(\frac{\sum_{i=1}^{n}\left(X_{i}-\mu\right)}{\sigma_{0}^{2}}\right)^{2} \\
+I_n(\mu)&=E\left[\left(\frac{\partial\log L(\mathbf X;\mu)}{\partial\mu}\right)^2\right]=E\left[\left(\frac{\sum_{i=1}^n(X_i-\mu)}{\sigma_0^2}\right)^2\right] \\
 & =\frac{1}{\sigma_{0}^{4}} E\left[\sum_{i=1}^{n}\left(X_{i}-\mu\right)^{2}+\sum_{i \neq j}\left(X_{i}-\mu\right)\left(X_{j}-\mu\right)\right] \\
 & =\frac{1}{\sigma_{0}^{4}} n \sigma_{0}^{2}=\frac{n}{\sigma_{0}^{2}}
 \end{aligned}
@@ -661,20 +815,23 @@ $$
 Este cálculo también puede hacerse a partir de la tercera propiedad de la información de Fisher:
 
 $$
-I_{n}(\mu)=n E\left[\frac{\partial \log f(X ; \mu)}{\partial \mu}\right]=n \frac{1}{\sigma_{0}^{2}}=\frac{n}{\sigma_{0}^{2}}
+I_{n}(\mu)=n E\left[\left(\frac{\partial \log f(X ; \mu)}{\partial \mu}\right)^2\right]=n \frac{1}{\sigma_{0}^{2}}=\frac{n}{\sigma_{0}^{2}}
 $$
+
+
+::::
 
 ## La desigualdad de Cramer-Rao
 
 Una vez establecidas las condiciones de regularidad y características anteriores podemos enunciar el teorema de Cramer-Rao (1945).
 
-Teorema 2.1 Dado un modelo estadístico regular $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$, es decir, un modelo donde se verifican las condiciones de regularidad enunciadas, cualquier estimador $T \in \mathcal{S}(\theta)$ de la clase de los estimadores no sesgados y con varianza verifica
+**Teorema 7.1.** Supongamos $0<I_n(\theta)<\infty$ y que podemos derivar $E_\theta(T)$ bajo el signo de integración. Dado un modelo estadístico regular $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$, es decir, un modelo donde se verifican las condiciones de regularidad enunciadas, cualquier estimador $T \in \mathcal{S}(\theta)$ de la clase de los estimadores no sesgados y con varianza verifica
 
 $$
 \operatorname{var}_{\theta}(T) \geq \frac{1}{I_{n}(\theta)}
 $$
 
-Demostración:
+**Demostración (lectura opcional de profundización).**
 El estimador $T \in \mathcal{S}(\theta)$ no tiene sesgo, es decir que
 
 $$
@@ -716,19 +873,24 @@ $$
 
 de donde se deduce la desigualdad enunciada.
 
-Definició 2.11 Si un estimador alcanza la CCR (Cota de Cramer-Rao), diremos que es un estimador eficiente.
+**Definición 7.9.** Si un estimador alcanza la CCR (Cota de Cramer-Rao), diremos que es un estimador eficiente.
 
 Todo estimador eficiente es de mínima varianza en la clase $\mathcal{S}(\theta)$. Sin embargo, también puede suceder que exista un estimador de mínima varianza sin alcanzar necesariamente la CCR.
 
-Ejemplo 2.3.3 Sea $X \sim F_{\theta}=P(\lambda), \lambda>0$ (Poisson). Buscamos la $C C R$ de los estimadores de $\lambda$.
+::::{.ejemplo}
+
+**Ejemplo 7.7.1.**
+\nopagebreak[4]
+
+Sea $X \sim F_{\theta}=P(\lambda), \lambda>0$ (Poisson). Buscamos la $C C R$ de los estimadores de $\lambda$.
 
 $$
 \begin{aligned}
 L(\mathbf{x} ; \lambda) & =\prod_{i=1}^{n} e^{-\lambda} \frac{\lambda^{x_{i}}}{x_{i}!}=e^{-n \lambda} \frac{\lambda^{\sum x_{i}}}{\prod_{i=1}^{n} x_{i}!} \\
 \log L(\mathbf{x} ; \lambda) & =-n \lambda+\left(\sum x_{i}\right) \log \lambda-\log \left(\prod_{i=1}^{n} x_{i}!\right) \\
 \frac{\partial \log (L(\mathbf{x} ; \lambda))}{\partial \lambda} & =-n+\frac{\sum x_{i}}{\lambda} \\
-E\left[\frac{\partial \log L(\mathbf{x} ; \lambda)}{\partial \lambda}\right]^{2} & =E\left[n^{2}+\left(\frac{\sum X_{i}}{\lambda}\right)^{2}-\frac{2 n \sum X_{i}}{\lambda}\right] \\
-& =n^{2}+\frac{1}{\lambda^{2}} E\left(\sum X_{i}\right)^{2}-\frac{2 n}{\lambda} n E(X)
+E\left[\left(\frac{\partial\log L(\mathbf X;\lambda)}{\partial\lambda}\right)^2\right] & =E\left[n^{2}+\left(\frac{\sum X_{i}}{\lambda}\right)^{2}-\frac{2 n \sum X_{i}}{\lambda}\right] \\
+& =n^{2}+\frac{1}{\lambda^{2}} E\left[\left(\sum X_i\right)^2\right]-\frac{2 n}{\lambda} n E(X)
 \end{aligned}
 $$
 
@@ -741,7 +903,7 @@ $$
 por lo que
 
 $$
-E\left(\sum X_{i}\right)^{2}=\operatorname{var}\left(\sum X_{i}\right)+\left[E\left(\sum X_{i}\right)\right]^{2}=n \lambda+(n \lambda)^{2}
+E\left[\left(\sum X_i\right)^2\right]=\operatorname{var}\left(\sum X_{i}\right)+\left[E\left(\sum X_{i}\right)\right]^{2}=n \lambda+(n \lambda)^{2}
 $$
 
 Finalmente, se obtiene:
@@ -764,10 +926,18 @@ $$
 
 lo cual coincide con la cota de Cramer-Rao, indicando que $\bar{X}_{n}$ es el estimador eficiente de $\lambda$.
 
-Ejemplo 2.3.4 Para calcular la CCR o, dicho de otro modo, para que el inverso de
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.7.2.**
+\nopagebreak[4]
+
+Para calcular la CCR o, dicho de otro modo, para que el inverso de
 
 $$
-E\left[\frac{\partial \log L(\mathbf{x} ; \theta)}{\partial \theta}\right]^{2}
+E\left[\left(\frac{\partial\log L(\mathbf X;\theta)}{\partial\theta}\right)^2\right]
 $$
 
 sea realmente la cota minima de $\operatorname{var}(\widehat{\theta})$ en la clase $\mathcal{S}(\theta)$, es necesario que se verifiquen las condiciones de regularidad. De lo contrario, se pueden obtener resultados absurdos.
@@ -796,34 +966,37 @@ $$
 \operatorname{var}(\widehat{\theta})=\operatorname{var}\left(\frac{4}{3} \bar{X}\right)=\frac{\theta^{2}}{15 n}
 $$
 
-Si evaluamos $I_{n}(\theta)$ en su forma más sencilla, obtenemos
+Si aplicamos indebidamente la fórmula regular aditiva, obtendríamos la cantidad
 
 $$
-I_{n}(\theta)=n I(\theta)=n \frac{9}{\theta^{2}}
+\widetilde I_n(\theta)=nE_\theta\left[\left(\frac{\partial\log f(X;\theta)}{\partial\theta}\right)^2\right]=\frac{9n}{\theta^2}
 $$
 
-Así, la CCR resulta ser mayor que la varianza de este estimador:
+Su inverso daría la falsa cota siguiente:
 
 $$
 \operatorname{var}(\widehat{\theta})=\frac{\theta^{2}}{15 n}<\frac{\theta^{2}}{9 n}
 $$
 
-lo cual es un resultado absurdo. Este error se debe a no considerar que el soporte de $X$ depende de $\theta$, por lo que no se cumplen las condiciones de regularidad, y la cota de Cramer-Rao no existe.
+La contradicción muestra que **la cota regular no es aplicable**, porque el soporte depende de $\theta$. En efecto, el score individual vale $-3/\theta$ dentro del soporte y su esperanza no es cero; por eso no pueden usarse las identidades regulares ni identificar $\widetilde I_n$ con la varianza del score muestral.
 
-También ocurre que la varianza de un estimador es inferior a la CCR aunque esta exista. Esto puede pasar, por ejemplo, con algún estimador sesgado.
+Un estimador sesgado también puede tener varianza inferior a $1/I_n(\theta)$ sin contradicción: la cota aquí enunciada se refiere a estimadores insesgados.
+
+
+::::
 
 ## Caracterización del estimador eficiente
 
 Calcular la cota de Cramer-Rao es una cosa; encontrar el estimador que alcanza esta cota y, en consecuencia, tiene varianza mínima es otra. La siguiente caracterización permite, en algunos casos, obtener directamente la forma del estimador eficiente.
 
-Teorema 2.2 Sea $T$ el estimador eficiente de $\theta$, entonces se verifica
+**Teorema 7.2.** Sea $T$ el estimador eficiente de $\theta$, entonces se verifica
 
 $$
 \sum_{i=1}^{n} \frac{\partial}{\partial \theta} \log f\left(X_{i} ; \theta\right)=K(\theta, n)(T-\theta)
 $$
 
-donde $K(\theta, n)$ es una función que depende de $\theta$ y de $n$ y que suele coincidir con la información de Fisher.
-Demostración:
+donde $K(\theta, n)$ es una función que depende de $\theta$ y de $n$ y que, bajo estas hipótesis para estimar $\theta$ sin sesgo, coincide con $I_n(\theta)$: al tomar covarianzas con $T$, $1=K(\theta,n)\operatorname{Var}(T)$.
+**Demostración (lectura opcional de profundización).**
 Si $T$ es el estimador eficiente, entonces
 
 $$
@@ -831,7 +1004,7 @@ $$
 $$
 
 y, por lo tanto, $\rho^{2}(T, Z)=1$.
-En general, dadas dos variables aleatorias $X$ e $Y$, se sabe que si $\rho(X, Y)=1$, entonces
+En general, dadas dos variables aleatorias $X$ e $Y$, se sabe que si $|\rho(X,Y)|=1$, entonces
 
 $$
 Y-E(Y)=\beta(X-E(X))
@@ -846,7 +1019,12 @@ Z-E(Z) & =\beta(T-E(T)) \\
 \end{aligned}
 $$
 
-Ejemplo 2.3.5 En el caso de la distribución de Poisson, tenemos
+::::{.ejemplo}
+
+**Ejemplo 7.8.1.**
+\nopagebreak[4]
+
+En el caso de la distribución de Poisson, tenemos
 
 $$
 \begin{aligned}
@@ -871,11 +1049,19 @@ $$
 
 Así, $K(\lambda, n)=\frac{n}{\lambda}$, que coincide con la información de Fisher $I_{n}(\lambda)$. Por el teorema anterior, se deduce que $T=\bar{X}$ es el estimador eficiente $y$, por lo tanto, de mínima varianza.
 
+
+::::
+
 ## Estadísticos suficientes
 
 En un problema de inferencia puede suceder que los datos contengan información superflua o irrelevante a la hora de estimar el parámetro. También puede ocurrir lo contrario, que intentemos hacer la estimación sin utilizar toda la información disponible en la muestra. Ambas situaciones son indeseables. Parece razonable que, para estimar un parámetro, dada la dificultad derivada de disponer de varios estimadores entre los que queremos elegir el óptimo, nos basemos únicamente en aquellos que utilizan (solo) toda la información relevante.
 
-Ejemplo 2.4.1 Supongamos que queremos estimar la proporción de piezas defectuosas $\theta$ en un proceso de fabricación. Para ello, examinamos $n$ piezas extraídas al azar a lo largo de una jornada y asignamos un 1 a las piezas defectuosas y un 0 a las que no lo son. Así, obtenemos una muestra aleatoria simple $X_{1}, X_{2}, \ldots, X_{n}$ donde
+::::{.ejemplo}
+
+**Ejemplo 7.9.1.**
+\nopagebreak[4]
+
+Supongamos que queremos estimar la proporción de piezas defectuosas $\theta$ en un proceso de fabricación. Para ello, examinamos $n$ piezas extraídas al azar a lo largo de una jornada y asignamos un 1 a las piezas defectuosas y un 0 a las que no lo son. Así, obtenemos una muestra aleatoria simple $X_{1}, X_{2}, \ldots, X_{n}$ donde
 
 $$
 X_{i}= \begin{cases}1 & \text { con probabilidad } \theta \\ 0 & \text { con probabilidad }(1-\theta)\end{cases}
@@ -937,24 +1123,32 @@ $$
 P_{\theta}[\mathbf{X}=\mathbf{x} \mid T=t] .
 $$
 
-Una forma de ver esta descomposición es pensar que el estadístico $T=$ $\sum_{i=1}^{n} X_{i}$ ?acumula? o ?absorbe? toda la información relativa a $\theta$, lo que se refleja en que la probabilidad de la muestra, dado $T=t$, ya no depende de $\theta$. Es decir, podemos imaginar la construcción de la muestra en dos etapas:
+Una forma de ver esta descomposición es pensar que el estadístico $T=$ $\sum_{i=1}^{n} X_{i}$ «acumula» o «absorbe» toda la información relativa a $\theta$, lo que se refleja en que la probabilidad de la muestra, dado $T=t$, ya no depende de $\theta$. Es decir, podemos imaginar la construcción de la muestra en dos etapas:
 
 - En una primera etapa se elige el valor $t$ para $T$ con distribución $B(n, \theta)$.
 - A continuación, se sitúan aleatoriamente $t$ unos y $n-t$ ceros en las $n$ posiciones.
 
 Cuando la estructura del estadístico $T(\mathbf{X})$ hace que el segundo factor en la expresión anterior no dependa de $\theta$, significa que la observación adicional de la muestra es irrelevante. En este caso diremos que $T(\mathbf{X})$ es suficiente para la estimación de $\theta$. Dado que esta propiedad de $T$ queda caracterizada por la independencia de $P_{\theta}[\mathbf{X}=\mathbf{x} \mid T=t]$ respecto a $\theta$, se utiliza esta independencia para definir la suficiencia.
 
-### Definició de estadísticop suficiente
+
+::::
+
+### Definiciónn de estadístico suficiente
 
 Dado un modelo estadístico $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ y un estadístico $T$, diremos que $T$ es suficiente para $\theta$ si, dada una muestra $\mathbf{X}=\left(X_{1}, X_{2}, \ldots, X_{n}\right)$, se verifica que la distribución de $\mathbf{X}$ condicionada por el valor de $T$ no depende de $\theta$.
 
 - No es necesario que $F_{\theta}$ sea discreta, como en el ejemplo introductorio, o que la muestra sea una muestra aleatoria simple.
 - El estadístico suficiente para un parámetro puede ser $k$-dimensional.
 
-Ejemplo 2.4.2 Dada una muestra $X_{1}, X_{2}, \ldots, X_{n}$ de una distribución de Poisson, la función de probabilidad de la muestra es
+::::{.ejemplo}
+
+**Ejemplo 7.9.2.**
+\nopagebreak[4]
+
+Dada una muestra $X_{1}, X_{2}, \ldots, X_{n}$ de una distribución de Poisson, la función de probabilidad de la muestra es
 
 $$
-P_{\theta}\left(X_{1}=x_{1}, \ldots, X_{n}=x_{n}\right)=\frac{e^{-n \lambda} \lambda \sum x_{i}}{x_{1}!\cdots x_{n}!}
+P_{\theta}\left(X_{1}=x_{1}, \ldots, X_{n}=x_{n}\right)=\frac{e^{-n \lambda} \lambda^{\sum x_i}}{x_{1}!\cdots x_{n}!}
 $$
 
 Calculemos la probabilidad de la muestra condicionada por el valor del estadístico $T=\sum_{i=1}^{n} X_{i}$ :
@@ -971,13 +1165,16 @@ $$
 \end{aligned}
 $$
 
-La probabilidad condicional no depende de $\lambda y$, por lo tanto, $T$ es suficiente para $\lambda$. Conviene observar que, en este ejemplo, no todas las muestras tienen la misma probabilidad.
+La probabilidad condicional no depende de $\lambda$ y, por lo tanto, $T$ es suficiente para $\lambda$. Conviene observar que, en este ejemplo, no todas las muestras tienen la misma probabilidad.
+
+
+::::
 
 ### Teorema de factorización
 
 La justificación de la suficiencia de un estadístico mediante la definición no siempre es sencilla, ya que la distribución condicional puede ser intratable con las herramientas disponibles. El teorema que se presenta a continuación proporciona un método sencillo para comprobar la suficiencia de un estadístico y, a menudo, sugiere cuál es el estadístico suficiente de menor dimensión posible.
 
-Teorema 2.3 Neyman-Fisher. Sea $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ un modelo estadístico y $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X$. Sea $f_{\theta}(\mathbf{x})$ la función de probabilidad o la función de densidad de la muestra, según si $X$ es discreta o absolutamente continua. Un estadístico $T$ es suficiente para $\theta$ si y solo si existen dos funciones medibles $g_{\theta}$ y $h$ tales que
+**Teorema 7.3.** Neyman-Fisher. Sea $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$ un modelo estadístico y $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X$. Sea $f_{\theta}(\mathbf{x})$ la función de probabilidad o la función de densidad de la muestra, según si $X$ es discreta o absolutamente continua. Un estadístico $T$ es suficiente para $\theta$ si y solo si existen dos funciones medibles $g_{\theta}$ y $h$ tales que
 
 $$
 f_{\theta}(\mathbf{x})=g_{\theta}(T(\mathbf{x})) \cdot h(\mathbf{x})
@@ -987,7 +1184,7 @@ donde $h$ no depende de $\theta$ y g depende de $\theta$ y, además, solo depend
 
 Veamos ahora la demostración del teorema de factorización, restringida al caso de variables discretas.
 
-Demostración:
+**Demostración (lectura opcional de profundización).**
 Comenzaremos suponiendo que $T$ es suficiente y concluiremos que es posible la factorización.
 Si $T(\mathbf{X})$ es suficiente para la familia de distribuciones $\left\{F_{\theta} ; \theta \in \Theta\right\}$, la función de probabilidad de la muestra condicionada por $T$ no depende de $\theta$. Dado que
 
@@ -1015,14 +1212,27 @@ $$
 
 De modo que la distribución de $\mathbf{X}$ condicionada por el valor de $T$ no depende de $\theta$, y, en consecuencia, $T$ es suficiente.
 
-Ejemplo 2.4.3 Si X sigue una distribución de Bernoulli, tenemos:
+::::{.ejemplo}
+
+**Ejemplo 7.9.3.**
+\nopagebreak[4]
+
+Si X sigue una distribución de Bernoulli, tenemos:
 
 $$
 f_{\theta}(\mathbf{x})=\theta^{\sum_{i=1}^{n} x_{i}}(1-\theta)^{n-\sum_{i=1}^{n} x_{i}}=g_{\theta}\left(\sum_{i=1}^{n} x_{i}\right) .
 $$
 
 Si tomamos $h(\mathbf{x})=1$, queda probado que $T=\sum_{i=1}^{n} X_{i}$ es suficiente.
-Ejemplo 2.4.4 Si consideramos una muestra de una distribución de Poisson
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.9.4.**
+\nopagebreak[4]
+
+Si consideramos una muestra de una distribución de Poisson
 
 $$
 f_{\lambda}(\mathbf{x})=e^{-n \lambda} \frac{\lambda^{\sum_{i=1}^{n} x_{i}}}{x_{1}!x_{2}!\cdots x_{n}!}
@@ -1042,7 +1252,15 @@ $$
 
 De modo que $g_{\lambda}(t)=e^{-n \lambda} \lambda^{t}$ depende de la muestra solo a través de $T=$ $\sum_{i=1}^{n} x_{i}$ y $h(\mathbf{x})=\left(x_{1}!x_{2}!\cdots x_{n}!\right)^{-1}$ no depende de $\lambda$.
 
-Ejemplo 2.4.5 Supongamos que $\mathbf{X}$ es una muestra aleatoria simple de una población $X \sim N(\mu, \sigma)$, cuya función de densidad es
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.9.5.**
+\nopagebreak[4]
+
+Supongamos que $\mathbf{X}$ es una muestra aleatoria simple de una población $X \sim N(\mu, \sigma^2)$, cuya función de densidad es
 
 $$
 f_{\mu, \sigma^{2}}\left(x_{1}, x_{2}, \ldots, x_{n}\right)=\frac{1}{\left(\sqrt{2 \pi \sigma^{2}}\right)^{n}} \exp \left\{-\frac{1}{2 \sigma^{2}} \sum_{i=1}^{n}\left(x_{i}-\mu\right)^{2}\right\}
@@ -1067,22 +1285,34 @@ $$
 Así, vemos que el estadístico $\left(\bar{X}, s^{2}\right)$ es suficiente para la estimación de $\left(\mu, \sigma^{2}\right)$.
 Si suponemos conocido uno de los dos parámetros $\sigma^{2}$ o $\mu$, podemos obtener una factorización en la que se ve que $\sum_{i=1}^{n}\left(x_{i}-\mu\right)^{2}$ es suficiente para $\sigma^{2}$ (conocido $\mu$ ) o $\bar{x}$ es suficiente para $\mu$ (conocido $\sigma^{2}$ ).
 
-En el ejemplo anterior se observa que el estadístico suficiente para un problema puede tener una dimensión superior a 1. En general, buscaremos el estadístico suficiente de menor dimensión posible, ya que a menor dimensión se elimina más información superflua. Si no es posible encontrarlo así, siempre podemos basarnos en el estadístico $T=\left(X_{1}, X_{2}, \ldots, X_{n}\right)$, que es suficiente pero de dimensión máxima y, por lo tanto, no aporta ninguna reducción al problema de información. Estas reflexiones llevan a enunciar el principio de suficiencia, que aconseja condensar al máximo la información relevante en un estadístico suficiente $T$ de la menor dimensión posible ("mínima") y seleccionar un estimador $T^{\prime}$ entre los estadísticos que sean función de la muestra a través de $T: T^{\prime}(\mathbf{X})=\varphi(T(\mathbf{X}))$.
+El ejemplo muestra que un estadístico suficiente puede tener varias componentes. Buscamos una reducción de los datos que conserve la información sobre el parámetro. La muestra completa $T=(X_1,\ldots,X_n)$ siempre es suficiente, pero no aporta ninguna reducción.
+
+La **suficiencia mínima** no se define por el número de componentes: un estadístico mínimamente suficiente es función de cualquier otro estadístico suficiente, salvo conjuntos de probabilidad cero. El principio de suficiencia aconseja basar la inferencia en una reducción suficiente adecuada y considerar estimadores de la forma $T'(\mathbf X)=\varphi(T(\mathbf X))$.
+
+::::
 
 ### Propiedades de los estadísticos suficientes
 
 Las siguientes propiedades se prueban de manera sencilla utilizando el teorema de factorización:
 
-1. Si $T$ es un estadístico suficiente para $\theta$ y $\varphi$ es una función inyectiva (o monótona diferenciable), entonces $T_{1}=\varphi(T)$ también es suficiente para $\theta$.
+1. Si $T$ es un estadístico suficiente para $\theta$ y $\varphi$ es una función inyectiva (por ejemplo, estrictamente monótona), entonces $T_{1}=\varphi(T)$ también es suficiente para $\theta$.
 
-Ejemplo 2.4.6 En la familia de la Poisson hemos visto que $\sum_{i=1}^{n} X_{i}$ es suficiente para $\lambda$. Entonces $\bar{X}=\varphi\left(\sum_{i=1}^{n} X_{i}\right)$, donde $\varphi(z)=(1 / n) z$ es inyectiva, es suficiente para $\lambda$.
-2. Si $T$ es un estadístico suficiente para $\theta$ y $\varphi$ es una función paramétrica monótona diferenciable, entonces $\varphi(T)$ también es suficiente para $\varphi(\theta)$.
-3. Si $T_{1}, T_{2}$ son dos estadísticos suficientes para $\theta$, entonces $T_{1}$ es función de $T_{2}$.
+::::{.ejemplo}
+
+**Ejemplo 7.9.6.**
+\nopagebreak[4]
+
+En la familia de la Poisson hemos visto que $\sum_{i=1}^{n} X_{i}$ es suficiente para $\lambda$. Entonces $\bar{X}=\varphi\left(\sum_{i=1}^{n} X_{i}\right)$, donde $\varphi(z)=(1 / n) z$ es inyectiva, es suficiente para $\lambda$.
+2. Una reparametrización inyectiva $\varphi(\theta)$ conserva la suficiencia de $T$. Para reemplazar además $T$ por $\varphi(T)$ sin perder información, se requiere una transformación inyectiva del estadístico, como en la propiedad anterior.
+3. Dos estadísticos suficientes no tienen por qué ser funciones uno del otro. Esa afirmación requiere que $T_1$ sea **mínimamente suficiente**: entonces es función de cualquier estadístico suficiente, salvo conjuntos de probabilidad cero. La dimensión pequeña por sí sola no define suficiencia mínima.
+
+
+::::
 
 ## Obtención de estimadores
 
-En el capítulo anterior hemos analizado el problema de la estimación puntual desde el punto de vista de, dado un estimador, ver ?qué tan bueno es? para estimar un parámetro.
-Otra cuestión que nos podemos plantear, de hecho la primera cuestión que hay que plantearse en la práctica, es cómo obtener un estimador ?razonablemente bueno? de un parámetro. De hecho, desde el punto de vista práctico parece razonable empezar por ver cómo se obtiene un estimador y, una vez obtenido, analizar ?cuán bueno resulta?.
+En las secciones anteriores de esta unidad hemos analizado el problema de la estimación puntual desde el punto de vista de, dado un estimador, ver «qué tan bueno es» para estimar un parámetro.
+Otra cuestión que nos podemos plantear, de hecho la primera cuestión que hay que plantearse en la práctica, es cómo obtener un estimador «razonablemente bueno» de un parámetro. De hecho, desde el punto de vista práctico parece razonable empezar por ver cómo se obtiene un estimador y, una vez obtenido, analizar «cuán bueno resulta».
 Existen muchos métodos para obtener estimadores, cada uno de los cuales puede llevarnos a unos resultados de diferente calidad.
 Los principales métodos de estimación son:
 
@@ -1100,16 +1330,16 @@ Dado que estos últimos son estimadores consistentes de los momentos poblacional
 Algunos ejemplos típicos de estimadores basados en el método de los momentos son:
 
 $$
-\widehat{\mu}=\bar{X}_{n} \quad \widehat{\sigma}=\sqrt{S^{2}} \quad \widehat{\sigma^{2}}=S^{2}
+\widehat\mu=\bar X_n,\qquad \widehat{\sigma^2}=s^2=\frac1n\sum_{i=1}^n(X_i-\bar X_n)^2,\qquad \widehat\sigma=\sqrt{s^2}
 $$
 
-Sea un modelo estadístico, $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$, y $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X$. Sean $m_{1}, m_{2}, ?, m_{k}$ los momentos poblacionales de orden $1,2, ?, k$ de $X$, que suponemos que existen,
+Sea un modelo estadístico, $\left\{X \sim F_{\theta}: \theta \in \Theta\right\}$, y $X_{1}, X_{2}, \ldots, X_{n}$ una muestra aleatoria simple de $X$. Sean $m_1,m_2,\ldots,m_k$ los momentos poblacionales de orden $1,2,\ldots,k$ de $X$, que suponemos que existen,
 
 $$
 m_{k}=E\left(X^{k}\right)
 $$
 
-y $a_{1}, a_{2}, ?, a_{k}$ los momentos muestrales respectivos
+y $a_1,a_2,\ldots,a_k$ los momentos muestrales respectivos
 
 $$
 a_{k}\left(X_{1}, X_{2}, \ldots, X_{n}\right)=\frac{1}{n} \sum_{i=1}^{n} X_{i}^{k}
@@ -1122,7 +1352,7 @@ $$
 $$
 
 donde $h$ es una función conocida.
-Definició 3.1 El método de los momentos consiste en estimar $\theta$ por el estadístico
+**Definición 7.10.** El método de los momentos consiste en estimar $\theta$ por el estadístico
 
 $$
 T(\mathbf{X})=h\left(a_{1}, a_{2}, \ldots, a_{p}\right)
@@ -1137,77 +1367,69 @@ $$
 a_{k}\left(X_{1}, X_{2}, \ldots, X_{n}\right)=\frac{1}{n} \sum_{i=1}^{n} X_{i}^{k} \xrightarrow{P} E\left(X^{k}\right),
 $$
 
-de modo que si lo que queremos es estimar los momentos muestrales, el método garantiza que los estimadores son consistentes y sin sesgo.
+si $E(|X|^k)<\infty$. Para estimar los **momentos poblacionales**, los momentos muestrales son insesgados y consistentes. Una función no lineal de ellos no hereda automáticamente la insesgadez.
 
-En este caso, además, los estimadores son asintóticamente normales. Si lo que se desea estimar es una función $h$ continua de los momentos, entonces el método garantiza que el estimador $T(\mathbf{X})$ es consistente y, bajo ciertas condiciones de regularidad, también es asintóticamente normal.
+Para aplicar el TCL al momento de orden $k$ se requiere además $0<\operatorname{Var}(X^k)<\infty$. Bajo esa condición, su versión tipificada converge a la normal estándar. Si lo que se desea estimar es una función $h$ continua de los momentos, entonces el método garantiza que el estimador $T(\mathbf{X})$ es consistente y, bajo ciertas condiciones de regularidad, también es asintóticamente normal.
 
-Ejemplo 3.1.1 Sea $X \sim \Gamma(p, \alpha)$. Queremos estimar $p$ y $\alpha$. En lugar de conocer la función $h\left(\theta_{1}, \theta_{2}\right)$ sabemos que:
+::::{.ejemplo}
 
-$$
-\begin{aligned}
-m_{1} & =\frac{p}{\alpha}=E(X) \\
-m_{2} & =\frac{p(p+1)}{\alpha^{2}}=E\left(X^{2}\right) \\
-& =V(X)+[E(X)]^{2}=\frac{p}{\alpha^{2}}+\left(\frac{p}{\alpha}\right)^{2}=\frac{p^{2}+p}{\alpha^{2}}=
-\end{aligned}
-$$
+**Ejemplo 7.11.1.**
+\nopagebreak[4]
 
-De modo que podemos obtener las funciones deseadas ?aislando? p y $\alpha$ como funciones de $m_{1}$ y $m_{2}$ :
+Sea $X\sim G(\alpha,p)$, con **escala** $\alpha>0$ y forma $p>0$, como en U3/U6. Queremos estimar ambos parámetros. Los dos primeros momentos son
 
 $$
-\begin{aligned}
-\alpha^{2} & =\frac{p^{2}}{m_{1}^{2}} \\
-\alpha^{2} & =\frac{p(p+1)}{m_{2}}
-\end{aligned}
+m_1=p\alpha,\qquad m_2=p(p+1)\alpha^2,
 $$
 
-Procediendo por igualación:
+porque $\operatorname{Var}(X)=p\alpha^2$ y $m_2=\operatorname{Var}(X)+m_1^2$. Despejamos sin cambiar la parametrización:
 
 $$
-\begin{aligned}
-& \frac{p^{2}}{m_{1}^{2}}=\frac{p(p+1)}{m_{2}} \\
-& \frac{p}{m_{1}}=\frac{p+1}{m_{2}} \\
-& p m_{2}=p m_{1}^{2}+m_{1}^{2} \\
-& p\left(m_{2}-m_{1}^{2}\right)=m_{1}^{2} \\
-& p=\frac{m_{1}^{2}}{m_{2}-m_{1}^{2}} \\
-& \alpha=\frac{m_{1}^{2}}{m_{2}-m_{1}^{2}} \\
-& m_{1}
-\end{aligned} \frac{m_{1}}{m_{2}-m_{1}^{2}} .
+m_2-m_1^2=p\alpha^2,\qquad
+\alpha=\frac{m_2-m_1^2}{m_1},\qquad
+p=\frac{m_1^2}{m_2-m_1^2}.
 $$
 
-Los estimadores por el método de los momentos se obtendrán ahora sustituyendo $p$ y $\alpha$ por $\hat{p}$ y $\hat{\alpha}$ en la expresión anterior, es decir:
+Sustituyendo los momentos poblacionales por los muestrales,
 
 $$
-\widehat{p}=\frac{a_{1}^{2}}{a_{2}-a_{1}^{2}}
+\widehat\alpha=\frac{a_2-a_1^2}{a_1},\qquad
+\widehat p=\frac{a_1^2}{a_2-a_1^2}.
 $$
 
-Hacemos lo mismo para el parámetro $\alpha$ :
+Se requiere $a_1>0$ y $a_2>a_1^2$. La tasa equivalente se estima por $1/\widehat\alpha$; no debe confundirse con la escala. En R: `shape = p_hat, scale = alpha_hat`.
 
-$$
-\widehat{\alpha}=\frac{a_{1}}{a_{2}-a_{1}^{2}}
-$$
+
+
+::::
 
 ## El método del máximo de verosimilitud
 
 #### Introducción
 
-El método de la máxima verosimilitud, introducido por Fisher, es un método de estimación que se basa en la función de verosimilitud, presentada en el capítulo anterior. Básicamente consiste en tomar como estimadores de los parámetros aquellos valores que hagan más probable observar precisamente lo que se ha observado, es decir, que hagan que la muestra observada resulte más verosímil.
+El método de la máxima verosimilitud, introducido por Fisher, es un método de estimación que se basa en la función de verosimilitud, presentada antes en esta unidad. Básicamente consiste en tomar como estimadores de los parámetros aquellos valores que hagan más probable observar precisamente lo que se ha observado, es decir, que hagan que la muestra observada resulte más verosímil.
 
-Ejemplo 3.2.1 Tomemos 5 papeles. En cada uno de ellos ponemos o bien un ?+? o bien un ?-?, sin que se sepa qué hay en cada papel, y los guardamos en una bolsa. Nuestro objetivo es estimar el número de papeles con el signo ?? escrito. Extraemos tres papeles, devolviéndolos a la bolsa después de cada extracción, y observamos que ha salido lo siguiente: ?++-?. Los valores posibles para la probabilidad de ?-?, llamémosla p, son:
+::::{.ejemplo}
+
+**Ejemplo 7.12.1.**
+\nopagebreak[4]
+
+Tomemos 5 papeles. En cada uno de ellos ponemos o bien un «+» o bien un «-», sin que se sepa qué hay en cada papel, y los guardamos en una bolsa. Nuestro objetivo es estimar el número de papeles con el signo «-» escrito. Extraemos tres papeles, devolviéndolos a la bolsa después de cada extracción, y observamos que ha salido lo siguiente: «++-». Los valores posibles son $p\in\{0,0.2,0.4,0.6,0.8,1\}$. Los extremos 0 y 1 hacen imposible observar ambos signos; para los restantes:
 
 | En la bolsa hay | $p$ |
 | :---: | :---: |
-| $4 ?+$ ?, 1 ?-? | 0,2 |
-| $3 ?+$ ?, 2 ?-? | 0,4 |
-| $2 ?+$ ?, 3 ?-? | 0,6 |
-| $1 ?+$ ?, 4 ?-? | 0,8 |
+| $4$ «+», $1$ «-» | 0,2 |
+| $3$ «+», $2$ «-» | 0,4 |
+| $2$ «+», $3$ «-» | 0,6 |
+| $1$ «+», $4$ «-» | 0,8 |
 
-Supongamos que la variable $X$ mide el número de ?-? en tres extracciones consecutivas y que, por tanto, sigue una distribución binomial:
+Supongamos que la variable $X$ mide el número de «-» en tres extracciones consecutivas y que, por tanto, sigue una distribución binomial:
 
 $$
-X \sim B(3, p(?-?))
+X \sim B(3,p)
 $$
 
-La probabilidad de sacar un ?-? es:
+La probabilidad de observar exactamente un signo menos en las tres extracciones es:
 
 $$
 P_{p}[X=1]=\binom{3}{1} \cdot p^{1}(1-p)^{2}
@@ -1224,10 +1446,13 @@ Para cada uno de los valores de p, las probabilidades quedan asi:
 
 El valor de p que da una probabilidad mayor a la muestra, es decir, que la hace más verosímil, es $p=0.4$. El método del máximo de verosimilitud consiste precisamente en tomar este valor como estimación de $p$.
 
+
+::::
+
 #### La función de verosimilitud
 
 Una vez introducido el método con un ejemplo, podemos pasar a definirlo con mayor precisión. Para ello, comenzaremos con el concepto de función de verosimilitud.
-En el capítulo anterior presentamos la función de verosimilitud como la función que resulta de considerar que, en la función de probabilidad de la muestra, el parámetro es variable y la muestra queda fija. Es decir:
+Antes presentamos la función de verosimilitud como la función que resulta de considerar que, en la función de probabilidad de la muestra, el parámetro es variable y la muestra queda fija. Es decir:
 
 $$
 \underbrace{f\left(x_{1}, x_{2}, \ldots, x_{n} ; \theta\right)}_{\mathbf{x} \text { variable, } \theta \text { fijo }} \longrightarrow \underbrace{L\left(\theta ; x_{1}, x_{2}, \ldots, x_{n}\right)}_{\mathbf{x} \text { fija, } \theta \text { variable }}
@@ -1252,14 +1477,14 @@ L\left(x_{1}, x_{2}, \ldots, x_{n} ; \theta\right) & =P_{p}[X=1], x=0,0.2,0.4, \
 \end{aligned}
 $$
 
-En el caso de las distribuciones absolutamente continuas, el significado de la función de verosimilitud ya no es intuitivamente tan claro como en el caso de las discretas. En este caso, la función de densidad de la muestra ya no representa la probabilidad de esta como en el caso de las discretas. Algunos autores intentan solucionar esto explicando que existe una conocida aproximación en que la función de densidad es la probabilidad de un suceso ?infinitesimal?.
+En el caso de las distribuciones absolutamente continuas, el significado de la función de verosimilitud ya no es intuitivamente tan claro como en el caso de las discretas. En este caso, la función de densidad de la muestra ya no representa la probabilidad de esta como en el caso de las discretas. Algunos autores intentan solucionar esto explicando que existe una conocida aproximación en que la función de densidad permite aproximar la probabilidad de un intervalo pequeño al multiplicarla por su anchura. La densidad sola no es una probabilidad.
 Lo que es importante en la función de verosimilitud, a la hora de hacer inferencias, es la parte que es función del parámetro. Esto hace que a menudo se considere que la expresión de la función de verosimilitud mantenga solo aquella parte de $f\left(x_{1}, x_{2}, \ldots, x_{n} ; \theta\right)$ que depende de $\theta$, ignorando la parte que dependa solo de la muestra. Es decir, si podemos factorizar $f\left(x_{1}, x_{2}, \ldots, x_{n} ; \theta\right)$ como
 
 $$
 f(\mathbf{x} ; \theta)=c(\mathbf{x}) \cdot g(\mathbf{x} ; \theta)
 $$
 
-podremos prescindir de la ?constante? $c(x)$ (constante porque no depende de $\theta$ ) al considerar la verosimilitud.
+podremos prescindir de la «constante» $c(x)$ (constante porque no depende de $\theta$ ) al considerar la verosimilitud.
 
 $$
 L(\theta ; \mathbf{x})=g(\mathbf{x} ; \theta) \propto f(\mathbf{x} ; \theta)
@@ -1267,7 +1492,12 @@ $$
 
 Esto implica que $L(\theta ; \mathbf{x})$ no tiene por qué integrar a 1 , como en el caso de las probabilidades, y que depende de las unidades de medida.
 
-Ejemplo 3.2.2 Si $X$ es discreta, $X \sim \mathcal{P}(\lambda)$, y suponemos $n=1$ (muestras de tamaño 1), tenemos que la f.d.p. de la muestra es:
+::::{.ejemplo}
+
+**Ejemplo 7.12.2.**
+\nopagebreak[4]
+
+Si $X$ es discreta, $X \sim \mathcal{P}(\lambda)$, y suponemos $n=1$ (muestras de tamaño 1), tenemos que la f.d.p. de la muestra es:
 
 $$
 P[x ; \lambda]=e^{-\lambda} \frac{\lambda^{x}}{x!}
@@ -1285,7 +1515,15 @@ $$
 L(\lambda ; 5)=e^{-\lambda} \lambda^{5} \propto P[\mathbf{x} ; \lambda] .
 $$
 
-Ejemplo 3.2.3 Si dada una muestra de tamaño 1, por ejemplo, $x=2$, de una ley de Poisson $\mathcal{P}(\lambda)$ queremos comparar sus verosimilitudes respecto de los valores del parámetro $\lambda=1.5$ o $\lambda=3$, lo que haremos será basarnos en la razón de verosimilitudes:
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.12.3.**
+\nopagebreak[4]
+
+Si dada una muestra de tamaño 1, por ejemplo, $x=2$, de una ley de Poisson $\mathcal{P}(\lambda)$ queremos comparar sus verosimilitudes respecto de los valores del parámetro $\lambda=1.5$ o $\lambda=3$, lo que haremos será basarnos en la razón de verosimilitudes:
 
 $$
 \begin{aligned}
@@ -1296,16 +1534,19 @@ $$
 
 Como se observa, al basarnos en la razón de verosimilitudes, la parte correspondiente solo a la muestra no se toma en cuenta. La razón de verosimilitudes sugiere que el valor $\lambda=1.5$ hace la muestra más verosímil.
 
+
+::::
+
 #### El método del máximo de verosimilitud
 
 Si partimos de las dos ideas que hemos visto en la introducción:
 
-- Escoger como estimación el valor que maximice la probabilidad de la muestra observada.
-- La verosimilitud de la muestra es una aproximación a la probabilidad de esta como función del valor del parámetro.
+- Escoger como estimación el valor que maximice la masa o densidad conjunta evaluada en los datos observados.
+- La verosimilitud es la masa o densidad conjunta evaluada en los datos observados y considerada como función del parámetro. En modelos continuos no es la probabilidad de una muestra puntual.
 
 Una forma razonable de definir el EMV es entonces como aquel que maximice la verosimilitud.
 
-Definició 3.2 Un estimador $T: \Omega \longrightarrow \Theta$ es un estimador del máximo de verosimilitud para el parámetro $\theta$ si cumple:
+**Definición 7.11.** Un estimador $T: \mathcal X^n \longrightarrow \Theta$ es un estimador del máximo de verosimilitud para el parámetro $\theta$ si cumple:
 
 $$
 L(T(\mathbf{x}) ; \mathbf{x})=\sup _{\theta \in \Theta} L(\theta ; \mathbf{x})
@@ -1313,7 +1554,12 @@ $$
 
 Como suele ocurrir en problemas de maximización, este valor ni existe necesariamente ni tiene por qué ser único. Ahora bien, bajo ciertas condiciones (las habituales para los problemas de máximos y mínimos) el problema se podrá reducir a buscar un máximo para la función de verosimilitud.
 
-Ejemplo 3.2.4 Supongamos que $x_{1}, \ldots, x_{n}$ es una muestra de una población de Bernouilli, $X \sim B e(p)$, donde queremos estimar p. La función de masa de la probabilidad de $X$ es:
+::::{.ejemplo}
+
+**Ejemplo 7.12.4.**
+\nopagebreak[4]
+
+Supongamos que $x_{1}, \ldots, x_{n}$ es una muestra de una población de Bernoulli, $X \sim B e(p)$, donde queremos estimar p. La función de masa de la probabilidad de $X$ es:
 
 $$
 P\left[X=x_{i}\right]=P\left(x_{i} ; p\right)=p^{x_{i}}(1-p)^{1-x_{i}} \text { donde } x_{i} \in\{0,1\} ; i=1, \ldots, n
@@ -1346,47 +1592,67 @@ $$
 Si la segunda derivada es negativa en $\widehat{p}$ entonces será un máximo:
 
 $$
-\begin{aligned}
-\frac{\partial^{2} \ln L(p ; x)}{\partial p^{2}} & =\frac{\partial}{\partial p}\left(\frac{\sum_{i=1}^{n} x_{i}-n p}{p(1-p)}\right)=\frac{-n[p(1-p)]-\left(\sum_{i=1}^{n} x_{i}-n p\right) \cdot(1-2 p)}{p^{2}\left(1-p^{2}\right)}= \\
-& =\frac{-n p+n p^{2}-\sum_{i=1}^{n} x_{i}-n p-2 p \sum_{i=1}^{n} x_{i}-2 n p^{2}}{p^{2}(1-p)^{2}}= \\
-& =\frac{\left[\sum_{i=1}^{n} x_{i}(1+2 p)-n p^{2}\right]}{p^{2} \cdot(1-p)^{2}}
-\end{aligned}
+\frac{\partial^2\log L(p;\mathbf x)}{\partial p^2}
+=-\frac{\sum_i x_i}{p^2}-\frac{n-\sum_i x_i}{(1-p)^2}<0,\qquad 0<p<1.
 $$
 
-que es negativa cuando $p=\hat{p}$, de forma que $\hat{p}$ es efectivamente un máximo.
+Si $0<\sum_i x_i<n$, la raíz interior es el máximo. Si todas las observaciones son cero o todas son uno, el máximo está en $\hat p=0$ o $\hat p=1$, respectivamente, al permitir $p\in[0,1]$. Si el modelo restringe $p$ a $(0,1)$, en esos dos casos solo existe un supremo en la frontera.
 El método analítico expuesto en el ejemplo anterior, consistente en el cálculo de un extremo de una función, no se puede aplicar en todas las situaciones. En estos casos, una alternativa puede ser estudiar directamente la función de verosimilitud. Veamos un ejemplo:
 
-Ejemplo 3.2.5 Sea $X_{1}, \ldots, X_{n} \stackrel{i i d}{\sim} X \sim U(0, \theta) \quad \theta>0$ desconocido. Sabemos que:
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.12.5.**
+\nopagebreak[4]
+
+Sea $X_{1}, \ldots, X_{n} \stackrel{i i d}{\sim} X \sim U(0, \theta) \quad \theta>0$ desconocido. Sabemos que:
 
 $$
-f(x ; \theta)=\left\{\begin{array}{c}
-\frac{1}{\theta} \text { si } 0<\min \left\{x_{i}\right\} \leq \max \left\{x_{i}\right\} \leq \theta \\
-0 \quad \text { en caso contrario }
-\end{array}\right\}
+L(\theta;\mathbf x)=\theta^{-n}\mathbf 1_{\{0<\min_i x_i,\ \max_i x_i\le\theta\}}.
 $$
 
-La derivada respecto a $\theta$ es $-\frac{n}{\theta^{n-1}}$, que se anula cuando $\theta \underset{n \rightarrow \infty}{\longrightarrow} \infty$ que lleva a una solución sin sentido de la ecuación de verosimilitud. Una inspección de la gráfica de la función de verosimilitud revela que el EMV, en este caso,
+En el tramo $\theta>\max_i x_i$, la derivada es $-n\theta^{-n-1}<0$: no hay raíz interior. El máximo se alcanza en el extremo admisible $\theta=\max_i x_i$, como ilustra la figura \@ref(fig:u7-uniforme). Por tanto, el EMV
 
-Figura 3.1: Función de verosimilitud para una distribución uniforme
-es $\max \left\{X_{i}, \ldots, X_{n}\right\}$. Efectivamente, consideremos cualquier otro valor $\theta^{*}$ diferente del máximo:
+es $X_{(n)}=\max\{X_1,\ldots,X_n\}$. Efectivamente, consideremos cualquier otro valor $\theta^{*}$ diferente del máximo:
 
 $$
 \begin{aligned}
-& \text { Si } \theta^{*}>X_{(n)} \Rightarrow \frac{1}{\left(\theta^{*}\right)^{n}}<\frac{1}{\left(X_{n}\right)^{n}}, \\
+& \text { Si } \theta^{*}>X_{(n)} \Rightarrow \frac{1}{\left(\theta^{*}\right)^{n}}<\frac{1}{\left(X_{(n)}\right)^n}, \\
 & \text { Si } \theta^{*}<X_{(n)} \Rightarrow L\left(\theta^{*} ; \mathbf{x}\right)=0
 \end{aligned}
 $$
 
-ya que si un estimador toma un valor inferior al máximo de la muestra habrá algún valor muestral, $x_{i}$ para el cual se verificará que $\theta^{*}<x_{i}$, lo que hace la muestra inverosímil, y por tanto el estimador no es admisible.
-A la vista de lo anterior, deducimos que el valor que maximiza $L(\theta ; \mathbf{x})$ es el máximo de la muestra.
+ya que si un estimador toma un valor inferior al máximo de la muestra habrá algún valor muestral, $x_{i}$ para el cual se verificará que $\theta^{*}<x_{i}$, lo que hace la muestra inverosímil, y por tanto ese valor del parámetro no es compatible con la muestra. Aquí no se está usando el concepto de admisibilidad respecto a una función de pérdida.
+A la vista de lo anterior, el EMV es el máximo muestral. Hemos usado una versión de la densidad que incluye el extremo superior; como en otros modelos de soporte dependiente del parámetro, esta convención importa al maximizar en la frontera.
 
-Ejemplo 3.2.6 El método del máximo de verosimilitud se extiende de forma inmediata a los parámetros $K$-dimensionales. Consideremos el caso de la
+```{r u7-uniforme, echo=knitr::is_html_output(), fig.pos="H", fig.width=6.5, fig.height=4, out.width="95%", fig.align="center", fig.cap="Verosimilitud relativa de cinco observaciones uniformes con máximo observado 2.4.", fig.alt="La verosimilitud es cero por debajo de 2.4; alcanza su máximo en 2.4 y decrece después."}
+u7_theta <- seq(2.4,6,length.out=251)
+u7_uni <- data.frame(theta=u7_theta,relativa=(2.4/u7_theta)^5)
+ggplot2::ggplot(u7_uni,ggplot2::aes(theta,relativa)) +
+  ggplot2::geom_line(colour="#356a9a",linewidth=.8) +
+  ggplot2::annotate("segment",x=1,xend=2.4,y=0,yend=0) +
+  ggplot2::annotate("point",x=2.4,y=1,colour="#2f7d4a",size=2) +
+  ggplot2::theme_minimal() + ggplot2::labs(x="Extremo poblacional theta",y="Verosimilitud relativa")
+```
+
+
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 7.12.6.**
+\nopagebreak[4]
+
+El método del máximo de verosimilitud se extiende de forma inmediata a los parámetros $K$-dimensionales. Consideremos el caso de la
 ley normal $X \sim N\left(\mu, \sigma^{2}\right)$. Aquí el parámetro $\theta$ es bidimensional, es decir: $\theta=\left(\mu, \sigma^{2}\right) \in \Theta=\mathbb{R} \times \mathbb{R}^{+}$
 
 1. La función de verosimilitud de una muestra de tamaño $n$ es:
 
 $$
-L\left(\left(\mu, \sigma^{2}\right) ; \mathbf{x}\right)=\prod_{i=1}^{n} \frac{1}{\sqrt{2 \pi \sigma^{2}}} e^{-\frac{\left(x_{i}-\mu\right)^{2}}{2 \sigma^{2}}}=\frac{1}{(2 \pi)^{n / 2}\left(\sigma^{2}(n / 2\right.} e^{-\frac{\sum_{i=1}^{n}\left(x_{i}-\mu\right)^{2}}{2 \sigma^{2}}}
+L\left(\left(\mu, \sigma^{2}\right) ; \mathbf{x}\right)=\prod_{i=1}^{n} \frac{1}{\sqrt{2 \pi \sigma^{2}}} e^{-\frac{\left(x_{i}-\mu\right)^{2}}{2 \sigma^{2}}}=\frac{1}{(2 \pi)^{n / 2}(\sigma^2)^{n/2}} e^{-\frac{\sum_{i=1}^{n}\left(x_{i}-\mu\right)^{2}}{2 \sigma^{2}}}
 $$
 
 2. Sacando logaritmos
@@ -1395,7 +1661,7 @@ $$
 \log L\left(\left(\mu, \sigma^{2}\right) ; \mathbf{x}\right)=-\frac{n}{2} \log (2 \pi)-\frac{n}{2} \log \left(\sigma^{2}\right)-\frac{\sum_{i=1}^{n}\left(x_{i}-\mu\right)^{2}}{2 \sigma^{2}}
 $$
 
-3. La derivada de $L()$ es la matriz de derivadas:
+3. El gradiente de la log-verosimilitud es:
 
 $$
 D \log L\left(\left(\mu, \sigma^{2}\right) ; \mathbf{x}\right)=\binom{\frac{\partial \log L\left(\left(\mu, \sigma^{2}\right) ; \mathbf{x}\right)}{\partial \mu}}{\frac{\partial \log L\left(\left(\mu, \sigma^{2}\right) ; \mathbf{x}\right)}{\partial \sigma^{2}}}=\left\{\begin{array}{c}
@@ -1416,7 +1682,7 @@ $$
 de donde las raíces de la ecuación de verosimilitud son:
 
 $$
-\hat{m} u=\bar{x}, \quad \hat{\sigma}^{2}=\frac{\sum_{i=1}^{n}\left(x_{i}-\bar{x}\right)^{2}}{n}=s^{2} .
+\hat\mu=\bar x, \quad \hat{\sigma}^{2}=\frac{\sum_{i=1}^{n}\left(x_{i}-\bar{x}\right)^{2}}{n}=s^{2} .
 $$
 
 5. Para decidir si las raíces de la ecuación de verosimilitud corresponden a un máximo, analizamos la matriz de derivadas segundas, denominada Hessiana.
@@ -1428,7 +1694,7 @@ H=\left(\begin{array}{cc}
 \end{array}\right)
 $$
 
-Una condición suficiente para que un punto $\left(x_{0}, y_{0}\right)$ sea un máximo es que el determinante de $H$ sea positivo y el menor en la posición ?11? negativo, es decir:
+Una condición suficiente para que un punto $\left(x_{0}, y_{0}\right)$ sea un máximo es que el determinante de $H$ sea positivo y el menor en la posición (1,1) negativo, es decir:
 $S i|H|>\left.0 y \frac{\partial^{2} z}{\partial x^{2}}\right|_{\left(x_{0}, y_{0}\right)}<0 \Longrightarrow$ Hay un máximo relativo en $\left(x_{0}, y_{0}\right)$.
 Si evaluamos el Hessiano en el punto $\left(\bar{x}, s^{2}\right)$ tenemos:
 
@@ -1439,4 +1705,8 @@ H=\left(\begin{array}{cc}
 \end{array}\right) .
 $$
 
-Las condiciones de extremo que hemos dado más arriba se verifican: $H_{11}<0 y|H|>0$, de manera que podemos concluir que el estimador del máximo de verosimilitud de $\left(\mu, \sigma^{2}\right)$ es, efectivamente, $\left(\bar{x}, s^{2}\right)$.
+Para una muestra no constante, $s^2>0$, las condiciones de extremo se verifican: $H_{11}<0$ y $|H|>0$, de manera que podemos concluir que el estimador del máximo de verosimilitud de $\left(\mu, \sigma^{2}\right)$ es, efectivamente, $\left(\bar{x}, s^{2}\right)$.
+
+Si todas las observaciones coinciden, $s^2=0$ y la verosimilitud normal no está acotada cuando $\sigma^2\downarrow0$ y $\mu=\bar x$. En el espacio $\sigma^2>0$ no hay entonces un EMV finito de ambos parámetros.
+
+::::

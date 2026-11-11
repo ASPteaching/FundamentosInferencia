@@ -12,7 +12,7 @@ $$
 Considere los siguientes cinco estimadores de $\theta$ :
 
 $$
-\hat{\theta}_{1}=Y_{1}, \quad \hat{\theta}_{2}=\frac{Y_{1}+Y_{2}}{2}, \quad \hat{\theta}_{3}=\frac{Y_{1}+2 Y_{2}}{3}, \quad \hat{\theta}_{4}=min\left(Y_{1}, Y_{2}, Y_{3}\right), \quad \hat{\theta}_{5}=\bar{Y}
+\begin{aligned} &\hat{\theta}_{1}=Y_{1}, \quad \hat{\theta}_{2}=\frac{Y_{1}+Y_{2}}{2}, \quad \hat{\theta}_{3}=\frac{Y_{1}+2 Y_{2}}{3}, \\ &\hat{\theta}_{4}=\min\left(Y_{1}, Y_{2}, Y_{3}\right), \quad \hat{\theta}_{5}=\bar{Y}\end{aligned}
 $$
 
 a. ¿Cuáles de estos estimadores son insesgados?
@@ -144,7 +144,8 @@ Resumimos las varianzas calculadas:
 
 La varianza de $\hat{\theta}_5 = \bar{Y}$ es la menor entre los estimadores insesgados.
 
-De hecho, desde un punto de vista teórico este es el resultado que cabría esperar (haciendo otros cálculos, que no hemos introducido aquí) porque, al tratarse de un estimador insesgado y función del estadístico suficiente (la suma de todas las observaciones) la media muestral, $\bar{Y}$, es el estimador de varianza mínima para $\theta$ en la familia exponencial
+Además, en este modelo regular $I_n(\theta)=n/\theta^2$ y $\operatorname{Var}(\bar Y)=\theta^2/n$: la media alcanza la cota de Cramér–Rao y es de mínima varianza entre todos los estimadores insesgados. Ser función de un estadístico suficiente, por sí solo, no basta para esa conclusión.
+
 ### Apéndice 1: Distribución del mínimo
 
 Para justificar que el valor esperado de $\min(Y_1, Y_2, Y_3)$ para una muestra de tamaño 3 de una distribución exponencial es $\frac{\theta}{3}$, necesitamos considerar las propiedades de la distribución exponencial y cómo se comporta el mínimo de variables independientes e idénticamente distribuidas.
@@ -157,7 +158,7 @@ $$
 f_Y(y) = \frac{1}{\theta} e^{-y/\theta}, \quad y > 0.
 $$
 
-El mínimo de estas variables, $M = \min(Y_1, Y_2, Y_3)$, también es una variable aleatoria. Su función de distribución acumulativa (CDF) $F_M(m)$ es la probabilidad de que todos los valores $Y_i$ sean mayores que $m$:
+El mínimo de estas variables, $M = \min(Y_1, Y_2, Y_3)$, también es una variable aleatoria. Su función de distribución acumulativa $F_M(m)$ se obtiene por el complemento del suceso en que todos los valores $Y_i$ son mayores que $m$:
 
 $$
 F_M(m) = P(M \leq m) = 1 - P(Y_1 > m \text{ y } Y_2 > m \text{ y } Y_3 > m).
@@ -231,16 +232,15 @@ $$
 
 El valor esperado del mínimo de $Y_1, Y_2, Y_3$, que son independientes y siguen una distribución exponencial con parámetro $\theta$, es $\frac{\theta}{3}$. 
 
-Observemos que esta dependencia del tamaño de la muestra se puede interpretar como que, aunque para muestras finitas, es imposible que se alcance el mínimo valor posible de la distribución, a medida que la muestra sea más grande la esperanza del mínimo disminuirá, y con ella el sesgo, por lo que se trata de un estimador _asintóticamente insesgado.
-
+Para una muestra de tamaño $n$, el mínimo tiene esperanza $\theta/n$ y converge a cero. Por tanto, **no es asintóticamente insesgado para estimar $\theta$**: su sesgo es $\theta/n-\theta\to-\theta$. Aproximarse al extremo inferior cero no lo convierte en un buen estimador de la media $\theta$.
 
 ## Ejercicio 2 
 <!-- [Propi] -->
 
-Considere una distribución uniforme en el intervalo $(0, \theta)$. Para estimar $\theta$ se consideran dos estimadores $\theta_1 = max(X1,...X_n)$ y $\theta_2 = 2 \overline{X}$ donde $\overline{X}$ es la media aritmética.
+Considere una distribución uniforme en el intervalo $(0, \theta)$. Para estimar $\theta$ se consideran dos estimadores $\hat\theta_1=\max(X_1,\ldots,X_n)$ y $\theta_2 = 2 \overline{X}$ donde $\overline{X}$ es la media aritmética.
 
 a. ¿Alguno de estos estimadores es insesgado?
-b. Simula 1000 muestras de una distribución uniforme $(0,1)$ y a partir de estas estima $E[\hat \theta_1]$ y $E[\hat \theta_2 ]$ mediante la media aritmética de los valores de los estimadores sobre las 1000 réplicas de simulación. Que puedes decir en este caso del sesgo de cada estimador?
+b. Simula 1000 muestras de tamaño $n=10$ de una distribución uniforme $(0,1)$ y a partir de estas estima $E[\hat \theta_1]$ y $E[\hat \theta_2 ]$ mediante la media aritmética de los valores de los estimadores sobre las 1000 réplicas de simulación. Que puedes decir en este caso del sesgo de cada estimador?
 c. ¿Como podríamos utilizar las simulaciones anteriores para estimar la varianza de cada estimador? ¿Cual de los dos resulta más eficiente?
 
 **SOLUCIÓN**
@@ -328,7 +328,7 @@ De las simulaciones obtenemos:
 
 Es posible calcular la varianza analísticamente de forma similar a como se ha calculado la esperanza del mínimo en el ejercicio anterior.
 
-EN este ejercicio nos centraremos en la estimación de dichas varianzas mediante simulación.
+En este ejercicio nos centraremos en la estimación de dichas varianzas mediante simulación.
 
 #### Estimación de la varianza
 
@@ -352,10 +352,10 @@ varianzas
 
 #### Resultados de las simulaciones
 
-De las simulaciones obtenemos:
+Las simulaciones fluctúan alrededor de los valores teóricos para $n=10$ y $\theta=1$:
 
-- $\widehat{Var}(\hat{\theta}_1) \approx 0.0083$
-- $\widehat{Var}(\hat{\theta}_2) \approx 0.0167$
+- $\widehat{Var}(\hat{\theta}_1)\approx0.0069$
+- $\widehat{Var}(\hat{\theta}_2)\approx0.0333$
 
 #### Eficiencia relativa
 
@@ -372,15 +372,14 @@ eficiencia <- varianzas[2] / varianzas[1]
 eficiencia
 ```
 
-El resultado indica que $\hat{\theta}_1$ es más eficiente que $\hat{\theta}_2$ en términos de varianza, ya que tiene menor varianza.
+El máximo tiene menor varianza, pero es sesgado: para comparar precisión total conviene usar el EQM. En general, $\operatorname{Var}(\hat\theta_1)=n\theta^2/[(n+1)^2(n+2)]$ y $\operatorname{Var}(2\bar X)=\theta^2/(3n)$. El máximo tiene EQM $2\theta^2/[(n+1)(n+2)]$; para $n=10$ vale 0.0152 frente a 0.0333 de $2\bar X$.
 
 
 ### Conclusión
 
 - **Insesgadez**: $\hat{\theta}_2$ es insesgado, mientras que $\hat{\theta}_1$ presenta sesgo.
-- **Varianza**: $\hat{\theta}_1$ tiene menor varianza que $\hat{\theta}_2$, siendo más eficiente.
-- **Elección del estimador**: Si el sesgo de $\hat{\theta}_1$ puede aceptarse o corregirse (por ejemplo, con $\frac{n+1}{n}\hat{\theta}_1$), resulta preferible debido a su mayor eficiencia. De lo contrario, $\hat{\theta}_2$ es una opción válida como estimador insesgado.
-
+- **Varianza y EQM**: para $n=10$, el máximo tiene menor varianza y menor EQM; no se compara eficiencia entre insesgados sin tener en cuenta su sesgo.
+- **Elección del estimador**: para este tamaño, el máximo es preferible por EQM. Si exigimos insesgadez, podemos usar el máximo corregido $(n+1)\hat\theta_1/n$, cuya varianza es $\theta^2/[n(n+2)]$, y compararlo con $2\bar X$.
 
 ## Ejercicio 3 
 
@@ -459,11 +458,11 @@ Esto implica que $\hat\theta_2$ es más eficiente que $\hat\theta_1$, ya que su 
 
 1. **Para $\hat\theta_1$:** 
 
-No es consistente porque su varianza no disminuye a medida que el tamaño muestral $n$ crece. Permanece constante en $\theta^2$.
+No es consistente: su distribución no cambia con $n$. Para $\varepsilon=\theta$, $P(|X_1-\theta|>\theta)=P(X_1>2\theta)=e^{-2}>0$ para todo $n$. La constancia de la varianza, por sí sola, no demuestra inconsistencia en general.
 
 2. **Para $\hat\theta_2$:**
 
-Es consistente porque su varianza $V(\hat\theta_2) = \frac{\theta^2}{n}$ tiende a 0 cuando $n \to \infty$. Además, por la ley de los grandes números, $\overline{X}$ converge en probabilidad a $\theta$.
+Es consistente porque es insesgado y su varianza $V(\hat\theta_2) = \frac{\theta^2}{n}$ tiende a 0 cuando $n \to \infty$. Además, por la ley de los grandes números, $\overline{X}$ converge en probabilidad a $\theta$.
 
 ### 2. Simulación de Monte Carlo
 
@@ -513,38 +512,39 @@ results
 
 2. **Eficiencia:** $\hat\theta_2$ es más eficiente que $\hat\theta_1$, ya que su varianza disminuye con el tamaño muestral $n$, mientras que la varianza de $\hat\theta_1$ permanece constante.
 
-3. **Consistencia:** Las simulaciones muestran que $\hat\theta_2$ se vuelve cada vez más preciso (varianza tiende a 0) a medida que $n$ aumenta, confirmando su consistencia. $\hat\theta_1$ no es consistente, ya que su varianza no depende del tamaño muestral.
+3. **Consistencia:** Las simulaciones muestran que $\hat\theta_2$ se vuelve cada vez más preciso (varianza tiende a 0) a medida que $n$ aumenta, ilustrando la consistencia ya demostrada analíticamente. $\hat\theta_1$ no es consistente por el argumento de probabilidad anterior. Las simulaciones lo ilustran, pero no lo demuestran.
 
 ## Ejercicio 4 
 <!-- [7.6 Peña] -->
 
-La media aritmética y la mediana se consderan ambos buenos estimadores del valor medio de una población cuando la distribución de origen es simétrica. Sin embargo "buenos estimadores" es algo que debe precisarse. En general ambos son estimadores centrados y consistentes, pero su eficiencia no resulta tan clara.
+La media aritmética y la mediana estiman el mismo centro en una población normal. Para distribuciones simétricas más generales hay que comprobar que la esperanza exista y que la mediana poblacional esté bien definida. En el modelo normal siguiente podemos comparar estos dos estimadores insesgados y consistentes mediante sus varianzas.
+
 Obtenga muestras, utilizando el método de Montecarlo, de una población normal $N(0,1)$ y estudie la eficiencia relativa de la media y la mediana muestrales como estimadores de la esperanza de la distribución.
 
 ## Ejercicio 5 
 <!-- [Propi] -->
 
-La función de verosimilitud es una función de gran importancia y utilidad en inferencia estadística. Dicha función se encuentra en la base de muchos procedimientos de estimación y contraste de hipótesis por lo que es bueno entender lo que significa. La función de verosimilitd tiene, para muestras de tamaño 1 , la misma forma que la función de densidad de probabilidad. Sin embargo, mientras que, cuando consideramos la función de densidad estamos suponiendo que los valores de x , varian y los del parámetro son fijos, al considerar la verosimilitud lo hacemos distinto: suponemos que la muestra es fija y los valores del parámetro varían. Ilustra esta diferencia realizando dos gráficos para una distribución de Poisson en los que, por un lado se representa la función de densidad para valores, por ejemplo de 0 a 10, suponiendo $\lambda=4$ y por el otro la verosimilitud de una observación X=4, suponiendo valores de $\lambda$ entre 1 y 10.
+La función de verosimilitud es una función de gran importancia y utilidad en inferencia estadística. Dicha función se encuentra en la base de muchos procedimientos de estimación y contraste de hipótesis por lo que es bueno entender lo que significa. La función de verosimilitud tiene, para muestras de tamaño 1 , la misma forma que la función de masa de probabilidad. Sin embargo, mientras que, cuando consideramos la función de masa estamos suponiendo que los valores de x , varian y los del parámetro son fijos, al considerar la verosimilitud lo hacemos distinto: suponemos que la muestra es fija y los valores del parámetro varían. Ilustra esta diferencia realizando dos gráficos para una distribución de Poisson en los que, por un lado se representa la función de masa para valores, por ejemplo de 0 a 10, suponiendo $\lambda=4$ y por el otro la verosimilitud de una observación X=4, suponiendo valores de $\lambda$ entre 1 y 10.
 
 ### Solución
 
-En este ejercicio, se busca ilustrar la diferencia conceptual entre la **función de densidad de probabilidad** y la **función de verosimilitud** mediante gráficos:
+En este ejercicio, se busca ilustrar la diferencia conceptual entre la **función de masa de probabilidad** y la **función de verosimilitud** mediante gráficos:
 
 Empezaremos observando las sutiles diferencias (y similitudes) entre ambas funciones.
 
-#### 1. Función de densidad
+#### 1. Función de masa
 
-La función de densidad de una distribución de Poisson, es una función de la muestra, $x$,  definida como:
+La función de masa de una distribución de Poisson, es una función de la muestra, $x$,  definida como:
 
 $$
 f(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}, \quad x = 0, 1, 2, \ldots
 $$
 
-Para este caso, tomaremos $\lambda = 4$ y representaremos $f(x; 4)$ para $x \in [0, 10]$.
+Para este caso, tomaremos $\lambda = 4$ y representaremos $f(x; 4)$ para $x\in\{0,1,\ldots,10\}$.
 
 #### 2. Función de verosimilitud
 
-La función de verosimilitud de una distribuci´ñon de Poisson, _dada una muestra $x$_ es una función del parámetro $\lambda$, que aunque tiene la misma forma funcional que la función de  densidad, se interpreta de forma distinta, indicánconos cuan verosímiles son los valores de $\lambda$ a la vista de la muestra $x$.
+La función de verosimilitud de una distribución de Poisson, _dada una muestra $x$_ es una función del parámetro $\lambda$, que aunque tiene la misma forma funcional que la función de  densidad, se interpreta de forma distinta, indicándonos cuán verosímiles son los valores de $\lambda$ a la vista de la muestra $x$.
 
 Para una observación $X = 4$, la verosimilitud es:
 
@@ -558,8 +558,8 @@ Representaremos esta función para valores de $\lambda$ entre 1 y 10.
 #### 3. Representación gráfica en R
 
 
-```{r}
-# Función de densidad de probabilidad
+```{r u7-ej-verosimilitud, echo=knitr::is_html_output(), fig.pos="htbp", fig.width=6.5, fig.height=5.5, out.width="95%", fig.align="center", fig.cap="Masa Poisson con lambda fijo y verosimilitud para una observación fija.", fig.alt="Arriba masas discretas; abajo verosimilitud continua en lambda, máxima en cuatro."}
+# Función de masa de probabilidad
 x_vals <- 0:10
 lambda_fixed <- 4
 density_vals <- dpois(x_vals, lambda_fixed)
@@ -573,7 +573,7 @@ opt <-par(mfrow=c(2,1))
 plot(x_vals, density_vals, 
      type = "h", lwd = 2, col = "blue",
      xlab = "x", ylab = "f(x; lambda)",
-     main = "Función de densidad de Poisson (lambda=4)")
+     main = "Función de masa de Poisson (lambda=4)")
 points(x_vals, density_vals, pch = 16, col = "blue")
 
 
@@ -586,7 +586,7 @@ par(opt)
 
 ### Explicación de los gráficos
 
-1. **Función de densidad**:
+1. **Función de masa**:
    - Representa cómo varía la probabilidad de observar diferentes valores de $x$ bajo una distribución Poisson con $\lambda = 4$.
    - Los valores de $x$ son la variable, mientras que $\lambda$ es constante.
    - Al ser una variable discreta, la función toma valores únicamente en 0, 1, 2 etc.
@@ -597,7 +597,7 @@ par(opt)
    - Es una función que toma valor para cualquier posible valor de $\lambda$ y por tanto es continua, aunque no es una densidad.
 
 
-## Ejercicios 6 
+## Ejercicio 6 
 <!-- [W 9.76] -->
 
 Sean $X_{1}, X_{2}, \ldots, X_{n}$ variables aleatorias de Bernoulli independientes tales que $P\left(X_{i}=1\right)=p$ y $P\left(X_{i}=\right.$ $0)=1-p$ para cada $i=1,2,3, \ldots$ Con la variable aleatoria $Y$ denote el número de intentos necesario para obtener el primer éxito, es decir, el valor de $i$ para el cual $X_{i}=1$ ocurre primero. Entonces $Y$ tiene una distribución geométrica con $P(Y=y)=(1-p)^{y-1} p$, para $y=1,2,3, \ldots$.
@@ -735,7 +735,7 @@ $$
 \frac{\partial^2 \ell(\hat{\lambda})}{\partial \lambda^2} = \sum_{i=1}^n \frac{-Y_i}{\overline{Y}^2}
 $$
 
-Dado que $\overline{Y} = \frac{\sum_{i=1}^n Y_i}{n}$, se tiene que $Y_i / \overline{Y}$ es positivo para todos los $i$. Por lo tanto:
+Si $\sum_iY_i>0$, entonces $\overline Y>0$ y al menos una observación es positiva (las demás pueden ser cero). Por lo tanto:
 
 $$
 \frac{\partial^2 \ell(\hat{\lambda})}{\partial \lambda^2} = \frac{-1}{\overline{Y}^2} \sum_{i=1}^n Y_i
@@ -748,7 +748,7 @@ $$
 $$
 
 y, por lo tanto
-se confirma que $\hat{\lambda}$ es un máximo local para la función log-verosimilitud. Esto valida que el estimador encontrado es el estimador máximo verosímil (EMV).
+se confirma que $\hat{\lambda}$ es un máximo local para la función log-verosimilitud. Esto valida el máximo para $\overline Y>0$. Si todas las observaciones son cero, $L(\lambda)=e^{-n\lambda}$ es decreciente: el máximo es $\hat\lambda=0$ si se permite $\lambda\ge0$; si se exige $\lambda>0$, solo existe un supremo al acercarse a cero.
 
 
 #### Valor esperado y varianza de $\hat{\lambda}$
@@ -780,10 +780,7 @@ $$
 
 #### Consistencia del estimador
 
-Un estimador es consistente si:
-
-1. Es insesgado.
-2. Su varianza tiende a 0 cuando $n \to \infty$.
+Una condición suficiente para la consistencia es insesgadez y varianza que tiende a cero. La definición es convergencia en probabilidad al parámetro, no insesgadez.
 
 De los resultados anteriores:
 
@@ -800,9 +797,9 @@ $$
 P(Y = 0) = e^{-\lambda}
 $$
 
-El EMV de una función momótona de un parámetro es la misma función del EMV del parámetro.
+El EMV de una función monótona de un parámetro es la misma función del EMV del parámetro.
 
-Aplicando esta propiedad, que se conoce como _invariancia funcional del EMV a la función $h(\lambda)= P(Y = 0)= e^{-\lambda}$ se obtiene, reemplazando $\lambda$ por su estimador EMV $\hat{\lambda} = \overline{Y}$ el estimador ma´aximo verosimil de $h(\lambda)$, es decir:
+Aplicando la propiedad de **invariancia funcional del EMV** a la función $h(\lambda)= P(Y = 0)= e^{-\lambda}$ se obtiene, reemplazando $\lambda$ por su estimador EMV $\hat{\lambda} = \overline{Y}$ el estimador máximo verosímil de $h(\lambda)$, es decir:
 
 $$
 \widehat{h(\lambda)} =
@@ -819,5 +816,5 @@ $$
 ## Ejercicio 10
 <!-- [W-M 80] -->
 
-Suponga que $Y_{1}, Y_{2}, \ldots, Y_{n}$ denotan una muestra aleatoria de una población distribuida exponencialmente con media $\theta$. Encuentre el MLE de la varianza poblacional $\theta^{2}$. 
+Suponga que $Y_{1}, Y_{2}, \ldots, Y_{n}$ denotan una muestra aleatoria de una población distribuida exponencialmente con media $\theta$. Encuentre el EMV de la varianza poblacional $\theta^{2}$. 
 

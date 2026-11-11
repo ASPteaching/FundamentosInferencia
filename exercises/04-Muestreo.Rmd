@@ -3,7 +3,7 @@
 ## Ejercicio 1 
 <!-- [W_M 7.11]  -->
 
-Un guardabosque, que estudia los efectos de la fertilización en ciertos bosques de pinos en el sureste, está interesado en estimar el promedio de área de la base de los pinos. Al estudiar áreas basales de pinos similares durante muchos años, descubrió que estas mediciones (en pulgadas cuadradas) están distribuidas normalmente con desviación estándar aproximaa de 4 pulgadas cuadradas. 
+Un guardabosque, que estudia los efectos de la fertilización en ciertos bosques de pinos en el sureste, está interesado en estimar el promedio de área de la base de los pinos. Al estudiar áreas basales de pinos similares durante muchos años, descubrió que estas mediciones (en pulgadas cuadradas) están distribuidas normalmente con desviación estándar aproximada de 4 pulgadas cuadradas. Se modelizan las observaciones como independientes y se toma $\sigma=4$ para los cálculos.
 
 Encuentre la probabilidad de que la media muestral se encuentre a no más de 2 pulgadas cuadradas de la media poblacional si se muestrean $n=9$ árboles
 
@@ -99,7 +99,7 @@ $$
 P(\mu - 1 \leq \bar{X} \leq \mu + 1) = P\left(-\frac{1}{\sigma_{\bar{X}}} \leq Z \leq \frac{1}{\sigma_{\bar{X}}}\right)
 $$
 
-Donde $Z$ es la variable normal "estándar", $N(0,1)$.. Sustituyendo $\sigma_{\bar{X}} = \frac{4}{\sqrt{n}}$, la probabilidad se convierte en:
+Donde $Z$ es una variable normal estándar, $N(0,1)$. Sustituyendo $\sigma_{\bar{X}} = \frac{4}{\sqrt{n}}$, la probabilidad se convierte en:
 
 $$
 P\left(-\frac{1 \cdot \sqrt{n}}{4} \leq Z \leq \frac{1 \cdot \sqrt{n}}{4}\right) \geq 0.90
@@ -128,6 +128,7 @@ z_star <- qnorm(0.95) # Valor crítico para 90% de probabilidad centrada
 n <- (4 * z_star)^2
 z_star
 n
+ceiling(n) # Menor tamaño entero que garantiza al menos el 90%
 ```
 
 ### Resultado
@@ -154,7 +155,7 @@ $$
 
 El guardabosque debe medir al menos **44 árboles** para asegurarse de que la media muestral esté a no más de 1 pulgada cuadrada de la media poblacional con una probabilidad de al menos el 90%.
 
-Obervese que, intuitivamente tiene sentido: Con 9 árboles y una diferencia de 1.5 pulgadas cuadradas la probabilidad era inferior a 0.9. Si se desea una probabilidad más alta y un error inferior, razonablemente, necesitaremos una muestra mayor.
+Obsérvese que, intuitivamente, tiene sentido: con 9 árboles y un margen de 2 pulgadas cuadradas la probabilidad era inferior a 0.9. Si se desea una probabilidad más alta y un margen inferior, necesitaremos una muestra mayor.
 
 ## Ejercicio 3 
 <!-- [W_M 7.13] -->
@@ -253,9 +254,9 @@ Si en el Ejercicio anterior deseamos que la media muestral difiera de la media p
 En este caso, se desea determinar el tamaño muestral $n$ necesario para que la media muestral $\bar{X}$ difiera de la media poblacional $\mu$ en no más de 0.5 con una probabilidad de al menos 0.95, es decir:
 
 $$
-P(|\bar{X} - \mu| \leq 0.5) = 0.95
+P(|\bar{X} - \mu| \leq 0.5) \geq 0.95
 $$
-que, es la misma pregunta que la del ejercicio anterior. 
+El ejercicio anterior fijaba el tamaño y pedía la probabilidad; aquí fijamos la probabilidad mínima y buscamos el menor tamaño entero.
 
 #### Condición para la probabilidad
 
@@ -264,7 +265,7 @@ Dado que la distancia es la misma (0.5) la única forma de que cambie la probabi
 Es decir, nos preguntan para que valor de $n$ se verificará que:
 
 $$
-P\left(-\frac{0.5}{\sigma_{\bar{X}}} \leq Z \leq \frac{0.5}{\sigma_{\bar{X}}}\right) = \\ = P\left(-\frac{0.5}{\sigma\sqrt{n}} \leq Z \leq \frac{0.5}{\sigma/\sqrt{n}}\right)  = 0.95
+P\left(-\frac{0.5\sqrt{n}}{\sigma} \leq Z \leq \frac{0.5\sqrt{n}}{\sigma}\right) \geq 0.95
 $$
 
 Dado que $Z$ sigue una distribución normal estándar, la probabilidad acumulada de 0.95 implica que los límites se encuentran en los percentiles 2.5% y 97.5%. Esto se traduce en un valor crítico de:
@@ -300,7 +301,7 @@ Utilizamos $\sigma^2 = 0.4$ y $z = 1.96$. Realizamos los cálculos en R para obt
 ```{r}
 # Parámetros
 sigma2 <- 0.4
-z <- 1.96
+z <- qnorm(0.975)
 threshold <- 0.5
 
 # Cálculo de n
@@ -314,7 +315,7 @@ El valor calculado de $n$ indica que deben realizarse al menos **7 estudios** pa
 
 ## Ejercicio 6
 
-Suponga que $X_{1}, X_{2}, \ldots, X_{m}$ y $Y_{1}, Y_{2}, \ldots, Y_{n}$ son muestras aleatorias independientes, con las variables $X_{i}$ distribuidas normalmente con media $\mu_{1} \mathrm{y}$ varianza $\sigma_{1}^{2} \mathrm{y}$ las variables $Y_{i}$ distribuidas normalmente con media $\mu_{2}$ y varianza $\sigma_{2}^{2}$. La diferencia entre las medias muestrales, $\bar{X}-\bar{Y}$, es entonces una combinación lineal de $m+n$ variables aleatorias distribuidas normalmente y, por el las propiedades de las distribuciones normales, tiene una distribución normal.
+Suponga que $X_{1}, X_{2}, \ldots, X_{m}$ y $Y_{1}, Y_{2}, \ldots, Y_{n}$ son muestras aleatorias independientes, con las variables $X_{i}$ distribuidas normalmente con media $\mu_{1}$ y varianza $\sigma_{1}^{2}$ y las variables $Y_{i}$ distribuidas normalmente con media $\mu_{2}$ y varianza $\sigma_{2}^{2}$. La diferencia entre las medias muestrales, $\bar{X}-\bar{Y}$, es entonces una combinación lineal de $m+n$ variables normales independientes y, por las propiedades de las distribuciones normales, tiene una distribución normal.
 
 a. Encuentre $E(\bar{X}-\bar{Y})$.
 b. Encuentre $V(\bar{X}-\bar{Y})$.
@@ -350,7 +351,7 @@ $$
 
 La varianza de la suma o la resta de dos variables aleatorias independientes es la suma de sus respectivas varianzas.
 
-Si $X$ e $Y$ son independientes entonces también lo son $\bar{X}$ y $\bar{Y}$  _(piense como lo justificaría!)_ por lo que se tendré:
+Si las dos muestras son independientes, también lo son sus funciones $\bar{X}$ y $\bar{Y}$, por lo que se tendrá:
 
 $$
 V(\bar{X} - \bar{Y}) = V(\bar{X}) + V(\bar{Y})
@@ -388,16 +389,16 @@ $$
 P\left(-\frac{1}{\sigma_{\bar{X} - \bar{Y}}} \leq Z \leq \frac{1}{\sigma_{\bar{X} - \bar{Y}}}\right) = 0.95
 $$
 
-Sabemos que para una distribución normal estándar, un intervalo de probabilidad de 0.95 corresponde a $z_{0.95} = 1.96$. Por tanto, tenemos:
+Sabemos que para una distribución normal estándar, un intervalo central de probabilidad 0.95 corresponde a $z_{0.975} \approx 1.96$. Para resolver la ecuación del tamaño antes de redondear, tenemos:
 
 $$
-\frac{1}{\sigma_{\bar{X} - \bar{Y}}} = z_{0.95} \quad \text{o bien} \quad \sigma_{\bar{X} - \bar{Y}} = \frac{1}{z_{0.95}}
+\frac{1}{\sigma_{\bar{X} - \bar{Y}}} = z_{0.975} \quad \text{o bien} \quad \sigma_{\bar{X} - \bar{Y}} = \frac{1}{z_{0.975}}
 $$
 
 Sustituyendo $\sigma_{\bar{X} - \bar{Y}}$ con su expresión:
 
 $$
-\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}} = \frac{1}{z_{0.95}}
+\sqrt{\frac{\sigma_1^2}{m} + \frac{\sigma_2^2}{n}} = \frac{1}{z_{0.975}}
 $$
 
 Con $n = m$ y los valores dados $\sigma_1^2 = 2$ y $\sigma_2^2 = 2.5$, la ecuación se convierte en:
@@ -472,7 +473,7 @@ El rango esperado de valores de pH (de 5 a 8) nos permite estimar la desviación
 
 #### Aproximación de la desviación estándar poblacional
 
-La desviación estándar aproximada $\sigma$ de una distribución es proporcional al rango dividido por 4.
+La regla $\sigma\approx\text{rango}/4$ es una orientación para distribuciones aproximadamente simétricas en las que el intervalo indicado cubre aproximadamente cuatro desviaciones estándar. No se deduce de conocer solamente los límites 5 y 8 ni es una identidad válida para cualquier distribución.
 
 Dado que los valores de pH se encuentran típicamente entre 5 y 8, estimamos:
 
@@ -480,7 +481,7 @@ $$
 \sigma \approx \frac{\text{rango}}{4} = \frac{8 - 5}{4} = 0.75
 $$
 
-La media muestral $\bar{X}$ se distribuye normalmente con:
+Suponiendo observaciones independientes y usando el TCL, aproximamos la distribución de la media muestral $\bar{X}$ por una normal con:
 
 - Media: $\mu$
 - Desviación estándar: 
@@ -545,7 +546,7 @@ Esto significa que existe una probabilidad aproximada de **0.908** de que la med
 
 <!-- [W-M 7.68] -->
 
-En 1998, el estado de Florida resultó afectado por cuatro huracanes de gran intensidad. En 2005 un estudio indicó que en 2004, $48 \%$ de las familias en Florida no tenían planes para escapar de un huracán que se aproximaba. 
+Un estudio sobre preparación ante huracanes indicó que en 2004 el $48\%$ de las familias en Florida no tenían planes para escapar de un huracán que se aproximaba.
 
 Suponga que una muestra aleatoria reciente de 50 familias se seleccionó en Gainesville y que los miembros de 29 de las familias indicaron que tenían un plan de escape en caso de huracán.
 
@@ -580,7 +581,7 @@ Sean $p_1$ y $p_2$ las proporciones reales en los lagos A y B, respectivamente, 
   V(\hat{p}_1 - \hat{p}_2) = \frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}
   $$
 
-Dado que las muestras son grandes, el TCL nos permite aproximar la distribución de $\hat{p}_1 - \hat{p}_2$ por una distribución normal con:
+Suponiendo independencia dentro de cada muestra y entre ambos lagos, usamos el TCL para aproximar la distribución de $\hat{p}_1 - \hat{p}_2$ por una normal. En el lago A solo se esperan 5 presencias: la aproximación puede ser poco precisa y no debe justificarse únicamente por tener 50 observaciones. Sus parámetros son:
 
 - Media: $p_1 - p_2$
 - Desviación estándar: 

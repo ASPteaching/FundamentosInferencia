@@ -15,7 +15,7 @@
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><style type="text/css">div.hanging-indent{margin-left:1.5em;text-indent:-1.5em;}</style>
-<style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
+<style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;margin-bottom:0em;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
 <link rel="stylesheet" href="blocks.css">
 <link rel="stylesheet" href="bs4-style.css">
 <meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   6.1 Inferencia estadística El cálculo de probabilidades proporciona el marco matemático para modelizar fenómenos en los que...">
@@ -86,7 +86,7 @@ Cuando su distribución es conocida, podemos:</p>
 <li>realizar cálculos deductivos (por ejemplo, probabilidades o cuantiles),</li>
 <li>modelizar fenómenos aleatorios usando distribuciones que consideramos razonables.</li>
 </ol>
-<p>Por ejemplo, si asumimos que el peso de los recién nacidos se distribuye como una <span class="math inline">\(N(\mu=3\text{ kg}, \sigma=0.25\text{ kg})\)</span>, podemos calcular la probabilidad de que un recién nacido pese entre 2.9 y 3.1 kg, o determinar un intervalo que contenga al 50% o al 95% de las observaciones.</p>
+<p>Por ejemplo, si asumimos que el peso de los recién nacidos se distribuye como una <span class="math inline">\(N(3,0.25^2)\)</span>, midiendo el peso en kg (media 3 kg y desviación típica 0.25 kg), podemos calcular la probabilidad de que un recién nacido pese entre 2.9 y 3.1 kg, o determinar un intervalo que contenga al 50% o al 95% de las observaciones.</p>
 <p>En todos estos ejemplos, <strong>partimos de un modelo probabilístico conocido</strong> y, a partir de él, obtenemos conclusiones.</p>
 <p>En inferencia estadística ocurre lo contrario:<br><strong>tenemos una muestra <span class="math inline">\((x_1, \ldots, x_n)\)</span> y queremos aprender sobre la distribución desconocida que generó esos datos.</strong><br>
 No es factible pesar <em>todos</em> los recién nacidos ni medir exhaustivamente todos los individuos de una población. La idea es que una muestra bien tomada debe contener información suficiente para decir algo sobre la población.</p>
@@ -102,7 +102,7 @@ No es factible pesar <em>todos</em> los recién nacidos ni medir exhaustivamente
 <li><p><strong>Estimación puntual.</strong><br>
 Queremos obtener un valor numérico que estime una característica desconocida de la población (media, proporción, varianza…).</p></li>
 <li><p><strong>Estimación por intervalo.</strong><br>
-Queremos determinar un intervalo dentro del cual es razonable pensar que se encuentra el parámetro, con un cierto nivel de confianza.</p></li>
+Queremos construir un intervalo mediante un procedimiento que, al repetir el muestreo, contenga el parámetro en una proporción prefijada de casos (el nivel de confianza). El parámetro es fijo; el intervalo cambia entre muestras.</p></li>
 <li>
 <p><strong>Contraste de hipótesis.</strong><br>
 Queremos decidir si los datos son compatibles con una afirmación sobre la población.</p>
@@ -110,7 +110,7 @@ Queremos decidir si los datos son compatibles con una afirmación sobre la pobla
 <li>
 <em>Paramétrico</em>: la afirmación es sobre parámetros.</li>
 <li>
-<em>No paramétrico</em>: la afirmación es sobre la forma de la distribución.</li>
+<em>No paramétrico</em>: no se impone una familia de distribuciones descrita por un número finito de parámetros; puede tratarse, por ejemplo, de la forma de la distribución o de comparaciones entre poblaciones.</li>
 </ul>
 </li>
 </ol>
@@ -136,11 +136,10 @@ X \sim F \in \mathcal{F},
 \{\,F_\theta : \theta \in \Theta \subset \mathbb{R}^k \,\}.
 \]</span></p>
 <p>A esta familia la llamamos <strong>modelo estadístico</strong>: describe las distribuciones posibles para los datos.</p>
-<div id="ejemplo-1" class="section level3" number="6.3.1">
-<h3>
-<span class="header-section-number">6.3.1</span> Ejemplo<a class="anchor" aria-label="anchor" href="#ejemplo-1"><i class="fas fa-link"></i></a>
-</h3>
-<p>La vida útil de un componente electrónico que no envejece puede modelizarse con una distribución de Weibull:</p>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.3.1.</strong>
+</p>
+<p>La vida útil de un componente electrónico puede modelizarse con una distribución de Weibull. Con la parametrización siguiente, el caso sin envejecimiento corresponde a <span class="math inline">\(\beta=1\)</span> (modelo exponencial):</p>
 <p><span class="math display">\[
 f_\theta(x) =
 \begin{cases}
@@ -152,23 +151,54 @@ f_\theta(x) =
 <p><span class="math display">\[
 \mathcal{F}=\left\{F_{\theta}: \theta=(\alpha, \beta) \in(0, \infty) \times(0, \infty)\right\}
 \]</span></p>
+<p>En esta parametrización, la escala usada en U3 y en <code>rweibull</code> es <span class="math inline">\(\alpha^{-1/\beta}\)</span> y la forma es <span class="math inline">\(\beta\)</span>.</p>
+</div>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.3.2. Modelo de mediciones.</strong>
+Queremos estimar la masa <span class="math inline">\(\mu\)</span> de partículas observadas en una cámara de burbujas. Observamos mediciones:</p>
+<p><span class="math display">\[
+x_i = \mu + \varepsilon_i,\qquad i=1,\ldots,n,
+\]</span></p>
+<p>donde los errores <span class="math inline">\(\varepsilon_i\)</span> son simétricos alrededor de cero. Si existe la esperanza, <span class="math inline">\(E(\varepsilon_i)=0\)</span> y <span class="math inline">\(E(X_i)=\mu\)</span>.</p>
+<ul>
+<li>Enfoque paramétrico:</li>
+</ul>
+<p><span class="math display">\[
+X\sim N(\mu,\sigma^2),\qquad \sigma&gt;0.
+\]</span></p>
+<ul>
+<li>Enfoque no paramétrico:</li>
+</ul>
+<p><span class="math display">\[
+X \sim F \in\{\text{distribuciones simétricas alrededor de }\mu\}.
+\]</span></p>
+<p>Ambos enfoques son válidos según el grado de simplificación que aceptemos.</p>
 </div>
 </div>
 <div id="muestra-aleatoria-simple" class="section level2" number="6.4">
 <h2>
 <span class="header-section-number">6.4</span> Muestra aleatoria simple<a class="anchor" aria-label="anchor" href="#muestra-aleatoria-simple"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>Ejemplo: Variabilidad entre muestras</strong></p>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.4.1. Variabilidad entre muestras.</strong>
+</p>
 <div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="kw">for</span><span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span><span class="op">{</span></span>
-<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">30</span>,<span class="fl">10</span>,<span class="fl">2</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">x</span>, main<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"Muestra"</span>,<span class="va">i</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="op">}</span></span></code></pre></div>
-<div class="inline-figure"><img src="FundamentosInferencia-completo_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672"></div>
+<code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
+<span> <span class="va">u6_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">3</span><span class="op">)</span><span class="op">)</span></span>
+<span> <span class="kw">for</span><span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">3</span><span class="op">)</span><span class="op">{</span></span>
+<span>   <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">30</span>,<span class="fl">10</span>,<span class="fl">2</span><span class="op">)</span></span>
+<span>   <span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">x</span>, breaks<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/seq.html">seq</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fu"><a href="https://rdrr.io/r/base/Round.html">floor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">min</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span><span class="op">*</span><span class="fl">2</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="fl">18</span>,<span class="fu"><a href="https://rdrr.io/r/base/Round.html">ceiling</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html">max</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="op">/</span><span class="fl">2</span><span class="op">)</span><span class="op">*</span><span class="fl">2</span><span class="op">)</span>,by<span class="op">=</span><span class="fl">2</span><span class="op">)</span>, xlim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>,<span class="fl">18</span><span class="op">)</span>, ylim<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0</span>,<span class="fl">20</span><span class="op">)</span>,</span>
+<span>        main<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html">paste</a></span><span class="op">(</span><span class="st">"Muestra"</span>,<span class="va">i</span><span class="op">)</span>, xlab<span class="op">=</span><span class="st">"Valor"</span><span class="op">)</span></span>
+<span> <span class="op">}</span></span></code></pre></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:u6-variabilidad"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u6-variabilidad-1.png" alt="Tres muestras de tamaño 30 presentan histogramas diferentes por variabilidad muestral." width="100%"><p class="caption">
+Figure 6.1: Histogramas de tres muestras de la misma población normal.
+</p>
+</div>
 <div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span>mfrow<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span><span class="va">u6_par</span><span class="op">)</span></span></code></pre></div>
+</div>
 <p>Para estudiar un problema inferencial analizamos una muestra de tamaño <span class="math inline">\(n\)</span>.<br>
 Seleccionamos <span class="math inline">\(n\)</span> individuos de la población:</p>
 <p><span class="math display">\[
@@ -182,14 +212,14 @@ X(\omega_1)=x_1,\; X(\omega_2)=x_2,\; \ldots,\; X(\omega_n)=x_n.
 <p><span class="math display">\[
 X_1, X_2, \ldots, X_n,
 \]</span></p>
-<p>todas con la <strong>misma distribución</strong> que <span class="math inline">\(X\)</span> y <strong>mutuamente independientes</strong>.</p>
+<p>todas con la <strong>misma distribución</strong> que <span class="math inline">\(X\)</span> y <strong>mutuamente independientes</strong>. Este es el modelo i.i.d. empleado en el curso. En una población finita, extraer sin reemplazo genera dependencia; no se debe aplicar automáticamente este modelo sin considerar el diseño de muestreo.</p>
 <div id="definición-muestra-aleatoria-simple" class="section level3" number="6.4.1">
 <h3>
 <span class="header-section-number">6.4.1</span> Definición (Muestra aleatoria simple)<a class="anchor" aria-label="anchor" href="#definici%C3%B3n-muestra-aleatoria-simple"><i class="fas fa-link"></i></a>
 </h3>
 <p>Una muestra aleatoria simple (m.a.s.) de tamaño <span class="math inline">\(n\)</span> de una variable aleatoria <span class="math inline">\(X\sim F\)</span> es una colección:</p>
 <p><span class="math display">\[
-X_1, X_2, \ldots, X_n \stackrel{\text{i.i.d.}}{\sim} X.
+X_1, X_2, \ldots, X_n \stackrel{\text{i.i.d.}}{\sim} F.
 \]</span></p>
 <p>La realización de la muestra es el vector de valores observados:</p>
 <p><span class="math display">\[
@@ -228,11 +258,9 @@ p_G(x_1,\ldots,x_n)=\prod_{i=1}^n p_F(x_i).
 <p><span class="math display">\[
 g(x_1,\ldots,x_n)=\prod_{i=1}^n f(x_i).
 \]</span></p>
-</div>
-<div id="ejemplo-2" class="section level3" number="6.4.4">
-<h3>
-<span class="header-section-number">6.4.4</span> Ejemplo<a class="anchor" aria-label="anchor" href="#ejemplo-2"><i class="fas fa-link"></i></a>
-</h3>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.4.2.</strong>
+</p>
 <p>Una moneda con probabilidad <span class="math inline">\(\theta\)</span> de salir cara define la variable:</p>
 <p><span class="math display">\[
 X =
@@ -242,11 +270,12 @@ X =
 \end{cases}
 \]</span></p>
 <p>Con <span class="math inline">\(X\sim B(1,\theta)\)</span>.<br>
-Si lanzamos 3 veces, la distribución conjunta de <span class="math inline">\((X_1,X_2,X_3)\)</span> viene dada por:</p>
+Si lanzamos 3 veces de forma independiente, la distribución conjunta de <span class="math inline">\((X_1,X_2,X_3)\)</span> viene dada por:</p>
 <p><span class="math display">\[
 g_\theta(x_1,x_2,x_3)
-= \theta^{x_1+x_2+x_3}(1-\theta)^{3-(x_1+x_2+x_3)}.
+= \theta^{x_1+x_2+x_3}(1-\theta)^{3-(x_1+x_2+x_3)},\quad (x_1,x_2,x_3)\in\{0,1\}^3.
 \]</span></p>
+</div>
 </div>
 </div>
 <div id="estadísticos" class="section level2" number="6.5">
@@ -263,7 +292,8 @@ g_\theta(x_1,x_2,x_3)
 T = T(X_1,\ldots,X_n),
 \]</span></p>
 <p>que <strong>no depende de parámetros desconocidos</strong>.</p>
-<p>Un <strong>estimador</strong> de un parámetro <span class="math inline">\(\theta\)</span> es un estadístico cuyo rango está incluido en el espacio de parámetros <span class="math inline">\(\Theta\)</span>.</p>
+<p>La regla de cálculo de un estadístico no contiene parámetros desconocidos; su distribución sí puede depender de ellos. Por ejemplo, la media muestral se calcula solo con los datos, aunque su esperanza sea la media poblacional desconocida.</p>
+<p>Un <strong>estimador</strong> de un parámetro <span class="math inline">\(\theta\)</span> es un estadístico que se utiliza para aproximar su valor. El estimador es una variable aleatoria; el valor que toma en la muestra observada es la <strong>estimación</strong>. Cuando se exige que las estimaciones pertenezcan a <span class="math inline">\(\Theta\)</span>, se habla de un estimador restringido a ese espacio.</p>
 </div>
 </div>
 <div id="distribución-en-el-muestreo-de-un-estadístico" class="section level2" number="6.6">
@@ -283,10 +313,21 @@ P\left(T(X_1,\ldots,X_n)&gt;t_0\right).
 <li>uso de la función generadora de momentos,</li>
 <li>Teorema Central del Límite.</li>
 </ul>
-<div id="ejemplo-3" class="section level3" number="6.6.1">
-<h3>
-<span class="header-section-number">6.6.1</span> Ejemplo<a class="anchor" aria-label="anchor" href="#ejemplo-3"><i class="fas fa-link"></i></a>
-</h3>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.6.1.</strong>
+</p>
+<p>Sea <span class="math inline">\(X\sim \text{Poisson}(\lambda)\)</span>, y <span class="math inline">\(\bar X\)</span> la media muestral de <span class="math inline">\(n\)</span> observaciones.</p>
+<p>Como <span class="math inline">\(\sum X_i\sim \text{Poisson}(n\lambda)\)</span>, entonces:</p>
+<p><span class="math display">\[
+P(\bar X=r)
+= P\left(\sum X_i = nr\right)
+= \frac{e^{-n\lambda}(n\lambda)^{nr}}{(nr)!},\quad nr\in\{0,1,2,\ldots\}.
+\]</span></p>
+<p>La probabilidad es cero si <span class="math inline">\(nr\)</span> no es un entero no negativo.</p>
+</div>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.6.2. Profundización opcional: de Gumbel a Gamma.</strong>
+</p>
 <p>Sea <span class="math inline">\(X\)</span> una variable con densidad:</p>
 <p><span class="math display">\[
 f_\theta(x) = e^{-(x-\theta)} e^{-e^{-(x-\theta)}},\qquad \theta\in\mathbb{R}.
@@ -295,50 +336,22 @@ f_\theta(x) = e^{-(x-\theta)} e^{-e^{-(x-\theta)}},\qquad \theta\in\mathbb{R}.
 <p><span class="math display">\[
 T = \sum_{i=1}^n e^{-X_i}.
 \]</span></p>
-<p>La transformación <span class="math inline">\(Y=e^{-X}\)</span> sigue una exponencial de parámetro <span class="math inline">\(e^{-\theta}\)</span>. Por tanto, la suma <span class="math inline">\(T\)</span> sigue una distribución Gamma <span class="math inline">\(\Gamma(e^{-\theta}, n)\)</span>.</p>
+<p>La transformación <span class="math inline">\(Y=e^{-X}\)</span> sigue una exponencial con <strong>escala</strong> <span class="math inline">\(e^{-\theta}\)</span>, o tasa <span class="math inline">\(e^{\theta}\)</span>: para <span class="math inline">\(y&gt;0\)</span>, <span class="math inline">\(P(Y&gt;y)=\exp(-e^{\theta}y)\)</span>. Por independencia, la suma <span class="math inline">\(T\)</span> sigue una Gamma de escala <span class="math inline">\(e^{-\theta}\)</span> y forma <span class="math inline">\(n\)</span>, es decir, <span class="math inline">\(G(e^{-\theta},n)\)</span> en la notación de U3. En R se usaría <code>shape = n, scale = exp(-theta)</code>.</p>
 </div>
-<div id="ejemplo-4" class="section level3" number="6.6.2">
-<h3>
-<span class="header-section-number">6.6.2</span> Ejemplo<a class="anchor" aria-label="anchor" href="#ejemplo-4"><i class="fas fa-link"></i></a>
-</h3>
-<p>Sea <span class="math inline">\(X\sim \text{Poisson}(\lambda)\)</span>, y <span class="math inline">\(\bar X\)</span> la media muestral de <span class="math inline">\(n\)</span> observaciones.</p>
-<p>Como <span class="math inline">\(\sum X_i\sim \text{Poisson}(n\lambda)\)</span>, entonces:</p>
-<p><span class="math display">\[
-P(\bar X=r)
-= P\left(\sum X_i = nr\right)
-= \frac{e^{-n\lambda}(n\lambda)^{nr}}{(nr)!}.
-\]</span></p>
-</div>
-<div id="ejemplo-5" class="section level3" number="6.6.3">
-<h3>
-<span class="header-section-number">6.6.3</span> Ejemplo<a class="anchor" aria-label="anchor" href="#ejemplo-5"><i class="fas fa-link"></i></a>
-</h3>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.6.3.</strong>
+</p>
 <p>Simulación de medias muestrales para visualizar su distribución:</p>
 <div class="sourceCode" id="cb80"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">sim</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="fl">5000</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">30</span>, mean <span class="op">=</span> <span class="fl">3</span>, sd <span class="op">=</span> <span class="fl">0.25</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">sim</span>, breaks <span class="op">=</span> <span class="fl">30</span>, main <span class="op">=</span> <span class="st">"Distribución en el muestreo de la media"</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="FundamentosInferencia-completo_files/figure-html/unnamed-chunk-10-1.png" alt="" width="672"></div>
-<p>Aquí <span class="math inline">\(\theta=(\alpha,\beta)\in(0,\infty)^2\)</span>.</p>
-<p><strong>Ejemplo 2.</strong><br>
-Queremos estimar la masa <span class="math inline">\(\mu\)</span> de partículas observadas en una cámara de burbujas. Observamos mediciones:</p>
-<p><span class="math display">\[
-x_i = \mu + \varepsilon_i,\qquad i=1,\ldots,n,
-\]</span></p>
-<p>donde los errores <span class="math inline">\(\varepsilon_i\)</span> son simétricos.</p>
-<ul>
-<li>Enfoque paramétrico:</li>
-</ul>
-<p><span class="math display">\[
-X\sim N(0,\sigma),\qquad \sigma&gt;0.
-\]</span></p>
-<ul>
-<li>Enfoque no paramétrico:</li>
-</ul>
-<p><span class="math display">\[
-X \sim F \in\{\text{distribuciones simétricas}\}.
-\]</span></p>
-<p>Ambos enfoques son válidos según el grado de simplificación que aceptemos.</p>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:u6-medias"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u6-medias-1.png" alt="Las medias simuladas se concentran cerca de 3, con desviación 0.25 dividido por raíz de 30." width="100%"><p class="caption">
+Figure 6.2: Distribución de medias de muestras normales de tamaño 30.
+</p>
+</div>
 </div>
 </div>
 <div id="la-distribución-empírica" class="section level2" number="6.7">
@@ -364,10 +377,9 @@ k/n, &amp; x_{(k)} \le x &lt; x_{(k+1)},\\[4pt]
 1, &amp; x \ge x_{(n)}.
 \end{cases}
 \]</span></p>
-<div id="ejemplo-6" class="section level3" number="6.7.1">
-<h3>
-<span class="header-section-number">6.7.1</span> Ejemplo<a class="anchor" aria-label="anchor" href="#ejemplo-6"><i class="fas fa-link"></i></a>
-</h3>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.7.1.</strong>
+</p>
 <p>Muestra:</p>
 <p><span class="math display">\[
 5.1,\; 3.4,\; 1.2,\; 17.6,\; 2.1,\; 16.4,\; 4.3.
@@ -380,8 +392,14 @@ k/n, &amp; x_{(k)} \le x &lt; x_{(k+1)},\\[4pt]
 <div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">5.1</span>, <span class="fl">3.4</span>, <span class="fl">1.2</span>, <span class="fl">17.6</span>, <span class="fl">2.1</span>, <span class="fl">16.4</span>, <span class="fl">4.3</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/ecdf.html">ecdf</a></span><span class="op">(</span><span class="va">x</span><span class="op">)</span>, main<span class="op">=</span><span class="st">"Distribución empírica"</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="FundamentosInferencia-completo_files/figure-html/unnamed-chunk-11-1.png" alt="" width="672"></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:u6-empirica"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u6-empirica-1.png" alt="Función escalonada con saltos de un séptimo en los siete valores observados." width="100%"><p class="caption">
+Figure 6.3: Función de distribución empírica de siete observaciones.
+</p>
+</div>
 <p>La distribución empírica depende <strong>solo de los datos observados</strong> y no coincide necesariamente con la distribución poblacional ni con la distribución conjunta del muestreo.</p>
+<p>La definición cuenta todas las observaciones, incluidas las repetidas: un valor con <span class="math inline">\(r\)</span> repeticiones produce un salto de <span class="math inline">\(r/n\)</span>.</p>
 </div>
 </div>
 <div id="momentos-muestrales" class="section level2" number="6.8">
@@ -416,24 +434,31 @@ b_2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2.
 <h2>
 <span class="header-section-number">6.9</span> Distribución en el muestreo de los momentos muestrales<a class="anchor" aria-label="anchor" href="#distribuci%C3%B3n-en-el-muestreo-de-los-momentos-muestrales"><i class="fas fa-link"></i></a>
 </h2>
-<p><strong>Ejemplo: TCL aplicado a momentos muestrales</strong></p>
+<div class="ejemplo">
+<p><strong>Ejemplo 6.9.1. TCL aplicado a momentos muestrales.</strong>
+</p>
 <div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">medias</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html">replicate</a></span><span class="op">(</span><span class="fl">4000</span>, <span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Exponential.html">rexp</a></span><span class="op">(</span><span class="fl">40</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/hist.html">hist</a></span><span class="op">(</span><span class="va">medias</span>, breaks<span class="op">=</span><span class="fl">30</span>, freq<span class="op">=</span><span class="cn">FALSE</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/curve.html">curve</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">dnorm</a></span><span class="op">(</span><span class="va">x</span>,<span class="fl">1</span>,<span class="fl">1</span><span class="op">/</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="fl">40</span><span class="op">)</span><span class="op">)</span>, add<span class="op">=</span><span class="cn">TRUE</span>, col<span class="op">=</span><span class="st">"blue"</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="FundamentosInferencia-completo_files/figure-html/unnamed-chunk-12-1.png" alt="" width="672"></div>
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:u6-tcl-momentos"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u6-tcl-momentos-1.png" alt="Histograma de 4000 medias de tamaño 40 y densidad normal de media 1 y varianza 1/40." width="100%"><p class="caption">
+Figure 6.4: Medias de muestras exponenciales y aproximación normal.
+</p>
+</div>
 <p>Los momentos muestrales son estadísticos, por lo que tienen distribución de muestreo.<br>
-Si denotamos <span class="math inline">\(\alpha_k = E[X^k]\)</span>, entonces:</p>
+Si <span class="math inline">\(E(|X|^k)&lt;\infty\)</span>, denotamos <span class="math inline">\(\alpha_k = E[X^k]\)</span> y tenemos:</p>
 <p><span class="math display">\[
 E(a_k) = \alpha_k
 \]</span></p>
-<p>y</p>
+<p>Si además <span class="math inline">\(E(|X|^{2k})&lt;\infty\)</span>,</p>
 <p><span class="math display">\[
 \operatorname{Var}(a_k)
 = \frac{1}{n}\left( \alpha_{2k} - \alpha_k^2 \right).
 \]</span></p>
-<p>En cuanto a la varianza muestral:</p>
+<p>Para la varianza muestral no corregida, si <span class="math inline">\(E(X^2)&lt;\infty\)</span> y <span class="math inline">\(n\ge2\)</span>:</p>
 <p><span class="math display">\[
 s^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar X)^2,
 \]</span></p>
@@ -443,16 +468,18 @@ E(s^2)=\frac{n-1}{n}\sigma^2.
 \]</span></p>
 <p>La expresión de <span class="math inline">\(\operatorname{Var}(s^2)\)</span> es más compleja y depende de los momentos centrados de orden 4.</p>
 </div>
+</div>
 <div id="muestreo-en-poblaciones-normales" class="section level2" number="6.10">
 <h2>
 <span class="header-section-number">6.10</span> Muestreo en poblaciones normales<a class="anchor" aria-label="anchor" href="#muestreo-en-poblaciones-normales"><i class="fas fa-link"></i></a>
 </h2>
-<p>Cuando <span class="math inline">\(X\sim N(\mu,\sigma)\)</span>, las distribuciones en el muestreo de algunos estadísticos importantes pueden obtenerse exactamente.<br>
+<p>Cuando <span class="math inline">\(X\sim N(\mu,\sigma^2)\)</span>, con <span class="math inline">\(\sigma&gt;0\)</span> y <span class="math inline">\(n\ge2\)</span>, las distribuciones en el muestreo de algunos estadísticos importantes pueden obtenerse exactamente.<br>
 Dos estadísticos fundamentales son:</p>
 <ul>
 <li>la <strong>media muestral</strong> <span class="math inline">\(\bar X\)</span>,</li>
-<li>la <strong>varianza muestral</strong> <span class="math inline">\(S^2=\sum_{i=1}^n (X_i - \bar X)^2\)</span>.</li>
+<li>la <strong>cuasivarianza o varianza muestral corregida</strong> <span class="math inline">\(S^2=\frac{1}{n-1}\sum_{i=1}^n (X_i - \bar X)^2\)</span>.</li>
 </ul>
+<p>Se distingue de <span class="math inline">\(s^2=b_2\)</span>, que divide por <span class="math inline">\(n\)</span>: <span class="math inline">\(S^2=ns^2/(n-1)\)</span>. En R, <code>var(x)</code> calcula <span class="math inline">\(S^2\)</span>. En toda la unidad <span class="math inline">\(N(\mu,\sigma^2)\)</span> indica media y varianza.</p>
 <p>Partimos de:</p>
 <p><span class="math display">\[
 \bar X \sim N\!\left(\mu,\; \frac{\sigma^2}{n}\right).
@@ -467,12 +494,12 @@ Dos estadísticos fundamentales son:</p>
 \frac{(n-1)S^2}{\sigma^2} \sim \chi^2_{\,n-1}.
 \]</span></p>
 <p>Esto significa que la distribución chi-cuadrado <strong>no aparece arbitrariamente</strong>, sino de manera natural como la distribución del estadístico de variancia muestral en población normal.</p>
-<p>Además, la media y la varianza cumplen:</p>
+<p>Para una variable <span class="math inline">\(Q\sim\chi_k^2\)</span>, la esperanza y la varianza cumplen:</p>
 <p><span class="math display">\[
-E(\chi_k^2)=k,\qquad
-\operatorname{Var}(\chi_k^2)=2k.
+E(Q)=k,\qquad
+\operatorname{Var}(Q)=2k.
 \]</span></p>
-<p>La aditividad proviene directamente de las propiedades de la distribución normal.</p>
+<p>La suma de variables chi-cuadrado independientes es chi-cuadrado con los grados de libertad sumados. En una muestra normal, <span class="math inline">\(\bar X\)</span> y <span class="math inline">\(S^2\)</span> son independientes; esta propiedad permite obtener la distribución t siguiente.</p>
 </div>
 <div id="la-distribución-t-de-student-y-el-estadístico-t" class="section level3" number="6.10.2">
 <h3>
@@ -483,8 +510,8 @@ E(\chi_k^2)=k,\qquad
 T = \frac{\bar X - \mu}{S/\sqrt{n}}
 \]</span></p>
 <p>sigue una <strong>distribución t de Student</strong> con <span class="math inline">\(n-1\)</span> grados de libertad.</p>
-<p>La t surge de forma natural al estandarizar la media muestral usando la varianza estimada.</p>
-<p>Su densidad es:</p>
+<p>Aquí <span class="math inline">\(S=\sqrt{S^2}\)</span>. La t surge de forma natural al estandarizar la media muestral usando la desviación típica estimada. El resultado es exacto bajo normalidad, no para cualquier población.</p>
+<p>Su densidad, con <span class="math inline">\(m=n-1&gt;0\)</span> grados de libertad, es:</p>
 <p><span class="math display">\[
 f(t)=
 \frac{\Gamma((m+1)/2)}{\Gamma(m/2)\sqrt{m\pi}}
@@ -498,17 +525,17 @@ f(t)=
 </h3>
 <p>Si tenemos dos muestras normales independientes:</p>
 <p><span class="math display">\[
-X_1,\ldots,X_{n_1} \sim N(\mu_1,\sigma_1),
+X_1,\ldots,X_{n_1} \sim N(\mu_1,\sigma_1^2),
 \]</span>
 <span class="math display">\[
-Y_1,\ldots,Y_{n_2} \sim N(\mu_2,\sigma_2),
+Y_1,\ldots,Y_{n_2} \sim N(\mu_2,\sigma_2^2),
 \]</span></p>
 <p>entonces el cociente:</p>
 <p><span class="math display">\[
-F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
+F = \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}
 \]</span></p>
 <p>sigue una distribución F de Fisher con <span class="math inline">\((n_1-1,n_2-1)\)</span> grados de libertad.</p>
-<p>Esta distribución aparece naturalmente al comparar dos varianzas muestrales de normales.</p>
+<p>Aquí <span class="math inline">\(S_1^2\)</span> y <span class="math inline">\(S_2^2\)</span> son las varianzas corregidas, con divisores <span class="math inline">\(n_1-1\)</span> y <span class="math inline">\(n_2-1\)</span>. Si las varianzas poblacionales son iguales, el cociente se reduce a <span class="math inline">\(S_1^2/S_2^2\)</span>. Sin esa igualdad, el cociente sin normalizar no tiene en general una distribución F estándar.</p>
 <p>Su densidad general es:</p>
 <p><span class="math display">\[
 f(x)=
@@ -524,6 +551,7 @@ f(x)=
 <span class="header-section-number">6.11</span> Apéndice técnico (opcional)<a class="anchor" aria-label="anchor" href="#ap%C3%A9ndice-t%C3%A9cnico-opcional"><i class="fas fa-link"></i></a>
 </h2>
 <p>Este apéndice reúne algunos resultados y demostraciones que, aunque útiles, interrumpen el flujo del capítulo si se presentan en la parte principal del texto.</p>
+<p>En una primera lectura, conviene dominar muestra frente a realización, estadístico frente a estimación, distribución de muestreo y la diferencia entre <span class="math inline">\(s^2\)</span> y <span class="math inline">\(S^2\)</span>. Las derivaciones del apéndice permiten profundizar después; no son necesarias para ejecutar los ejemplos anteriores.</p>
 <div id="función-generadora-de-momentos-de-la-media-muestral" class="section level3" number="6.11.1">
 <h3>
 <span class="header-section-number">6.11.1</span> Función generadora de momentos de la media muestral<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-generadora-de-momentos-de-la-media-muestral"><i class="fas fa-link"></i></a>
@@ -600,7 +628,7 @@ E(X_i^2),\; E(\bar X^2),\; E(X_i\bar X).
 <h4>
 <span class="header-section-number">6.11.3.1</span> Convergencia<a class="anchor" aria-label="anchor" href="#convergencia"><i class="fas fa-link"></i></a>
 </h4>
-<p>Los momentos muestrales convergen en probabilidad a los momentos poblacionales:</p>
+<p>Si <span class="math inline">\(E(|X|^{2k})&lt;\infty\)</span>, los momentos muestrales convergen en probabilidad a los momentos poblacionales. Esta condición permite la demostración por Tchebychev que sigue:</p>
 <p><span class="math display">\[
 a_k \xrightarrow{P} \alpha_k.
 \]</span></p>
@@ -617,16 +645,16 @@ P(|a_k - \alpha_k|\ge \varepsilon)
 <h4>
 <span class="header-section-number">6.11.3.2</span> Distribución asintótica<a class="anchor" aria-label="anchor" href="#distribuci%C3%B3n-asint%C3%B3tica"><i class="fas fa-link"></i></a>
 </h4>
-<p>Usando el Teorema Central del Límite sobre <span class="math inline">\(n a_k = \sum X_i^k\)</span>, obtenemos:</p>
+<p>Si además <span class="math inline">\(0&lt;\alpha_{2k}-\alpha_k^2&lt;\infty\)</span>, aplicando el Teorema Central del Límite a <span class="math inline">\(n a_k = \sum X_i^k\)</span>, obtenemos:</p>
 <p><span class="math display">\[
 \frac{a_k - \alpha_k}{\sqrt{\operatorname{Var}(a_k)}}
 \xrightarrow{\mathcal{L}} N(0,1).
 \]</span></p>
 <p>En particular:</p>
 <p><span class="math display">\[
-a_k \approx AN\left(
+a_k \ \text{es aproximadamente}\ N\left(
 \alpha_k,\;
-\sqrt{\frac{\alpha_{2k}-\alpha_k^2}{n}}
+\frac{\alpha_{2k}-\alpha_k^2}{n}
 \right).
 \]</span></p>
 </div>
@@ -635,29 +663,29 @@ a_k \approx AN\left(
 <h3>
 <span class="header-section-number">6.11.4</span> Recordatorio: propiedades útiles de la distribución Gamma<a class="anchor" aria-label="anchor" href="#recordatorio-propiedades-%C3%BAtiles-de-la-distribuci%C3%B3n-gamma"><i class="fas fa-link"></i></a>
 </h3>
-<p>Recordamos que si <span class="math inline">\(Y\sim \Gamma(p, \alpha)\)</span> con densidad:</p>
+<p>Con escala <span class="math inline">\(\alpha&gt;0\)</span> y forma <span class="math inline">\(p&gt;0\)</span>, como en U3, recordamos que si <span class="math inline">\(Y\sim G(\alpha,p)\)</span> con densidad:</p>
 <p><span class="math display">\[
-f_Y(y) = \frac{\alpha^p}{\Gamma(p)} y^{p-1} e^{-\alpha y},
+f_Y(y) = \frac{1}{\alpha^p\Gamma(p)} y^{p-1} e^{-y/\alpha},
 \qquad y&gt;0,
 \]</span></p>
 <p>entonces:</p>
 <p><span class="math display">\[
-E(Y) = \frac{p}{\alpha},
+E(Y) = p\alpha,
 \qquad
-\operatorname{Var}(Y) = \frac{p}{\alpha^2}.
+\operatorname{Var}(Y) = p\alpha^2.
 \]</span></p>
 <p>Además, si <span class="math inline">\(Y_1\)</span> y <span class="math inline">\(Y_2\)</span> son gammas independientes:</p>
 <p><span class="math display">\[
-Y_1 \sim \Gamma(p_1,\alpha),\qquad
-Y_2 \sim \Gamma(p_2,\alpha),
+Y_1 \sim G(\alpha,p_1),\qquad
+Y_2 \sim G(\alpha,p_2),
 \]</span></p>
 <p>entonces:</p>
 <p><span class="math display">\[
-Y_1 + Y_2 \sim \Gamma(p_1+p_2, \alpha).
+Y_1 + Y_2 \sim G(\alpha,p_1+p_2).
 \]</span></p>
 <p>Esto explica la <strong>reproductividad</strong> de la chi-cuadrado, ya que:</p>
 <p><span class="math display">\[
-\chi_k^2 \equiv \Gamma\left(\frac{k}{2}, \frac12\right).
+\chi_k^2 \equiv G\left(2,\frac{k}{2}\right).
 \]</span></p>
 </div>
 <div id="derivación-estructurada-de-chi2-t-y-f" class="section level3" number="6.11.5">
@@ -689,7 +717,7 @@ T = \frac{\bar X - \mu}{S/\sqrt{n}}
 <span class="header-section-number">6.11.5.3</span> Estadístico F de Fisher<a class="anchor" aria-label="anchor" href="#estad%C3%ADstico-f-de-fisher"><i class="fas fa-link"></i></a>
 </h4>
 <p><span class="math display">\[
-F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
+F = \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}
 \sim F_{n_1-1,\,n_2-1}.
 \]</span></p>
 <p>El cociente de dos chi-cuadrados normalizados genera la F.</p>
@@ -700,6 +728,7 @@ F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
 <h3>
 <span class="header-section-number">6.11.6</span> Asintótica útil para inferencia<a class="anchor" aria-label="anchor" href="#asint%C3%B3tica-%C3%BAtil-para-inferencia"><i class="fas fa-link"></i></a>
 </h3>
+<p>La convergencia de la media requiere observaciones i.i.d. con varianza positiva finita para el TCL; la versión normal tipificada de los momentos requiere <span class="math inline">\(0&lt;\operatorname{Var}(X^k)&lt;\infty\)</span>. Glivenko–Cantelli se aplica a muestras i.i.d. sin exigir momentos. Este último resultado se ofrece como referencia opcional, sin demostración.</p>
 <ol style="list-style-type: decimal">
 <li><strong>Media muestral</strong></li>
 </ol>
@@ -741,30 +770,19 @@ F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
 <li><a class="nav-link" href="#introducci%C3%B3n-a-la-inferencia-estad%C3%ADstica"><span class="header-section-number">6</span> Introducción a la inferencia estadística</a></li>
 <li><a class="nav-link" href="#inferencia-estad%C3%ADstica"><span class="header-section-number">6.1</span> Inferencia estadística</a></li>
 <li><a class="nav-link" href="#problemas-de-inferencia-estad%C3%ADstica"><span class="header-section-number">6.2</span> Problemas de inferencia estadística</a></li>
-<li>
-<a class="nav-link" href="#distribuci%C3%B3n-de-la-poblaci%C3%B3n"><span class="header-section-number">6.3</span> Distribución de la población</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#ejemplo-1"><span class="header-section-number">6.3.1</span> Ejemplo</a></li></ul>
-</li>
+<li><a class="nav-link" href="#distribuci%C3%B3n-de-la-poblaci%C3%B3n"><span class="header-section-number">6.3</span> Distribución de la población</a></li>
 <li>
 <a class="nav-link" href="#muestra-aleatoria-simple"><span class="header-section-number">6.4</span> Muestra aleatoria simple</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#definici%C3%B3n-muestra-aleatoria-simple"><span class="header-section-number">6.4.1</span> Definición (Muestra aleatoria simple)</a></li>
 <li><a class="nav-link" href="#distribuci%C3%B3n-de-la-muestra"><span class="header-section-number">6.4.2</span> Distribución de la muestra</a></li>
 <li><a class="nav-link" href="#casos-particulares"><span class="header-section-number">6.4.3</span> Casos particulares</a></li>
-<li><a class="nav-link" href="#ejemplo-2"><span class="header-section-number">6.4.4</span> Ejemplo</a></li>
 </ul>
 </li>
 <li>
 <a class="nav-link" href="#estad%C3%ADsticos"><span class="header-section-number">6.5</span> Estadísticos</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#definici%C3%B3n"><span class="header-section-number">6.5.1</span> Definición</a></li></ul>
 </li>
-<li>
-<a class="nav-link" href="#distribuci%C3%B3n-en-el-muestreo-de-un-estad%C3%ADstico"><span class="header-section-number">6.6</span> Distribución en el muestreo de un estadístico</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#ejemplo-3"><span class="header-section-number">6.6.1</span> Ejemplo</a></li>
-<li><a class="nav-link" href="#ejemplo-4"><span class="header-section-number">6.6.2</span> Ejemplo</a></li>
-<li><a class="nav-link" href="#ejemplo-5"><span class="header-section-number">6.6.3</span> Ejemplo</a></li>
-</ul>
-</li>
-<li>
-<a class="nav-link" href="#la-distribuci%C3%B3n-emp%C3%ADrica"><span class="header-section-number">6.7</span> La distribución empírica</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#ejemplo-6"><span class="header-section-number">6.7.1</span> Ejemplo</a></li></ul>
-</li>
+<li><a class="nav-link" href="#distribuci%C3%B3n-en-el-muestreo-de-un-estad%C3%ADstico"><span class="header-section-number">6.6</span> Distribución en el muestreo de un estadístico</a></li>
+<li><a class="nav-link" href="#la-distribuci%C3%B3n-emp%C3%ADrica"><span class="header-section-number">6.7</span> La distribución empírica</a></li>
 <li>
 <a class="nav-link" href="#momentos-muestrales"><span class="header-section-number">6.8</span> Momentos muestrales</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#observaciones"><span class="header-section-number">6.8.1</span> Observaciones</a></li></ul>
 </li>
@@ -792,7 +810,7 @@ F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
 </div>
 </div>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-10-19.</p></div>
+<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-11-11.</p></div>
 <div class="col-12 col-md-6 mt-3"><p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p></div>
 </div></div></footer><script>(function(){var script=document.createElement("script");script.type="text/javascript";var src="true";if(src===""||src==="true")src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";if(location.protocol!=="file:")if(/^https?:/.test(src))src=src.replace(/^https?:/,'');script.src=src;document.getElementsByTagName("head")[0].appendChild(script);})();</script><script type="text/x-mathjax-config">const popovers=document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');for(let popover of popovers){const div=document.createElement('div');div.setAttribute('style','position:absolute;top:0,left:0;width:0,height:0,overflow:hidden;visibility:hidden;');div.innerHTML=popover.getAttribute('data-content');var has_math=div.querySelector("span.math");if(has_math){document.body.appendChild(div);MathJax.Hub.Queue(["Typeset",MathJax.Hub,div]);MathJax.Hub.Queue(function(){popover.setAttribute('data-content',div.innerHTML);document.body.removeChild(div)})}}</script>
 </body>

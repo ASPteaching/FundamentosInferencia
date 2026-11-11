@@ -15,7 +15,7 @@
 <link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
 <script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.10.0/transition.js"></script><script src="libs/bs3compat-0.10.0/tabs.js"></script><script src="libs/bs3compat-0.10.0/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
 <script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/autocomplete.js/0.38.0/autocomplete.jquery.min.js" integrity="sha512-GU9ayf+66Xx2TmpxqJpliWbT5PiGYxpaG8rfnBEk1LL8l1KGkRShhngwdXK1UgqhAzWpZHSiYPc09/NwDQIGyg==" crossorigin="anonymous"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/mark.js/8.11.1/mark.min.js" integrity="sha512-5CYOlHXGh6QpOFA/TeTylKLWfB3ftPsde7AnmhuitiTX4K5SqCLBeKro6sPS8ilsz1Q4NRx3v8Ko2IBiszzdww==" crossorigin="anonymous"></script><style type="text/css">div.hanging-indent{margin-left:1.5em;text-indent:-1.5em;}</style>
-<style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
+<style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;margin-bottom:0em;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
 <link rel="stylesheet" href="blocks.css">
 <link rel="stylesheet" href="bs4-style.css">
 <meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   20.1 Ejercicio 1  Suponga que \(Y_{1}, Y_{2}, Y_{3}\) denotan una muestra aleatoria de una distribución exponencial con función de...">
@@ -87,7 +87,7 @@ f(y)= \begin{cases}\left(\frac{1}{\theta}\right) e^{-y / \theta}, &amp; y&gt;0 \
 \]</span></p>
 <p>Considere los siguientes cinco estimadores de <span class="math inline">\(\theta\)</span> :</p>
 <p><span class="math display">\[
-\hat{\theta}_{1}=Y_{1}, \quad \hat{\theta}_{2}=\frac{Y_{1}+Y_{2}}{2}, \quad \hat{\theta}_{3}=\frac{Y_{1}+2 Y_{2}}{3}, \quad \hat{\theta}_{4}=min\left(Y_{1}, Y_{2}, Y_{3}\right), \quad \hat{\theta}_{5}=\bar{Y}
+\begin{aligned} &amp;\hat{\theta}_{1}=Y_{1}, \quad \hat{\theta}_{2}=\frac{Y_{1}+Y_{2}}{2}, \quad \hat{\theta}_{3}=\frac{Y_{1}+2 Y_{2}}{3}, \\ &amp;\hat{\theta}_{4}=\min\left(Y_{1}, Y_{2}, Y_{3}\right), \quad \hat{\theta}_{5}=\bar{Y}\end{aligned}
 \]</span></p>
 <ol style="list-style-type: lower-alpha">
 <li>¿Cuáles de estos estimadores son insesgados?</li>
@@ -218,19 +218,23 @@ E(\hat{\theta}_5) = E\left(\frac{1}{3}(Y_1 + Y_2 + Y_3)\right) = \frac{1}{3}(E(Y
 <li><span class="math inline">\(\text{Var}(\hat{\theta}_5) = \frac{\theta^2}{3}\)</span></li>
 </ul>
 <p>La varianza de <span class="math inline">\(\hat{\theta}_5 = \bar{Y}\)</span> es la menor entre los estimadores insesgados.</p>
-<p>De hecho, desde un punto de vista teórico este es el resultado que cabría esperar (haciendo otros cálculos, que no hemos introducido aquí) porque, al tratarse de un estimador insesgado y función del estadístico suficiente (la suma de todas las observaciones) la media muestral, <span class="math inline">\(\bar{Y}\)</span>, es el estimador de varianza mínima para <span class="math inline">\(\theta\)</span> en la familia exponencial
-### Apéndice 1: Distribución del mínimo</p>
-<p>Para justificar que el valor esperado de <span class="math inline">\(\min(Y_1, Y_2, Y_3)\)</span> para una muestra de tamaño 3 de una distribución exponencial es <span class="math inline">\(\frac{\theta}{3}\)</span>, necesitamos considerar las propiedades de la distribución exponencial y cómo se comporta el mínimo de variables independientes e idénticamente distribuidas.</p>
+<p>Además, en este modelo regular <span class="math inline">\(I_n(\theta)=n/\theta^2\)</span> y <span class="math inline">\(\operatorname{Var}(\bar Y)=\theta^2/n\)</span>: la media alcanza la cota de Cramér–Rao y es de mínima varianza entre todos los estimadores insesgados. Ser función de un estadístico suficiente, por sí solo, no basta para esa conclusión.</p>
 </div>
-<div id="mínimo-de-3-variables-independientes" class="section level4" number="20.1.2.6">
+</div>
+<div id="apéndice-1-distribución-del-mínimo" class="section level3" number="20.1.3">
+<h3>
+<span class="header-section-number">20.1.3</span> Apéndice 1: Distribución del mínimo<a class="anchor" aria-label="anchor" href="#ap%C3%A9ndice-1-distribuci%C3%B3n-del-m%C3%ADnimo"><i class="fas fa-link"></i></a>
+</h3>
+<p>Para justificar que el valor esperado de <span class="math inline">\(\min(Y_1, Y_2, Y_3)\)</span> para una muestra de tamaño 3 de una distribución exponencial es <span class="math inline">\(\frac{\theta}{3}\)</span>, necesitamos considerar las propiedades de la distribución exponencial y cómo se comporta el mínimo de variables independientes e idénticamente distribuidas.</p>
+<div id="mínimo-de-3-variables-independientes" class="section level4" number="20.1.3.1">
 <h4>
-<span class="header-section-number">20.1.2.6</span> Mínimo de 3 variables independientes<a class="anchor" aria-label="anchor" href="#m%C3%ADnimo-de-3-variables-independientes"><i class="fas fa-link"></i></a>
+<span class="header-section-number">20.1.3.1</span> Mínimo de 3 variables independientes<a class="anchor" aria-label="anchor" href="#m%C3%ADnimo-de-3-variables-independientes"><i class="fas fa-link"></i></a>
 </h4>
 <p>Sea <span class="math inline">\(Y_1, Y_2, Y_3\)</span> una muestra aleatoria independiente de una distribución exponencial con parámetro <span class="math inline">\(\theta\)</span> y función de densidad:</p>
 <p><span class="math display">\[
 f_Y(y) = \frac{1}{\theta} e^{-y/\theta}, \quad y &gt; 0.
 \]</span></p>
-<p>El mínimo de estas variables, <span class="math inline">\(M = \min(Y_1, Y_2, Y_3)\)</span>, también es una variable aleatoria. Su función de distribución acumulativa (CDF) <span class="math inline">\(F_M(m)\)</span> es la probabilidad de que todos los valores <span class="math inline">\(Y_i\)</span> sean mayores que <span class="math inline">\(m\)</span>:</p>
+<p>El mínimo de estas variables, <span class="math inline">\(M = \min(Y_1, Y_2, Y_3)\)</span>, también es una variable aleatoria. Su función de distribución acumulativa <span class="math inline">\(F_M(m)\)</span> se obtiene por el complemento del suceso en que todos los valores <span class="math inline">\(Y_i\)</span> son mayores que <span class="math inline">\(m\)</span>:</p>
 <p><span class="math display">\[
 F_M(m) = P(M \leq m) = 1 - P(Y_1 &gt; m \text{ y } Y_2 &gt; m \text{ y } Y_3 &gt; m).
 \]</span></p>
@@ -251,9 +255,9 @@ F_M(m) = 1 - (e^{-m/\theta})^3 = 1 - e^{-3m/\theta}.
 f_M(m) = \frac{d}{dm} F_M(m) = 3 \cdot \frac{1}{\theta} e^{-3m/\theta}, \quad m &gt; 0.
 \]</span></p>
 </div>
-<div id="esperanza-del-mínimo" class="section level4" number="20.1.2.7">
+<div id="esperanza-del-mínimo" class="section level4" number="20.1.3.2">
 <h4>
-<span class="header-section-number">20.1.2.7</span> Esperanza del mínimo<a class="anchor" aria-label="anchor" href="#esperanza-del-m%C3%ADnimo"><i class="fas fa-link"></i></a>
+<span class="header-section-number">20.1.3.2</span> Esperanza del mínimo<a class="anchor" aria-label="anchor" href="#esperanza-del-m%C3%ADnimo"><i class="fas fa-link"></i></a>
 </h4>
 <p>La esperanza de <span class="math inline">\(M = \min(Y_1, Y_2, Y_3)\)</span> se calcula como:</p>
 <p><span class="math display">\[
@@ -281,12 +285,12 @@ E(M) = \frac{3}{\theta} \cdot \frac{\theta^2}{9} \int_0^\infty u e^{-u} \, du = 
 E(M) = \frac{\theta}{3}.
 \]</span></p>
 </div>
-<div id="en-resumen" class="section level4" number="20.1.2.8">
+<div id="en-resumen" class="section level4" number="20.1.3.3">
 <h4>
-<span class="header-section-number">20.1.2.8</span> En resumen<a class="anchor" aria-label="anchor" href="#en-resumen"><i class="fas fa-link"></i></a>
+<span class="header-section-number">20.1.3.3</span> En resumen<a class="anchor" aria-label="anchor" href="#en-resumen"><i class="fas fa-link"></i></a>
 </h4>
 <p>El valor esperado del mínimo de <span class="math inline">\(Y_1, Y_2, Y_3\)</span>, que son independientes y siguen una distribución exponencial con parámetro <span class="math inline">\(\theta\)</span>, es <span class="math inline">\(\frac{\theta}{3}\)</span>.</p>
-<p>Observemos que esta dependencia del tamaño de la muestra se puede interpretar como que, aunque para muestras finitas, es imposible que se alcance el mínimo valor posible de la distribución, a medida que la muestra sea más grande la esperanza del mínimo disminuirá, y con ella el sesgo, por lo que se trata de un estimador _asintóticamente insesgado.</p>
+<p>Para una muestra de tamaño <span class="math inline">\(n\)</span>, el mínimo tiene esperanza <span class="math inline">\(\theta/n\)</span> y converge a cero. Por tanto, <strong>no es asintóticamente insesgado para estimar <span class="math inline">\(\theta\)</span></strong>: su sesgo es <span class="math inline">\(\theta/n-\theta\to-\theta\)</span>. Aproximarse al extremo inferior cero no lo convierte en un buen estimador de la media <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </div>
 </div>
@@ -295,10 +299,10 @@ E(M) = \frac{\theta}{3}.
 <span class="header-section-number">20.2</span> Ejercicio 2<a class="anchor" aria-label="anchor" href="#ejercicio-2-2"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [Propi] -->
-<p>Considere una distribución uniforme en el intervalo <span class="math inline">\((0, \theta)\)</span>. Para estimar <span class="math inline">\(\theta\)</span> se consideran dos estimadores <span class="math inline">\(\theta_1 = max(X1,...X_n)\)</span> y <span class="math inline">\(\theta_2 = 2 \overline{X}\)</span> donde <span class="math inline">\(\overline{X}\)</span> es la media aritmética.</p>
+<p>Considere una distribución uniforme en el intervalo <span class="math inline">\((0, \theta)\)</span>. Para estimar <span class="math inline">\(\theta\)</span> se consideran dos estimadores <span class="math inline">\(\hat\theta_1=\max(X_1,\ldots,X_n)\)</span> y <span class="math inline">\(\theta_2 = 2 \overline{X}\)</span> donde <span class="math inline">\(\overline{X}\)</span> es la media aritmética.</p>
 <ol style="list-style-type: lower-alpha">
 <li>¿Alguno de estos estimadores es insesgado?</li>
-<li>Simula 1000 muestras de una distribución uniforme <span class="math inline">\((0,1)\)</span> y a partir de estas estima <span class="math inline">\(E[\hat \theta_1]\)</span> y <span class="math inline">\(E[\hat \theta_2 ]\)</span> mediante la media aritmética de los valores de los estimadores sobre las 1000 réplicas de simulación. Que puedes decir en este caso del sesgo de cada estimador?</li>
+<li>Simula 1000 muestras de tamaño <span class="math inline">\(n=10\)</span> de una distribución uniforme <span class="math inline">\((0,1)\)</span> y a partir de estas estima <span class="math inline">\(E[\hat \theta_1]\)</span> y <span class="math inline">\(E[\hat \theta_2 ]\)</span> mediante la media aritmética de los valores de los estimadores sobre las 1000 réplicas de simulación. Que puedes decir en este caso del sesgo de cada estimador?</li>
 <li>¿Como podríamos utilizar las simulaciones anteriores para estimar la varianza de cada estimador? ¿Cual de los dos resulta más eficiente?</li>
 </ol>
 <p><strong>SOLUCIÓN</strong></p>
@@ -351,7 +355,7 @@ E[\hat{\theta}_2] = E[2\overline{X}] = 2 \cdot \frac{\theta}{2} = \theta.
 <h4>
 <span class="header-section-number">20.2.2.2</span> Código en R<a class="anchor" aria-label="anchor" href="#c%C3%B3digo-en-r"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb366"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb372"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span>  <span class="co"># Fijar la semilla para reproducibilidad</span></span>
 <span></span>
 <span><span class="co"># Parámetros</span></span>
@@ -401,7 +405,7 @@ E[\hat{\theta}_2] = E[2\overline{X}] = 2 \cdot \frac{\theta}{2} = \theta.
 <span class="header-section-number">20.2.3</span> c. Estimación de la varianza y eficiencia de los estimadores<a class="anchor" aria-label="anchor" href="#c.-estimaci%C3%B3n-de-la-varianza-y-eficiencia-de-los-estimadores"><i class="fas fa-link"></i></a>
 </h3>
 <p>Es posible calcular la varianza analísticamente de forma similar a como se ha calculado la esperanza del mínimo en el ejercicio anterior.</p>
-<p>EN este ejercicio nos centraremos en la estimación de dichas varianzas mediante simulación.</p>
+<p>En este ejercicio nos centraremos en la estimación de dichas varianzas mediante simulación.</p>
 <div id="estimación-de-la-varianza" class="section level4" number="20.2.3.1">
 <h4>
 <span class="header-section-number">20.2.3.1</span> Estimación de la varianza<a class="anchor" aria-label="anchor" href="#estimaci%C3%B3n-de-la-varianza"><i class="fas fa-link"></i></a>
@@ -416,7 +420,7 @@ E[\hat{\theta}_2] = E[2\overline{X}] = 2 \cdot \frac{\theta}{2} = \theta.
 <h4>
 <span class="header-section-number">20.2.3.2</span> Código en R<a class="anchor" aria-label="anchor" href="#c%C3%B3digo-en-r-1"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb368"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb374"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Calcular la varianza de cada estimador</span></span>
 <span><span class="va">varianzas</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/apply.html">apply</a></span><span class="op">(</span><span class="va">simulaciones</span>, <span class="fl">2</span>, <span class="va">var</span><span class="op">)</span></span>
 <span></span>
@@ -428,10 +432,10 @@ E[\hat{\theta}_2] = E[2\overline{X}] = 2 \cdot \frac{\theta}{2} = \theta.
 <h4>
 <span class="header-section-number">20.2.3.3</span> Resultados de las simulaciones<a class="anchor" aria-label="anchor" href="#resultados-de-las-simulaciones-1"><i class="fas fa-link"></i></a>
 </h4>
-<p>De las simulaciones obtenemos:</p>
+<p>Las simulaciones fluctúan alrededor de los valores teóricos para <span class="math inline">\(n=10\)</span> y <span class="math inline">\(\theta=1\)</span>:</p>
 <ul>
-<li><span class="math inline">\(\widehat{Var}(\hat{\theta}_1) \approx 0.0083\)</span></li>
-<li><span class="math inline">\(\widehat{Var}(\hat{\theta}_2) \approx 0.0167\)</span></li>
+<li><span class="math inline">\(\widehat{Var}(\hat{\theta}_1)\approx0.0069\)</span></li>
+<li><span class="math inline">\(\widehat{Var}(\hat{\theta}_2)\approx0.0333\)</span></li>
 </ul>
 </div>
 <div id="eficiencia-relativa" class="section level4" number="20.2.3.4">
@@ -443,11 +447,11 @@ E[\hat{\theta}_2] = E[2\overline{X}] = 2 \cdot \frac{\theta}{2} = \theta.
 \text{Eficiencia relativa} = \frac{\text{Var}(\hat{\theta}_2)}{\text{Var}(\hat{\theta}_1)}.
 \]</span></p>
 <p>En este caso, la eficiencia relativa es:</p>
-<div class="sourceCode" id="cb370"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb376"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">eficiencia</span> <span class="op">&lt;-</span> <span class="va">varianzas</span><span class="op">[</span><span class="fl">2</span><span class="op">]</span> <span class="op">/</span> <span class="va">varianzas</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
 <span><span class="va">eficiencia</span></span></code></pre></div>
 <pre><code>## [1] 4.350592</code></pre>
-<p>El resultado indica que <span class="math inline">\(\hat{\theta}_1\)</span> es más eficiente que <span class="math inline">\(\hat{\theta}_2\)</span> en términos de varianza, ya que tiene menor varianza.</p>
+<p>El máximo tiene menor varianza, pero es sesgado: para comparar precisión total conviene usar el EQM. En general, <span class="math inline">\(\operatorname{Var}(\hat\theta_1)=n\theta^2/[(n+1)^2(n+2)]\)</span> y <span class="math inline">\(\operatorname{Var}(2\bar X)=\theta^2/(3n)\)</span>. El máximo tiene EQM <span class="math inline">\(2\theta^2/[(n+1)(n+2)]\)</span>; para <span class="math inline">\(n=10\)</span> vale 0.0152 frente a 0.0333 de <span class="math inline">\(2\bar X\)</span>.</p>
 </div>
 </div>
 <div id="conclusión-2" class="section level3" number="20.2.4">
@@ -458,9 +462,9 @@ E[\hat{\theta}_2] = E[2\overline{X}] = 2 \cdot \frac{\theta}{2} = \theta.
 <li>
 <strong>Insesgadez</strong>: <span class="math inline">\(\hat{\theta}_2\)</span> es insesgado, mientras que <span class="math inline">\(\hat{\theta}_1\)</span> presenta sesgo.</li>
 <li>
-<strong>Varianza</strong>: <span class="math inline">\(\hat{\theta}_1\)</span> tiene menor varianza que <span class="math inline">\(\hat{\theta}_2\)</span>, siendo más eficiente.</li>
+<strong>Varianza y EQM</strong>: para <span class="math inline">\(n=10\)</span>, el máximo tiene menor varianza y menor EQM; no se compara eficiencia entre insesgados sin tener en cuenta su sesgo.</li>
 <li>
-<strong>Elección del estimador</strong>: Si el sesgo de <span class="math inline">\(\hat{\theta}_1\)</span> puede aceptarse o corregirse (por ejemplo, con <span class="math inline">\(\frac{n+1}{n}\hat{\theta}_1\)</span>), resulta preferible debido a su mayor eficiencia. De lo contrario, <span class="math inline">\(\hat{\theta}_2\)</span> es una opción válida como estimador insesgado.</li>
+<strong>Elección del estimador</strong>: para este tamaño, el máximo es preferible por EQM. Si exigimos insesgadez, podemos usar el máximo corregido <span class="math inline">\((n+1)\hat\theta_1/n\)</span>, cuya varianza es <span class="math inline">\(\theta^2/[n(n+2)]\)</span>, y compararlo con <span class="math inline">\(2\bar X\)</span>.</li>
 </ul>
 </div>
 </div>
@@ -550,11 +554,11 @@ V(\hat\theta_2) = \frac{V(\hat\theta_1)}{n}
 <ol style="list-style-type: decimal">
 <li><strong>Para <span class="math inline">\(\hat\theta_1\)</span>:</strong></li>
 </ol>
-<p>No es consistente porque su varianza no disminuye a medida que el tamaño muestral <span class="math inline">\(n\)</span> crece. Permanece constante en <span class="math inline">\(\theta^2\)</span>.</p>
+<p>No es consistente: su distribución no cambia con <span class="math inline">\(n\)</span>. Para <span class="math inline">\(\varepsilon=\theta\)</span>, <span class="math inline">\(P(|X_1-\theta|&gt;\theta)=P(X_1&gt;2\theta)=e^{-2}&gt;0\)</span> para todo <span class="math inline">\(n\)</span>. La constancia de la varianza, por sí sola, no demuestra inconsistencia en general.</p>
 <ol start="2" style="list-style-type: decimal">
 <li><strong>Para <span class="math inline">\(\hat\theta_2\)</span>:</strong></li>
 </ol>
-<p>Es consistente porque su varianza <span class="math inline">\(V(\hat\theta_2) = \frac{\theta^2}{n}\)</span> tiende a 0 cuando <span class="math inline">\(n \to \infty\)</span>. Además, por la ley de los grandes números, <span class="math inline">\(\overline{X}\)</span> converge en probabilidad a <span class="math inline">\(\theta\)</span>.</p>
+<p>Es consistente porque es insesgado y su varianza <span class="math inline">\(V(\hat\theta_2) = \frac{\theta^2}{n}\)</span> tiende a 0 cuando <span class="math inline">\(n \to \infty\)</span>. Además, por la ley de los grandes números, <span class="math inline">\(\overline{X}\)</span> converge en probabilidad a <span class="math inline">\(\theta\)</span>.</p>
 </div>
 </div>
 <div id="simulación-de-monte-carlo" class="section level3" number="20.3.3">
@@ -567,7 +571,7 @@ V(\hat\theta_2) = \frac{V(\hat\theta_1)}{n}
 <li>Calculamos <span class="math inline">\(\hat\theta_1\)</span> y <span class="math inline">\(\hat\theta_2\)</span> para diferentes tamaños muestrales.</li>
 <li>Estimamos la varianza de cada estimador y verificamos la consistencia de <span class="math inline">\(\hat\theta_2\)</span>.</li>
 </ol>
-<div class="sourceCode" id="cb372"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb378"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># Parámetros</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
 <span><span class="va">theta</span> <span class="op">&lt;-</span> <span class="fl">2</span>   <span class="co"># Verdadera esperanza (1 / lambda)</span></span>
@@ -612,7 +616,7 @@ V(\hat\theta_2) = \frac{V(\hat\theta_1)}{n}
 <ol style="list-style-type: decimal">
 <li><p><strong>Sesgo:</strong> Ambos estimadores son insesgados, como confirman las medias de <span class="math inline">\(\hat\theta_1\)</span> y <span class="math inline">\(\hat\theta_2\)</span> cercanas a <span class="math inline">\(\theta\)</span> en las simulaciones.</p></li>
 <li><p><strong>Eficiencia:</strong> <span class="math inline">\(\hat\theta_2\)</span> es más eficiente que <span class="math inline">\(\hat\theta_1\)</span>, ya que su varianza disminuye con el tamaño muestral <span class="math inline">\(n\)</span>, mientras que la varianza de <span class="math inline">\(\hat\theta_1\)</span> permanece constante.</p></li>
-<li><p><strong>Consistencia:</strong> Las simulaciones muestran que <span class="math inline">\(\hat\theta_2\)</span> se vuelve cada vez más preciso (varianza tiende a 0) a medida que <span class="math inline">\(n\)</span> aumenta, confirmando su consistencia. <span class="math inline">\(\hat\theta_1\)</span> no es consistente, ya que su varianza no depende del tamaño muestral.</p></li>
+<li><p><strong>Consistencia:</strong> Las simulaciones muestran que <span class="math inline">\(\hat\theta_2\)</span> se vuelve cada vez más preciso (varianza tiende a 0) a medida que <span class="math inline">\(n\)</span> aumenta, ilustrando la consistencia ya demostrada analíticamente. <span class="math inline">\(\hat\theta_1\)</span> no es consistente por el argumento de probabilidad anterior. Las simulaciones lo ilustran, pero no lo demuestran.</p></li>
 </ol>
 </div>
 </div>
@@ -621,36 +625,36 @@ V(\hat\theta_2) = \frac{V(\hat\theta_1)}{n}
 <span class="header-section-number">20.4</span> Ejercicio 4<a class="anchor" aria-label="anchor" href="#ejercicio-4-1"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [7.6 Peña] -->
-<p>La media aritmética y la mediana se consderan ambos buenos estimadores del valor medio de una población cuando la distribución de origen es simétrica. Sin embargo “buenos estimadores” es algo que debe precisarse. En general ambos son estimadores centrados y consistentes, pero su eficiencia no resulta tan clara.
-Obtenga muestras, utilizando el método de Montecarlo, de una población normal <span class="math inline">\(N(0,1)\)</span> y estudie la eficiencia relativa de la media y la mediana muestrales como estimadores de la esperanza de la distribución.</p>
+<p>La media aritmética y la mediana estiman el mismo centro en una población normal. Para distribuciones simétricas más generales hay que comprobar que la esperanza exista y que la mediana poblacional esté bien definida. En el modelo normal siguiente podemos comparar estos dos estimadores insesgados y consistentes mediante sus varianzas.</p>
+<p>Obtenga muestras, utilizando el método de Montecarlo, de una población normal <span class="math inline">\(N(0,1)\)</span> y estudie la eficiencia relativa de la media y la mediana muestrales como estimadores de la esperanza de la distribución.</p>
 </div>
 <div id="ejercicio-5-2" class="section level2" number="20.5">
 <h2>
 <span class="header-section-number">20.5</span> Ejercicio 5<a class="anchor" aria-label="anchor" href="#ejercicio-5-2"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [Propi] -->
-<p>La función de verosimilitud es una función de gran importancia y utilidad en inferencia estadística. Dicha función se encuentra en la base de muchos procedimientos de estimación y contraste de hipótesis por lo que es bueno entender lo que significa. La función de verosimilitd tiene, para muestras de tamaño 1 , la misma forma que la función de densidad de probabilidad. Sin embargo, mientras que, cuando consideramos la función de densidad estamos suponiendo que los valores de x , varian y los del parámetro son fijos, al considerar la verosimilitud lo hacemos distinto: suponemos que la muestra es fija y los valores del parámetro varían. Ilustra esta diferencia realizando dos gráficos para una distribución de Poisson en los que, por un lado se representa la función de densidad para valores, por ejemplo de 0 a 10, suponiendo <span class="math inline">\(\lambda=4\)</span> y por el otro la verosimilitud de una observación X=4, suponiendo valores de <span class="math inline">\(\lambda\)</span> entre 1 y 10.</p>
+<p>La función de verosimilitud es una función de gran importancia y utilidad en inferencia estadística. Dicha función se encuentra en la base de muchos procedimientos de estimación y contraste de hipótesis por lo que es bueno entender lo que significa. La función de verosimilitud tiene, para muestras de tamaño 1 , la misma forma que la función de masa de probabilidad. Sin embargo, mientras que, cuando consideramos la función de masa estamos suponiendo que los valores de x , varian y los del parámetro son fijos, al considerar la verosimilitud lo hacemos distinto: suponemos que la muestra es fija y los valores del parámetro varían. Ilustra esta diferencia realizando dos gráficos para una distribución de Poisson en los que, por un lado se representa la función de masa para valores, por ejemplo de 0 a 10, suponiendo <span class="math inline">\(\lambda=4\)</span> y por el otro la verosimilitud de una observación X=4, suponiendo valores de <span class="math inline">\(\lambda\)</span> entre 1 y 10.</p>
 <div id="solución-14" class="section level3" number="20.5.1">
 <h3>
 <span class="header-section-number">20.5.1</span> Solución<a class="anchor" aria-label="anchor" href="#soluci%C3%B3n-14"><i class="fas fa-link"></i></a>
 </h3>
-<p>En este ejercicio, se busca ilustrar la diferencia conceptual entre la <strong>función de densidad de probabilidad</strong> y la <strong>función de verosimilitud</strong> mediante gráficos:</p>
+<p>En este ejercicio, se busca ilustrar la diferencia conceptual entre la <strong>función de masa de probabilidad</strong> y la <strong>función de verosimilitud</strong> mediante gráficos:</p>
 <p>Empezaremos observando las sutiles diferencias (y similitudes) entre ambas funciones.</p>
-<div id="función-de-densidad" class="section level4" number="20.5.1.1">
+<div id="función-de-masa" class="section level4" number="20.5.1.1">
 <h4>
-<span class="header-section-number">20.5.1.1</span> 1. Función de densidad<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-densidad"><i class="fas fa-link"></i></a>
+<span class="header-section-number">20.5.1.1</span> 1. Función de masa<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-masa"><i class="fas fa-link"></i></a>
 </h4>
-<p>La función de densidad de una distribución de Poisson, es una función de la muestra, <span class="math inline">\(x\)</span>, definida como:</p>
+<p>La función de masa de una distribución de Poisson, es una función de la muestra, <span class="math inline">\(x\)</span>, definida como:</p>
 <p><span class="math display">\[
 f(x; \lambda) = \frac{\lambda^x e^{-\lambda}}{x!}, \quad x = 0, 1, 2, \ldots
 \]</span></p>
-<p>Para este caso, tomaremos <span class="math inline">\(\lambda = 4\)</span> y representaremos <span class="math inline">\(f(x; 4)\)</span> para <span class="math inline">\(x \in [0, 10]\)</span>.</p>
+<p>Para este caso, tomaremos <span class="math inline">\(\lambda = 4\)</span> y representaremos <span class="math inline">\(f(x; 4)\)</span> para <span class="math inline">\(x\in\{0,1,\ldots,10\}\)</span>.</p>
 </div>
 <div id="función-de-verosimilitud" class="section level4" number="20.5.1.2">
 <h4>
 <span class="header-section-number">20.5.1.2</span> 2. Función de verosimilitud<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-verosimilitud"><i class="fas fa-link"></i></a>
 </h4>
-<p>La función de verosimilitud de una distribuci´ñon de Poisson, <em>dada una muestra <span class="math inline">\(x\)</span></em> es una función del parámetro <span class="math inline">\(\lambda\)</span>, que aunque tiene la misma forma funcional que la función de densidad, se interpreta de forma distinta, indicánconos cuan verosímiles son los valores de <span class="math inline">\(\lambda\)</span> a la vista de la muestra <span class="math inline">\(x\)</span>.</p>
+<p>La función de verosimilitud de una distribución de Poisson, <em>dada una muestra <span class="math inline">\(x\)</span></em> es una función del parámetro <span class="math inline">\(\lambda\)</span>, que aunque tiene la misma forma funcional que la función de densidad, se interpreta de forma distinta, indicándonos cuán verosímiles son los valores de <span class="math inline">\(\lambda\)</span> a la vista de la muestra <span class="math inline">\(x\)</span>.</p>
 <p>Para una observación <span class="math inline">\(X = 4\)</span>, la verosimilitud es:</p>
 <p><span class="math display">\[
 L(\lambda; X = 4) = \frac{\lambda^4 e^{-\lambda}}{4!}, \quad \lambda &gt; 0
@@ -661,8 +665,8 @@ L(\lambda; X = 4) = \frac{\lambda^4 e^{-\lambda}}{4!}, \quad \lambda &gt; 0
 <h4>
 <span class="header-section-number">20.5.1.3</span> 3. Representación gráfica en R<a class="anchor" aria-label="anchor" href="#representaci%C3%B3n-gr%C3%A1fica-en-r"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb374"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="co"># Función de densidad de probabilidad</span></span>
+<div class="sourceCode" id="cb380"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="co"># Función de masa de probabilidad</span></span>
 <span><span class="va">x_vals</span> <span class="op">&lt;-</span> <span class="fl">0</span><span class="op">:</span><span class="fl">10</span></span>
 <span><span class="va">lambda_fixed</span> <span class="op">&lt;-</span> <span class="fl">4</span></span>
 <span><span class="va">density_vals</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Poisson.html">dpois</a></span><span class="op">(</span><span class="va">x_vals</span>, <span class="va">lambda_fixed</span><span class="op">)</span></span>
@@ -676,15 +680,20 @@ L(\lambda; X = 4) = \frac{\lambda^4 e^{-\lambda}}{4!}, \quad \lambda &gt; 0
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">x_vals</span>, <span class="va">density_vals</span>, </span>
 <span>     type <span class="op">=</span> <span class="st">"h"</span>, lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"blue"</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"x"</span>, ylab <span class="op">=</span> <span class="st">"f(x; lambda)"</span>,</span>
-<span>     main <span class="op">=</span> <span class="st">"Función de densidad de Poisson (lambda=4)"</span><span class="op">)</span></span>
+<span>     main <span class="op">=</span> <span class="st">"Función de masa de Poisson (lambda=4)"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/points.html">points</a></span><span class="op">(</span><span class="va">x_vals</span>, <span class="va">density_vals</span>, pch <span class="op">=</span> <span class="fl">16</span>, col <span class="op">=</span> <span class="st">"blue"</span><span class="op">)</span></span>
 <span></span>
 <span></span>
 <span><span class="co"># Gráfico de la función de verosimilitud</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">lambda_vals</span>, <span class="va">likelihood_vals</span>, type <span class="op">=</span> <span class="st">"l"</span>, lwd <span class="op">=</span> <span class="fl">2</span>, col <span class="op">=</span> <span class="st">"red"</span>,</span>
 <span>     xlab <span class="op">=</span> <span class="st">"lambda"</span>, ylab <span class="op">=</span> <span class="st">"L(lambda; X=4)"</span>, main <span class="op">=</span> <span class="st">"Función de verosimilitud (X=4)"</span><span class="op">)</span></span></code></pre></div>
-<div class="inline-figure"><img src="FundamentosInferencia-completo_files/figure-html/unnamed-chunk-126-1.png" alt="" width="672"></div>
-<div class="sourceCode" id="cb375"><pre class="downlit sourceCode r">
+<div class="figure" style="text-align: center">
+<span style="display:block;" id="fig:u7-ej-verosimilitud"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u7-ej-verosimilitud-1.png" alt="Arriba masas discretas; abajo verosimilitud continua en lambda, máxima en cuatro." width="95%"><p class="caption">
+Figure 20.1: Masa Poisson con lambda fijo y verosimilitud para una observación fija.
+</p>
+</div>
+<div class="sourceCode" id="cb381"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html">par</a></span><span class="op">(</span><span class="va">opt</span><span class="op">)</span></span></code></pre></div>
 </div>
 </div>
@@ -694,7 +703,7 @@ L(\lambda; X = 4) = \frac{\lambda^4 e^{-\lambda}}{4!}, \quad \lambda &gt; 0
 </h3>
 <ol style="list-style-type: decimal">
 <li>
-<strong>Función de densidad</strong>:
+<strong>Función de masa</strong>:
 <ul>
 <li>Representa cómo varía la probabilidad de observar diferentes valores de <span class="math inline">\(x\)</span> bajo una distribución Poisson con <span class="math inline">\(\lambda = 4\)</span>.</li>
 <li>Los valores de <span class="math inline">\(x\)</span> son la variable, mientras que <span class="math inline">\(\lambda\)</span> es constante.</li>
@@ -712,9 +721,9 @@ L(\lambda; X = 4) = \frac{\lambda^4 e^{-\lambda}}{4!}, \quad \lambda &gt; 0
 </ol>
 </div>
 </div>
-<div id="ejercicios-6" class="section level2" number="20.6">
+<div id="ejercicio-6-2" class="section level2" number="20.6">
 <h2>
-<span class="header-section-number">20.6</span> Ejercicios 6<a class="anchor" aria-label="anchor" href="#ejercicios-6"><i class="fas fa-link"></i></a>
+<span class="header-section-number">20.6</span> Ejercicio 6<a class="anchor" aria-label="anchor" href="#ejercicio-6-2"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [W 9.76] -->
 <p>Sean <span class="math inline">\(X_{1}, X_{2}, \ldots, X_{n}\)</span> variables aleatorias de Bernoulli independientes tales que <span class="math inline">\(P\left(X_{i}=1\right)=p\)</span> y <span class="math inline">\(P\left(X_{i}=\right.\)</span> <span class="math inline">\(0)=1-p\)</span> para cada <span class="math inline">\(i=1,2,3, \ldots\)</span> Con la variable aleatoria <span class="math inline">\(Y\)</span> denote el número de intentos necesario para obtener el primer éxito, es decir, el valor de <span class="math inline">\(i\)</span> para el cual <span class="math inline">\(X_{i}=1\)</span> ocurre primero. Entonces <span class="math inline">\(Y\)</span> tiene una distribución geométrica con <span class="math inline">\(P(Y=y)=(1-p)^{y-1} p\)</span>, para <span class="math inline">\(y=1,2,3, \ldots\)</span>.</p>
@@ -834,7 +843,7 @@ L(\lambda; Y_1, \ldots, Y_n) = \prod_{i=1}^n \frac{\lambda^{Y_i} e^{-\lambda}}{Y
 <p><span class="math display">\[
 \frac{\partial^2 \ell(\hat{\lambda})}{\partial \lambda^2} = \sum_{i=1}^n \frac{-Y_i}{\overline{Y}^2}
 \]</span></p>
-<p>Dado que <span class="math inline">\(\overline{Y} = \frac{\sum_{i=1}^n Y_i}{n}\)</span>, se tiene que <span class="math inline">\(Y_i / \overline{Y}\)</span> es positivo para todos los <span class="math inline">\(i\)</span>. Por lo tanto:</p>
+<p>Si <span class="math inline">\(\sum_iY_i&gt;0\)</span>, entonces <span class="math inline">\(\overline Y&gt;0\)</span> y al menos una observación es positiva (las demás pueden ser cero). Por lo tanto:</p>
 <p><span class="math display">\[
 \frac{\partial^2 \ell(\hat{\lambda})}{\partial \lambda^2} = \frac{-1}{\overline{Y}^2} \sum_{i=1}^n Y_i
 \]</span></p>
@@ -843,7 +852,7 @@ L(\lambda; Y_1, \ldots, Y_n) = \prod_{i=1}^n \frac{\lambda^{Y_i} e^{-\lambda}}{Y
 \frac{\partial^2 \ell(\hat{\lambda})}{\partial \lambda^2} &lt; 0
 \]</span></p>
 <p>y, por lo tanto
-se confirma que <span class="math inline">\(\hat{\lambda}\)</span> es un máximo local para la función log-verosimilitud. Esto valida que el estimador encontrado es el estimador máximo verosímil (EMV).</p>
+se confirma que <span class="math inline">\(\hat{\lambda}\)</span> es un máximo local para la función log-verosimilitud. Esto valida el máximo para <span class="math inline">\(\overline Y&gt;0\)</span>. Si todas las observaciones son cero, <span class="math inline">\(L(\lambda)=e^{-n\lambda}\)</span> es decreciente: el máximo es <span class="math inline">\(\hat\lambda=0\)</span> si se permite <span class="math inline">\(\lambda\ge0\)</span>; si se exige <span class="math inline">\(\lambda&gt;0\)</span>, solo existe un supremo al acercarse a cero.</p>
 </div>
 <div id="valor-esperado-y-varianza-de-hatlambda" class="section level4" number="20.9.1.3">
 <h4>
@@ -877,11 +886,7 @@ E(\hat{\lambda}) = E(\overline{Y}) = \lambda
 <h4>
 <span class="header-section-number">20.9.1.4</span> Consistencia del estimador<a class="anchor" aria-label="anchor" href="#consistencia-del-estimador"><i class="fas fa-link"></i></a>
 </h4>
-<p>Un estimador es consistente si:</p>
-<ol style="list-style-type: decimal">
-<li>Es insesgado.</li>
-<li>Su varianza tiende a 0 cuando <span class="math inline">\(n \to \infty\)</span>.</li>
-</ol>
+<p>Una condición suficiente para la consistencia es insesgadez y varianza que tiende a cero. La definición es convergencia en probabilidad al parámetro, no insesgadez.</p>
 <p>De los resultados anteriores:</p>
 <ul>
 <li>
@@ -899,8 +904,8 @@ E(\hat{\lambda}) = E(\overline{Y}) = \lambda
 <p><span class="math display">\[
 P(Y = 0) = e^{-\lambda}
 \]</span></p>
-<p>El EMV de una función momótona de un parámetro es la misma función del EMV del parámetro.</p>
-<p>Aplicando esta propiedad, que se conoce como _invariancia funcional del EMV a la función <span class="math inline">\(h(\lambda)= P(Y = 0)= e^{-\lambda}\)</span> se obtiene, reemplazando <span class="math inline">\(\lambda\)</span> por su estimador EMV <span class="math inline">\(\hat{\lambda} = \overline{Y}\)</span> el estimador ma´aximo verosimil de <span class="math inline">\(h(\lambda)\)</span>, es decir:</p>
+<p>El EMV de una función monótona de un parámetro es la misma función del EMV del parámetro.</p>
+<p>Aplicando la propiedad de <strong>invariancia funcional del EMV</strong> a la función <span class="math inline">\(h(\lambda)= P(Y = 0)= e^{-\lambda}\)</span> se obtiene, reemplazando <span class="math inline">\(\lambda\)</span> por su estimador EMV <span class="math inline">\(\hat{\lambda} = \overline{Y}\)</span> el estimador máximo verosímil de <span class="math inline">\(h(\lambda)\)</span>, es decir:</p>
 <p><span class="math display">\[
 \widehat{h(\lambda)} =
 \widehat{P(Y=0)} = e^{-\hat{\lambda}} = e^{-\overline{Y}}=h(\hat\lambda)
@@ -925,7 +930,7 @@ P(Y = 0) = e^{-\lambda}
 <span class="header-section-number">20.10</span> Ejercicio 10<a class="anchor" aria-label="anchor" href="#ejercicio-10-1"><i class="fas fa-link"></i></a>
 </h2>
 <!-- [W-M 80] -->
-<p>Suponga que <span class="math inline">\(Y_{1}, Y_{2}, \ldots, Y_{n}\)</span> denotan una muestra aleatoria de una población distribuida exponencialmente con media <span class="math inline">\(\theta\)</span>. Encuentre el MLE de la varianza poblacional <span class="math inline">\(\theta^{2}\)</span>.</p>
+<p>Suponga que <span class="math inline">\(Y_{1}, Y_{2}, \ldots, Y_{n}\)</span> denotan una muestra aleatoria de una población distribuida exponencialmente con media <span class="math inline">\(\theta\)</span>. Encuentre el EMV de la varianza poblacional <span class="math inline">\(\theta^{2}\)</span>.</p>
 
 </div>
 </div>
@@ -940,6 +945,7 @@ P(Y = 0) = e^{-\lambda}
 <a class="nav-link" href="#ejercicio-1-2"><span class="header-section-number">20.1</span> Ejercicio 1</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#a.-insesgadez-de-los-estimadores"><span class="header-section-number">20.1.1</span> a. Insesgadez de los estimadores</a></li>
 <li><a class="nav-link" href="#comparaci%C3%B3n-de-varianzas"><span class="header-section-number">20.1.2</span> Comparación de varianzas</a></li>
+<li><a class="nav-link" href="#ap%C3%A9ndice-1-distribuci%C3%B3n-del-m%C3%ADnimo"><span class="header-section-number">20.1.3</span> Apéndice 1: Distribución del mínimo</a></li>
 </ul>
 </li>
 <li>
@@ -965,7 +971,7 @@ P(Y = 0) = e^{-\lambda}
 <li><a class="nav-link" href="#explicaci%C3%B3n-de-los-gr%C3%A1ficos"><span class="header-section-number">20.5.2</span> Explicación de los gráficos</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#ejercicios-6"><span class="header-section-number">20.6</span> Ejercicios 6</a></li>
+<li><a class="nav-link" href="#ejercicio-6-2"><span class="header-section-number">20.6</span> Ejercicio 6</a></li>
 <li>
 <a class="nav-link" href="#ejercicio-7-2"><span class="header-section-number">20.7</span> Ejercicio 7</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#soluci%C3%B3n-15"><span class="header-section-number">20.7.1</span> Solución</a></li>
@@ -984,7 +990,7 @@ P(Y = 0) = e^{-\lambda}
 </div>
 </div>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-10-19.</p></div>
+<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-11-11.</p></div>
 <div class="col-12 col-md-6 mt-3"><p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p></div>
 </div></div></footer><script>(function(){var script=document.createElement("script");script.type="text/javascript";var src="true";if(src===""||src==="true")src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";if(location.protocol!=="file:")if(/^https?:/.test(src))src=src.replace(/^https?:/,'');script.src=src;document.getElementsByTagName("head")[0].appendChild(script);})();</script><script type="text/x-mathjax-config">const popovers=document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');for(let popover of popovers){const div=document.createElement('div');div.setAttribute('style','position:absolute;top:0,left:0;width:0,height:0,overflow:hidden;visibility:hidden;');div.innerHTML=popover.getAttribute('data-content');var has_math=div.querySelector("span.math");if(has_math){document.body.appendChild(div);MathJax.Hub.Queue(["Typeset",MathJax.Hub,div]);MathJax.Hub.Queue(function(){popover.setAttribute('data-content',div.innerHTML);document.body.removeChild(div)})}}</script>
 </body>

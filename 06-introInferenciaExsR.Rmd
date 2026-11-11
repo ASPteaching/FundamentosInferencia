@@ -10,7 +10,7 @@ Cuando su distribución es conocida, podemos:
 1. realizar cálculos deductivos (por ejemplo, probabilidades o cuantiles),
 2. modelizar fenómenos aleatorios usando distribuciones que consideramos razonables.
 
-Por ejemplo, si asumimos que el peso de los recién nacidos se distribuye como una \(N(\mu=3\text{ kg}, \sigma=0.25\text{ kg})\), podemos calcular la probabilidad de que un recién nacido pese entre 2.9 y 3.1 kg, o determinar un intervalo que contenga al 50% o al 95% de las observaciones.
+Por ejemplo, si asumimos que el peso de los recién nacidos se distribuye como una \(N(3,0.25^2)\), midiendo el peso en kg (media 3 kg y desviación típica 0.25 kg), podemos calcular la probabilidad de que un recién nacido pese entre 2.9 y 3.1 kg, o determinar un intervalo que contenga al 50% o al 95% de las observaciones.
 
 En todos estos ejemplos, **partimos de un modelo probabilístico conocido** y, a partir de él, obtenemos conclusiones.
 
@@ -31,12 +31,12 @@ Según el tipo de conclusión que deseemos extraer, distinguimos tres tipos de p
    Queremos obtener un valor numérico que estime una característica desconocida de la población (media, proporción, varianza...).
 
 2. **Estimación por intervalo.**  
-   Queremos determinar un intervalo dentro del cual es razonable pensar que se encuentra el parámetro, con un cierto nivel de confianza.
+   Queremos construir un intervalo mediante un procedimiento que, al repetir el muestreo, contenga el parámetro en una proporción prefijada de casos (el nivel de confianza). El parámetro es fijo; el intervalo cambia entre muestras.
 
 3. **Contraste de hipótesis.**  
    Queremos decidir si los datos son compatibles con una afirmación sobre la población.
    - *Paramétrico*: la afirmación es sobre parámetros.
-   - *No paramétrico*: la afirmación es sobre la forma de la distribución.
+   - *No paramétrico*: no se impone una familia de distribuciones descrita por un número finito de parámetros; puede tratarse, por ejemplo, de la forma de la distribución o de comparaciones entre poblaciones.
 
 Estos tres tipos de problemas constituyen la base del resto del curso y de gran parte de la estadística clásica.
 
@@ -65,9 +65,12 @@ Un caso muy habitual es cuando la distribución está determinada por uno o vari
 
 A esta familia la llamamos **modelo estadístico**: describe las distribuciones posibles para los datos.
 
-### Ejemplo
+::::{.ejemplo}
 
-La vida útil de un componente electrónico que no envejece puede modelizarse con una distribución de Weibull:
+**Ejemplo 6.3.1.**
+\nopagebreak[4]
+
+La vida útil de un componente electrónico puede modelizarse con una distribución de Weibull. Con la parametrización siguiente, el caso sin envejecimiento corresponde a $\beta=1$ (modelo exponencial):
 
 \[
 f_\theta(x) =
@@ -84,19 +87,59 @@ La familia de distribuciones asociada es
 \]
 
 
+En esta parametrización, la escala usada en U3 y en `rweibull` es $\alpha^{-1/\beta}$ y la forma es $\beta$.
+
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 6.3.2. Modelo de mediciones.**
+\nopagebreak[4]
+Queremos estimar la masa \(\mu\) de partículas observadas en una cámara de burbujas. Observamos mediciones:
+
+\[
+x_i = \mu + \varepsilon_i,\qquad i=1,\ldots,n,
+\]
+
+donde los errores \(\varepsilon_i\) son simétricos alrededor de cero. Si existe la esperanza, $E(\varepsilon_i)=0$ y $E(X_i)=\mu$.
+
+- Enfoque paramétrico:
+
+\[
+X\sim N(\mu,\sigma^2),\qquad \sigma>0.
+\]
+
+- Enfoque no paramétrico:
+
+\[
+X \sim F \in\{\text{distribuciones simétricas alrededor de }\mu\}.
+\]
+
+
+Ambos enfoques son válidos según el grado de simplificación que aceptemos.
+
+::::
+
 ## Muestra aleatoria simple
 
- **Ejemplo: Variabilidad entre muestras**
- 
- ```{r}
+::::{.ejemplo}
+
+**Ejemplo 6.4.1. Variabilidad entre muestras.**
+\nopagebreak[4]
+
+```{r u6-variabilidad, echo=knitr::is_html_output(), fig.pos="H", fig.width=7, fig.height=3.5, out.width="100%", fig.align="center", fig.cap="Histogramas de tres muestras de la misma población normal.", fig.alt="Tres muestras de tamaño 30 presentan histogramas diferentes por variabilidad muestral."}
  set.seed(1)
- par(mfrow=c(1,3))
+ u6_par <- par(mfrow=c(1,3))
  for(i in 1:3){
    x <- rnorm(30,10,2)
-   hist(x, main=paste("Muestra",i))
+   hist(x, breaks=seq(min(2,floor(min(x)/2)*2), max(18,ceiling(max(x)/2)*2),by=2), xlim=c(2,18), ylim=c(0,20),
+        main=paste("Muestra",i), xlab="Valor")
  }
- par(mfrow=c(1,1))
- ```
+ par(u6_par)
+```
+
+::::
  
 
 
@@ -119,14 +162,14 @@ En términos probabilísticos, consideramos que estos valores proceden de variab
 X_1, X_2, \ldots, X_n,
 \]
 
-todas con la **misma distribución** que \(X\) y **mutuamente independientes**.
+todas con la **misma distribución** que \(X\) y **mutuamente independientes**. Este es el modelo i.i.d. empleado en el curso. En una población finita, extraer sin reemplazo genera dependencia; no se debe aplicar automáticamente este modelo sin considerar el diseño de muestreo.
 
 ### Definición (Muestra aleatoria simple)
 
 Una muestra aleatoria simple (m.a.s.) de tamaño \(n\) de una variable aleatoria \(X\sim F\) es una colección:
 
 \[
-X_1, X_2, \ldots, X_n \stackrel{\text{i.i.d.}}{\sim} X.
+X_1, X_2, \ldots, X_n \stackrel{\text{i.i.d.}}{\sim} F.
 \]
 
 La realización de la muestra es el vector de valores observados:
@@ -166,7 +209,10 @@ p_G(x_1,\ldots,x_n)=\prod_{i=1}^n p_F(x_i).
 g(x_1,\ldots,x_n)=\prod_{i=1}^n f(x_i).
 \]
 
-### Ejemplo
+::::{.ejemplo}
+
+**Ejemplo 6.4.2.**
+\nopagebreak[4]
 
 Una moneda con probabilidad \(\theta\) de salir cara define la variable:
 
@@ -179,13 +225,16 @@ X =
 \]
 
 Con \(X\sim B(1,\theta)\).  
-Si lanzamos 3 veces, la distribución conjunta de \((X_1,X_2,X_3)\) viene dada por:
+Si lanzamos 3 veces de forma independiente, la distribución conjunta de \((X_1,X_2,X_3)\) viene dada por:
 
 \[
 g_\theta(x_1,x_2,x_3)
-= \theta^{x_1+x_2+x_3}(1-\theta)^{3-(x_1+x_2+x_3)}.
+= \theta^{x_1+x_2+x_3}(1-\theta)^{3-(x_1+x_2+x_3)},\quad (x_1,x_2,x_3)\in\{0,1\}^3.
 \]
 
+
+
+::::
 
 ## Estadísticos
 
@@ -201,7 +250,9 @@ T = T(X_1,\ldots,X_n),
 
 que **no depende de parámetros desconocidos**.
 
-Un **estimador** de un parámetro \(\theta\) es un estadístico cuyo rango está incluido en el espacio de parámetros \(\Theta\).
+La regla de cálculo de un estadístico no contiene parámetros desconocidos; su distribución sí puede depender de ellos. Por ejemplo, la media muestral se calcula solo con los datos, aunque su esperanza sea la media poblacional desconocida.
+
+Un **estimador** de un parámetro \(\theta\) es un estadístico que se utiliza para aproximar su valor. El estimador es una variable aleatoria; el valor que toma en la muestra observada es la **estimación**. Cuando se exige que las estimaciones pertenezcan a \(\Theta\), se habla de un estimador restringido a ese espacio.
 
 
 ## Distribución en el muestreo de un estadístico
@@ -224,7 +275,32 @@ Métodos típicos para obtenerla:
 - Teorema Central del Límite.
 
 
-### Ejemplo
+::::{.ejemplo}
+
+**Ejemplo 6.6.1.**
+\nopagebreak[4]
+
+Sea \(X\sim \text{Poisson}(\lambda)\), y \(\bar X\) la media muestral de \(n\) observaciones.
+
+Como \(\sum X_i\sim \text{Poisson}(n\lambda)\), entonces:
+
+\[
+P(\bar X=r)
+= P\left(\sum X_i = nr\right)
+= \frac{e^{-n\lambda}(n\lambda)^{nr}}{(nr)!},\quad nr\in\{0,1,2,\ldots\}.
+\]
+
+
+
+La probabilidad es cero si $nr$ no es un entero no negativo.
+
+
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 6.6.2. Profundización opcional: de Gumbel a Gamma.**
+\nopagebreak[4]
 
 Sea \(X\) una variable con densidad:
 
@@ -238,59 +314,27 @@ Consideramos:
 T = \sum_{i=1}^n e^{-X_i}.
 \]
 
-La transformación \(Y=e^{-X}\) sigue una exponencial de parámetro \(e^{-\theta}\). Por tanto, la suma \(T\) sigue una distribución Gamma \(\Gamma(e^{-\theta}, n)\).
-
-
-### Ejemplo
-
-Sea \(X\sim \text{Poisson}(\lambda)\), y \(\bar X\) la media muestral de \(n\) observaciones.
-
-Como \(\sum X_i\sim \text{Poisson}(n\lambda)\), entonces:
-
-\[
-P(\bar X=r)
-= P\left(\sum X_i = nr\right)
-= \frac{e^{-n\lambda}(n\lambda)^{nr}}{(nr)!}.
-\]
+La transformación \(Y=e^{-X}\) sigue una exponencial con **escala** \(e^{-\theta}\), o tasa \(e^{\theta}\): para $y>0$, $P(Y>y)=\exp(-e^{\theta}y)$. Por independencia, la suma \(T\) sigue una Gamma de escala \(e^{-\theta}\) y forma $n$, es decir, $G(e^{-\theta},n)$ en la notación de U3. En R se usaría `shape = n, scale = exp(-theta)`.
 
 
 
-### Ejemplo
+::::
+
+::::{.ejemplo}
+
+**Ejemplo 6.6.3.**
+\nopagebreak[4]
 
 Simulación de medias muestrales para visualizar su distribución:
-
-```{r}
+```{r u6-medias, echo=knitr::is_html_output(), fig.pos="H", fig.width=6.5, fig.height=4.2, out.width="100%", fig.align="center", fig.cap="Distribución de medias de muestras normales de tamaño 30.", fig.alt="Las medias simuladas se concentran cerca de 3, con desviación 0.25 dividido por raíz de 30."}
 set.seed(1)
 sim <- replicate(5000, mean(rnorm(30, mean = 3, sd = 0.25)))
 hist(sim, breaks = 30, main = "Distribución en el muestreo de la media")
 ```
 
 
-Aquí \(\theta=(\alpha,\beta)\in(0,\infty)^2\).
 
-**Ejemplo 2.**  
-Queremos estimar la masa \(\mu\) de partículas observadas en una cámara de burbujas. Observamos mediciones:
-
-\[
-x_i = \mu + \varepsilon_i,\qquad i=1,\ldots,n,
-\]
-
-donde los errores \(\varepsilon_i\) son simétricos.
-
-- Enfoque paramétrico:
-
-\[
-X\sim N(0,\sigma),\qquad \sigma>0.
-\]
-
-- Enfoque no paramétrico:
-
-\[
-X \sim F \in\{\text{distribuciones simétricas}\}.
-\]
-
-
-Ambos enfoques son válidos según el grado de simplificación que aceptemos.
+::::
 
 ## La distribución empírica
 
@@ -320,7 +364,10 @@ k/n, & x_{(k)} \le x < x_{(k+1)},\\[4pt]
 \end{cases}
 \]
 
-### Ejemplo
+::::{.ejemplo}
+
+**Ejemplo 6.7.1.**
+\nopagebreak[4]
 
 Muestra:
 
@@ -335,8 +382,7 @@ Ordenada:
 \]
 
 Podemos representarla con R:
-
-```{r}
+```{r u6-empirica, echo=knitr::is_html_output(), fig.pos="H", fig.width=6.5, fig.height=4.2, out.width="100%", fig.align="center", fig.cap="Función de distribución empírica de siete observaciones.", fig.alt="Función escalonada con saltos de un séptimo en los siete valores observados."}
 x <- c(5.1, 3.4, 1.2, 17.6, 2.1, 16.4, 4.3)
 plot(ecdf(x), main="Distribución empírica")
 ```
@@ -344,6 +390,11 @@ plot(ecdf(x), main="Distribución empírica")
 La distribución empírica depende **solo de los datos observados** y no coincide necesariamente con la distribución poblacional ni con la distribución conjunta del muestreo.
 
 
+
+La definición cuenta todas las observaciones, incluidas las repetidas: un valor con $r$ repeticiones produce un salto de $r/n$.
+
+
+::::
 
 ## Momentos muestrales
 
@@ -374,9 +425,11 @@ b_k = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^k.
 
 ## Distribución en el muestreo de los momentos muestrales
 
-**Ejemplo: TCL aplicado a momentos muestrales**
+::::{.ejemplo}
 
-```{r}
+**Ejemplo 6.9.1. TCL aplicado a momentos muestrales.**
+\nopagebreak[4]
+```{r u6-tcl-momentos, echo=knitr::is_html_output(), fig.pos="H", fig.width=6.5, fig.height=4.2, out.width="100%", fig.align="center", fig.cap="Medias de muestras exponenciales y aproximación normal.", fig.alt="Histograma de 4000 medias de tamaño 40 y densidad normal de media 1 y varianza 1/40."}
 set.seed(4)
 medias <- replicate(4000, mean(rexp(40)))
 hist(medias, breaks=30, freq=FALSE)
@@ -386,20 +439,20 @@ curve(dnorm(x,1,1/sqrt(40)), add=TRUE, col="blue")
 
 
 Los momentos muestrales son estadísticos, por lo que tienen distribución de muestreo.  
-Si denotamos \(\alpha_k = E[X^k]\), entonces:
+Si $E(|X|^k)<\infty$, denotamos \(\alpha_k = E[X^k]\) y tenemos:
 
 \[
 E(a_k) = \alpha_k
 \]
 
-y
+Si además $E(|X|^{2k})<\infty$,
 
 \[
 \operatorname{Var}(a_k)
 = \frac{1}{n}\left( \alpha_{2k} - \alpha_k^2 \right).
 \]
 
-En cuanto a la varianza muestral:
+Para la varianza muestral no corregida, si $E(X^2)<\infty$ y $n\ge2$:
 
 \[
 s^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \bar X)^2,
@@ -413,13 +466,18 @@ E(s^2)=\frac{n-1}{n}\sigma^2.
 
 La expresión de \(\operatorname{Var}(s^2)\) es más compleja y depende de los momentos centrados de orden 4.
 
+
+::::
+
 ## Muestreo en poblaciones normales
 
-Cuando \(X\sim N(\mu,\sigma)\), las distribuciones en el muestreo de algunos estadísticos importantes pueden obtenerse exactamente.  
+Cuando \(X\sim N(\mu,\sigma^2)\), con $\sigma>0$ y $n\ge2$, las distribuciones en el muestreo de algunos estadísticos importantes pueden obtenerse exactamente.  
 Dos estadísticos fundamentales son:
 
 - la **media muestral** \(\bar X\),
-- la **varianza muestral** \(S^2=\sum_{i=1}^n (X_i - \bar X)^2\).
+- la **cuasivarianza o varianza muestral corregida** \(S^2=\frac{1}{n-1}\sum_{i=1}^n (X_i - \bar X)^2\).
+
+Se distingue de $s^2=b_2$, que divide por $n$: $S^2=ns^2/(n-1)$. En R, `var(x)` calcula $S^2$. En toda la unidad $N(\mu,\sigma^2)$ indica media y varianza.
 
 Partimos de:
 
@@ -440,14 +498,14 @@ Un resultado fundamental es:
 
 Esto significa que la distribución chi-cuadrado **no aparece arbitrariamente**, sino de manera natural como la distribución del estadístico de variancia muestral en población normal.
 
-Además, la media y la varianza cumplen:
+Para una variable $Q\sim\chi_k^2$, la esperanza y la varianza cumplen:
 
 \[
-E(\chi_k^2)=k,\qquad 
-\operatorname{Var}(\chi_k^2)=2k.
+E(Q)=k,\qquad 
+\operatorname{Var}(Q)=2k.
 \]
 
-La aditividad proviene directamente de las propiedades de la distribución normal.
+La suma de variables chi-cuadrado independientes es chi-cuadrado con los grados de libertad sumados. En una muestra normal, $\bar X$ y $S^2$ son independientes; esta propiedad permite obtener la distribución t siguiente.
 
 
 
@@ -461,9 +519,9 @@ T = \frac{\bar X - \mu}{S/\sqrt{n}}
 
 sigue una **distribución t de Student** con \(n-1\) grados de libertad.
 
-La t surge de forma natural al estandarizar la media muestral usando la varianza estimada.
+Aquí $S=\sqrt{S^2}$. La t surge de forma natural al estandarizar la media muestral usando la desviación típica estimada. El resultado es exacto bajo normalidad, no para cualquier población.
 
-Su densidad es:
+Su densidad, con $m=n-1>0$ grados de libertad, es:
 
 \[
 f(t)=
@@ -480,21 +538,21 @@ A medida que \(m\to\infty\), la t converge a la normal estándar.
 Si tenemos dos muestras normales independientes:
 
 \[
-X_1,\ldots,X_{n_1} \sim N(\mu_1,\sigma_1),
+X_1,\ldots,X_{n_1} \sim N(\mu_1,\sigma_1^2),
 \]
 \[
-Y_1,\ldots,Y_{n_2} \sim N(\mu_2,\sigma_2),
+Y_1,\ldots,Y_{n_2} \sim N(\mu_2,\sigma_2^2),
 \]
 
 entonces el cociente:
 
 \[
-F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
+F = \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}
 \]
 
 sigue una distribución F de Fisher con \((n_1-1,n_2-1)\) grados de libertad.
 
-Esta distribución aparece naturalmente al comparar dos varianzas muestrales de normales.
+Aquí $S_1^2$ y $S_2^2$ son las varianzas corregidas, con divisores $n_1-1$ y $n_2-1$. Si las varianzas poblacionales son iguales, el cociente se reduce a $S_1^2/S_2^2$. Sin esa igualdad, el cociente sin normalizar no tiene en general una distribución F estándar.
 
 Su densidad general es:
 
@@ -509,6 +567,8 @@ f(x)=
 ## Apéndice técnico (opcional)
 
 Este apéndice reúne algunos resultados y demostraciones que, aunque útiles, interrumpen el flujo del capítulo si se presentan en la parte principal del texto.
+
+En una primera lectura, conviene dominar muestra frente a realización, estadístico frente a estimación, distribución de muestreo y la diferencia entre $s^2$ y $S^2$. Las derivaciones del apéndice permiten profundizar después; no son necesarias para ejecutar los ejemplos anteriores.
 
 ### Función generadora de momentos de la media muestral
 
@@ -590,7 +650,7 @@ El cálculo completo es estándar pero laborioso.
 
 #### Convergencia
 
-Los momentos muestrales convergen en probabilidad a los momentos poblacionales:
+Si $E(|X|^{2k})<\infty$, los momentos muestrales convergen en probabilidad a los momentos poblacionales. Esta condición permite la demostración por Tchebychev que sigue:
 
 \[
 a_k \xrightarrow{P} \alpha_k.
@@ -609,7 +669,7 @@ Esta propiedad será fundamental en la noción de **estimador consistente**.
 
 #### Distribución asintótica
 
-Usando el Teorema Central del Límite sobre \(n a_k = \sum X_i^k\), obtenemos:
+Si además $0<\alpha_{2k}-\alpha_k^2<\infty$, aplicando el Teorema Central del Límite a \(n a_k = \sum X_i^k\), obtenemos:
 
 \[
 \frac{a_k - \alpha_k}{\sqrt{\operatorname{Var}(a_k)}}
@@ -619,47 +679,47 @@ Usando el Teorema Central del Límite sobre \(n a_k = \sum X_i^k\), obtenemos:
 En particular:
 
 \[
-a_k \approx AN\left(
+a_k \ \text{es aproximadamente}\ N\left(
 \alpha_k,\;
-\sqrt{\frac{\alpha_{2k}-\alpha_k^2}{n}}
+\frac{\alpha_{2k}-\alpha_k^2}{n}
 \right).
 \]
 
 
 ### Recordatorio: propiedades útiles de la distribución Gamma
 
-Recordamos que si \(Y\sim \Gamma(p, \alpha)\) con densidad:
+Con escala $\alpha>0$ y forma $p>0$, como en U3, recordamos que si \(Y\sim G(\alpha,p)\) con densidad:
 
 \[
-f_Y(y) = \frac{\alpha^p}{\Gamma(p)} y^{p-1} e^{-\alpha y},
+f_Y(y) = \frac{1}{\alpha^p\Gamma(p)} y^{p-1} e^{-y/\alpha},
 \qquad y>0,
 \]
 
 entonces:
 
 \[
-E(Y) = \frac{p}{\alpha},
+E(Y) = p\alpha,
 \qquad
-\operatorname{Var}(Y) = \frac{p}{\alpha^2}.
+\operatorname{Var}(Y) = p\alpha^2.
 \]
 
 Además, si \(Y_1\) y \(Y_2\) son gammas independientes:
 
 \[
-Y_1 \sim \Gamma(p_1,\alpha),\qquad
-Y_2 \sim \Gamma(p_2,\alpha),
+Y_1 \sim G(\alpha,p_1),\qquad
+Y_2 \sim G(\alpha,p_2),
 \]
 
 entonces:
 
 \[
-Y_1 + Y_2 \sim \Gamma(p_1+p_2, \alpha).
+Y_1 + Y_2 \sim G(\alpha,p_1+p_2).
 \]
 
 Esto explica la **reproductividad** de la chi-cuadrado, ya que:
 
 \[
-\chi_k^2 \equiv \Gamma\left(\frac{k}{2}, \frac12\right).
+\chi_k^2 \equiv G\left(2,\frac{k}{2}\right).
 \]
 
 
@@ -688,7 +748,7 @@ Cuando la varianza poblacional es desconocida, sustituir \(\sigma\) por \(S\) in
 #### Estadístico F de Fisher
 
 \[
-F = \frac{S_1^2/(n_1-1)}{S_2^2/(n_2-1)}
+F = \frac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}
 \sim F_{n_1-1,\,n_2-1}.
 \]
 
@@ -699,6 +759,8 @@ Estas relaciones son la base de los contrastes t, F y ANOVA que se utilizarán e
 
 
 ### Asintótica útil para inferencia
+
+La convergencia de la media requiere observaciones i.i.d. con varianza positiva finita para el TCL; la versión normal tipificada de los momentos requiere $0<\operatorname{Var}(X^k)<\infty$. Glivenko–Cantelli se aplica a muestras i.i.d. sin exigir momentos. Este último resultado se ofrece como referencia opcional, sin demostración.
 
 1. **Media muestral**
 

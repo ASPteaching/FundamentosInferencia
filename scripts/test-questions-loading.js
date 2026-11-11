@@ -109,10 +109,35 @@ async function run(protocol) {
   nodes['#unit'].value = '3'; events['#unit:change'](); await tick();
   assert.equal(context.state().bank.length, 66);
   assert.equal(Object.keys(answers).length, 0);
-  const failure = context.readBank('unit99.js'); scripts[4].onerror();
+  // All later units: exercise every key, every distractor, explanation and reset.
+  for (const id of unitIds.filter(id => Number(id) > 4)) {
+    nodes['#unit'].value = id; events['#unit:change']();
+    load(scripts.length-1); await tick();
+    const items = context.state().bank.slice();
+    assert.ok(items.length >= 8);
+    assert.equal(Object.keys(answers).length, 0);
+    events['#generate:click']();
+    assert.equal(context.state().selected.length, 8);
+    for (const q of items) {
+      context.restoreBank = items;
+      vm.runInContext(`bank = restoreBank.filter(q => q.id === ${JSON.stringify(q.id)}); renderQuiz();`, context);
+      assert.equal(nodes['#quiz'].children.length, 1);
+      assert.equal(nodes['#quiz'].children[0].children.length, 4);
+      for (const letter of ['a','b','c','d']) {
+        answers[q.id] = letter; events['#finish:click']();
+        assert.ok(nodes['#result'].innerHTML.includes(`Puntuación: ${letter===q.correct?1:0}/1`));
+        assert.ok(nodes['#result'].innerHTML.includes(context.testEscape(q.explanation)));
+      }
+    }
+    vm.runInContext('bank = restoreBank.slice();', context);
+    events['#generate:click']();
+    assert.equal(Object.keys(answers).length, 0);
+    assert.equal(nodes['#result'].innerHTML, '');
+  }
+  const failure = context.readBank('unit99.js'); scripts[scripts.length-1].onerror();
   await assert.rejects(failure, /Bank not found/);
   await assert.rejects(context.readBank('../private.js'), /Invalid bank file/);
   assert.equal(fs.existsSync(path.join(directory,'units.json')), false);
-  console.log(`PASS: ${protocol} engine fixture, 40+40+66+20, score/explanations, reset, cached load, late response, errors, no fetch.`);
+  console.log(`PASS: ${protocol} engine fixture, units ${unitIds.join(',')}, score/explanations, reset, cached load, late response, errors, no fetch.`);
 }
 run('file:').then(() => run('http:')).catch(error => { console.error(error); process.exitCode = 1; });
