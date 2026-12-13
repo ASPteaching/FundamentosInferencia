@@ -18,9 +18,9 @@
 <style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
 <link rel="stylesheet" href="blocks.css">
 <link rel="stylesheet" href="bs4-style.css">
-<meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   10.1 ¿Qué significa “construir” un contraste de hipótesis? En el capítulo 9 se han presentado los contrastes de hipótesis como...">
-<meta property="og:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   10.1 ¿Qué significa “construir” un contraste de hipótesis? En el capítulo 9 se han presentado los contrastes de hipótesis como...">
-<meta name="twitter:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   10.1 ¿Qué significa “construir” un contraste de hipótesis? En el capítulo 9 se han presentado los contrastes de hipótesis como...">
+<meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)  Guía de lectura. En la unidad anterior hemos introducido los conceptos fundamentales de los contrastes de hipótesis. En esta unidad...">
+<meta property="og:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)  Guía de lectura. En la unidad anterior hemos introducido los conceptos fundamentales de los contrastes de hipótesis. En esta unidad...">
+<meta name="twitter:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)  Guía de lectura. En la unidad anterior hemos introducido los conceptos fundamentales de los contrastes de hipótesis. En esta unidad...">
 </head>
 <body data-spy="scroll" data-target="#toc">
 <div class="container-fluid">
@@ -46,7 +46,7 @@
 <li><a class="" href="estimaci%C3%B3n-puntual.html"><span class="header-section-number">7</span> Estimación puntual</a></li>
 <li><a class="" href="estimaci%C3%B3n-por-int%C3%A9rvalos.html"><span class="header-section-number">8</span> Estimación por intérvalos</a></li>
 <li><a class="" href="pruebas-de-hip%C3%B3tesis.html"><span class="header-section-number">9</span> Pruebas de hipótesis</a></li>
-<li><a class="active" href="construcci%C3%B3n-de-contrastes-de-hip%C3%B3tesis.html"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></li>
+<li><a class="active" href="construcción-de-contrastes-de-hipótesis.html"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></li>
 <li><a class="" href="pruebas-de-una-muestra.html"><span class="header-section-number">11</span> Pruebas de una muestra</a></li>
 <li><a class="" href="contrastes-con-dos-muestras.html"><span class="header-section-number">12</span> Contrastes con dos muestras</a></li>
 <li><a class="" href="las-pruebas-chi-cuadrado.html"><span class="header-section-number">13</span> Las pruebas “Chi-cuadrado”</a></li>
@@ -60,7 +60,7 @@
 <li><a class="" href="ex-muestreo.html"><span class="header-section-number">19</span> Muestreo y Distribuciones en el Muestreo</a></li>
 <li><a class="" href="ex-estimacion.html"><span class="header-section-number">20</span> Estimación puntual</a></li>
 <li><a class="" href="ex-intervalos.html"><span class="header-section-number">21</span> Intervalos de confianza</a></li>
-<li><a class="" href="ex-contrastes.html"><span class="header-section-number">22</span> Contrastes de Hipótesis</a></li>
+<li><a class="" href="ex-contrastes.html"><span class="header-section-number">22</span> Contrastes de hipótesis</a></li>
 <li><a class="" href="ex-inferencia-aplicada.html"><span class="header-section-number">23</span> Aplicaciones de los contrastes de hipótesis</a></li>
 <li><a class="" href="ex-computacion-intensiva.html"><span class="header-section-number">24</span> Bootstrap y tests de permutación</a></li>
 <li><a class="" href="bibliografia.html">Bibliografia</a></li>
@@ -72,15 +72,21 @@
   <a href="questions/index.html">Cuestiones</a>
 </nav><nav aria-label="Descargas PDF"><a href="FundamentosInferencia.pdf">Teoría (PDF)</a>
   <a href="FundamentosInferencia-Ejercicios.pdf">Ejercicios (PDF)</a>
-</nav><div id="construcción-de-contrastes-de-hipótesis" class="section level1" number="10">
+</nav><span id="construcción-de-contrastes-de-hipótesis"></span>
+<div id="u10-construccion" class="section level1" number="10">
 <h1>
-<span class="header-section-number">Capítulo 10</span> Construcción de contrastes de hipótesis<a class="anchor" aria-label="anchor" href="#construcci%C3%B3n-de-contrastes-de-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
+<span class="header-section-number">Capítulo 10</span> Construcción de contrastes de hipótesis<a class="anchor" aria-label="anchor" href="#u10-construccion"><i class="fas fa-link"></i></a>
 </h1>
+<div class="pedagogical-box key">
+<p><strong>Guía de lectura.</strong> En la unidad anterior hemos introducido los conceptos fundamentales de los contrastes de hipótesis. En esta unidad nos planteamos cómo construirlos y qué criterios podemos utilizar para elegir entre distintos contrastes.</p>
+<p>El contenido tiene un carácter algo más formal que el de la unidad anterior. En una primera lectura, os recomendamos centraros en entender las ideas que hay detrás de cada uno de los métodos de construcción y trabajar los ejemplos que los acompañan. Podéis dejar para una segunda lectura algunos de los desarrollos matemáticos más detallados, como el de los contrastes aleatorizados.</p>
+<p>Las cuatro unidades siguientes os permitirán ver cómo estas ideas se concretan en los contrastes de hipótesis que utilizamos habitualmente en el análisis de datos.</p>
+</div>
 <div id="qué-significa-construir-un-contraste-de-hipótesis" class="section level2" number="10.1">
 <h2>
 <span class="header-section-number">10.1</span> ¿Qué significa “construir” un contraste de hipótesis?<a class="anchor" aria-label="anchor" href="#qu%C3%A9-significa-construir-un-contraste-de-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
 </h2>
-<p>En el capítulo 9 se han presentado los contrastes de hipótesis como procedimientos operativos basados en un <strong>estadístico de contraste</strong> y una <strong>región crítica</strong> asociada a dicho estadístico. En esta sección adoptamos ese mismo punto de vista y lo llevamos un paso más allá: no nos preguntamos cómo aplicar un contraste concreto, sino <strong>cómo se construye un contraste en general</strong> y qué criterios permiten decidir cuándo un contraste es preferible a otro.</p>
+<p>En el capítulo 9 hemos usado un estadístico de contraste y una región crítica para decidir si rechazamos <span class="math inline">\(H_0\)</span>. Ahora estudiamos cómo elegir ambos y cómo comparar las reglas posibles. La <a href="pruebas-de-hip%C3%B3tesis.html#u9-regla-binomial">regla binomial de la U9</a> y su cola izquierda simétrica tienen tamaño <span class="math inline">\(0.0546875\)</span>, pero sus potencias bajo <span class="math inline">\(p=0.6\)</span> son <span class="math inline">\(0.16729\)</span> y <span class="math inline">\(0.012295\)</span>, respectivamente.</p>
 <div id="el-contraste-como-regla-de-decisión" class="section level3" number="10.1.1">
 <h3>
 <span class="header-section-number">10.1.1</span> El contraste como regla de decisión<a class="anchor" aria-label="anchor" href="#el-contraste-como-regla-de-decisi%C3%B3n"><i class="fas fa-link"></i></a>
@@ -112,16 +118,11 @@ T(X)\in C.
 <h3>
 <span class="header-section-number">10.1.2</span> Nivel de significación como restricción básica<a class="anchor" aria-label="anchor" href="#nivel-de-significaci%C3%B3n-como-restricci%C3%B3n-b%C3%A1sica"><i class="fas fa-link"></i></a>
 </h3>
-<p>El primer requisito que debe cumplir un contraste es el control del <strong>error de tipo I</strong>, es decir, la probabilidad de rechazar <span class="math inline">\(H_0\)</span> cuando esta es verdadera.</p>
-<p>El <strong>nivel de significación</strong> del contraste se define como</p>
+<p>Hay <strong>error de tipo I</strong> cuando la regla rechaza <span class="math inline">\(H_0\)</span> y esta es cierta. El <strong>tamaño del contraste</strong> es</p>
 <p><span class="math display">\[
-\alpha
-=
-\sup_{\theta\in\Theta_0}
-\mathbb{P}_\theta\bigl(T(X)\in C\bigr).
+\sup_{\theta\in\Theta_0} P_\theta\bigl(T(X)\in C\bigr).
 \]</span></p>
-<p>Un contraste es de nivel <span class="math inline">\(\alpha\)</span> si esta probabilidad no supera el valor prefijado <span class="math inline">\(\alpha\)</span>.</p>
-<p>Fijar el nivel impone una restricción clara sobre la elección de <span class="math inline">\(C\)</span>, pero <strong>no determina un contraste único</strong>. Incluso fijando el modelo probabilístico, las hipótesis <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span> y el nivel <span class="math inline">\(\alpha\)</span>, siguen existiendo múltiples elecciones posibles del estadístico <span class="math inline">\(T\)</span> y de la región crítica <span class="math inline">\(C\)</span>.</p>
+<p>El contraste es de <strong>nivel de significación</strong> <span class="math inline">\(\alpha\)</span> cuando su tamaño es como máximo <span class="math inline">\(\alpha\)</span>. El nivel nominal restringe cómo podemos elegir <span class="math inline">\(C\)</span>. Para un mismo problema puede haber varios estadísticos y varias regiones que respeten el límite.</p>
 </div>
 <div id="primer-ejemplo-distintos-contrastes-con-el-mismo-nivel" class="section level3" number="10.1.3">
 <h3>
@@ -145,16 +146,8 @@ H_1:\mu&gt;0.
 <p><span class="math display">\[
 \mathbb{P}_{H_0}(\bar X&gt;c)=\alpha.
 \]</span></p>
-<p>Sin embargo, este no es el único contraste posible de nivel <span class="math inline">\(\alpha\)</span>. Por ejemplo, también podríamos definir:</p>
-<ul>
-<li>Rechazar <span class="math inline">\(H_0\)</span> si <span class="math inline">\(X_1&gt;k\)</span>,</li>
-<li>Rechazar <span class="math inline">\(H_0\)</span> si <span class="math inline">\(0.8\,\bar X+0.2\,X_1&gt;d\)</span>,</li>
-</ul>
-<p>eligiendo <span class="math inline">\(k\)</span> o <span class="math inline">\(d\)</span> de forma que</p>
-<p><span class="math display">\[
-\mathbb{P}_{H_0}\bigl(T(X)\in C\bigr)=\alpha.
-\]</span></p>
-<p>Todos estos contrastes controlan el error de tipo I, pero <strong>no utilizan la información de la muestra de la misma forma</strong>. El control del nivel, por sí solo, no permite decidir qué contraste es preferible.</p>
+<p>También podríamos rechazar <span class="math inline">\(H_0\)</span> si <span class="math inline">\(X_1&gt;k\)</span> o si <span class="math inline">\(0.8\,\bar X+0.2\,X_1&gt;d\)</span>. Podemos elegir <span class="math inline">\(k\)</span> y <span class="math inline">\(d\)</span> para que cada regla tenga tamaño <span class="math inline">\(\alpha\)</span>. En el tercer caso, el estadístico es normal con varianza <span class="math inline">\(0.96/n+0.04\)</span>, pues <span class="math inline">\(\operatorname{Cov}(\bar X,X_1)=1/n\)</span>.</p>
+<p>Los tres contrastes controlan el error de tipo I. Para decidir entre ellos necesitamos saber cómo se comportan bajo la alternativa.</p>
 </div>
 <div id="potencia-como-criterio-de-comparación" class="section level3" number="10.1.4">
 <h3>
@@ -168,28 +161,27 @@ H_1:\mu&gt;0.
 \mathbb{P}_\theta\bigl(T(X)\in C\bigr),
 \qquad \theta\in\Theta.
 \]</span></p>
-<p>Para <span class="math inline">\(\theta\in\Theta_0\)</span>, <span class="math inline">\(\beta(\theta)\)</span> coincide con la probabilidad de error de tipo I. Para <span class="math inline">\(\theta\in\Theta_1\)</span>, <span class="math inline">\(\beta(\theta)\)</span> es la probabilidad de rechazar correctamente <span class="math inline">\(H_0\)</span>.</p>
-<p>Un contraste será tanto mejor cuanto mayor sea su potencia bajo la alternativa. En general, no existe un contraste que maximice simultáneamente la potencia para todos los valores de <span class="math inline">\(\theta\in\Theta_1\)</span>, lo que introduce un compromiso inevitable.</p>
+<p>Para <span class="math inline">\(\theta\in\Theta_0\)</span>, <span class="math inline">\(\beta(\theta)\)</span> es la probabilidad de error de tipo I en ese valor del parámetro. Para <span class="math inline">\(\theta\in\Theta_1\)</span>, <span class="math inline">\(\beta(\theta)\)</span> es la probabilidad de rechazar correctamente <span class="math inline">\(H_0\)</span> y <span class="math inline">\(1-\beta(\theta)\)</span> es la probabilidad de error de tipo II. En general, encontrar la mayor potencia para una alternativa concreta no garantiza que la misma regla sea la mejor para todos los valores de la alternativa.</p>
 </div>
-<div id="segundo-ejemplo-misma-alpha-distinta-potencia" class="section level3" number="10.1.5">
+<div id="segundo-ejemplo-mismo-nivel-distinta-potencia" class="section level3" number="10.1.5">
 <h3>
-<span class="header-section-number">10.1.5</span> Segundo ejemplo: misma alpha, distinta potencia<a class="anchor" aria-label="anchor" href="#segundo-ejemplo-misma-alpha-distinta-potencia"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.1.5</span> Segundo ejemplo: mismo nivel, distinta potencia<a class="anchor" aria-label="anchor" href="#segundo-ejemplo-mismo-nivel-distinta-potencia"><i class="fas fa-link"></i></a>
 </h3>
-<p>En el ejemplo anterior, consideremos dos contrastes de nivel <span class="math inline">\(\alpha\)</span>:</p>
-<ol style="list-style-type: decimal">
-<li>
-<strong>Contraste A</strong>: rechazar <span class="math inline">\(H_0\)</span> si <span class="math inline">\(\bar X&gt;c\)</span>.</li>
-<li>
-<strong>Contraste B</strong>: rechazar <span class="math inline">\(H_0\)</span> si <span class="math inline">\(X_1&gt;k\)</span>.</li>
-</ol>
-<p>Ambos controlan el error de tipo I al nivel <span class="math inline">\(\alpha\)</span>. Sin embargo, para <span class="math inline">\(\mu&gt;0\)</span> se tiene, en general,</p>
+<div class="ejemplo">
+<p><strong>Ejemplo.</strong> Comparamos las reglas <span class="math inline">\(\bar X&gt;c\)</span> y <span class="math inline">\(X_1&gt;k\)</span> en el modelo normal anterior. Como <span class="math inline">\(c=z_{1-\alpha}/\sqrt n\)</span> y <span class="math inline">\(k=z_{1-\alpha}\)</span>, su potencia es, respectivamente,</p>
 <p><span class="math display">\[
-\mathbb{P}_\mu(\bar X&gt;c)
-&gt;
-\mathbb{P}_\mu(X_1&gt;k),
+1-\Phi(z_{1-\alpha}-\sqrt n\,\mu)
+\qquad\text{y}\qquad
+1-\Phi(z_{1-\alpha}-\mu).
 \]</span></p>
-<p>ya que <span class="math inline">\(\bar X\)</span> utiliza toda la información de la muestra, mientras que <span class="math inline">\(X_1\)</span> solo utiliza una observación.</p>
-<p>Desde el punto de vista inferencial, el contraste A es preferible: <strong>tiene mayor potencia y discrimina mejor entre <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span></strong>.</p>
+<p>Si <span class="math inline">\(n&gt;1\)</span> y <span class="math inline">\(\mu&gt;0\)</span>, el primer argumento de <span class="math inline">\(\Phi\)</span> es menor que el segundo. La regla basada en <span class="math inline">\(\bar X\)</span> tiene, por tanto, mayor potencia para toda <span class="math inline">\(\mu&gt;0\)</span> al mismo nivel. Para <span class="math inline">\(n=1\)</span>, ambas reglas coinciden.</p>
+</div>
+<div class="figure">
+<span style="display:block;" id="fig:u10-compare-power"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u10-compare-power-1.png" alt="Para n igual a 10, la potencia de la media muestral crece más rápidamente que la regla de primera observación." width="633.6"><p class="caption">
+Figure 10.1: Potencia de dos reglas de nivel 0.05 en el modelo normal.
+</p>
+</div>
 </div>
 <div id="de-contrastes-razonables-a-contrastes-óptimos" class="section level3" number="10.1.6">
 <h3>
@@ -210,7 +202,7 @@ H_1:\mu&gt;0.
 <h2>
 <span class="header-section-number">10.2</span> Evidencia y decisión: dos enfoques clásicos<a class="anchor" aria-label="anchor" href="#evidencia-y-decisi%C3%B3n-dos-enfoques-cl%C3%A1sicos"><i class="fas fa-link"></i></a>
 </h2>
-<p>La necesidad de comparar contrastes con el mismo nivel conduce de forma natural a preguntarse <strong>qué criterio debe utilizarse para decidir cuándo un contraste es preferible a otro</strong>. Históricamente, esta cuestión dio lugar a dos enfoques distintos para la inferencia por contrastes, asociados a :contentReference<span index="0">oaicite:0</span> por un lado, y a :contentReference<span index="1">oaicite:1</span> y :contentReference<span index="2">oaicite:2</span> por otro.</p>
+<p>Históricamente, el contraste de hipótesis se desarrolló desde dos enfoques. Ronald A. Fisher estudió los contrastes de significación y Jerzy Neyman y Egon Pearson formularon el problema como una regla de decisión. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4347431/">Una lectura sobre ambos enfoques</a> muestra cómo se combinan en la práctica.</p>
 <p>Aunque ambos enfoques conviven hoy en la práctica estadística, sus objetivos y su interpretación del contraste de hipótesis son conceptualmente diferentes.</p>
 <div id="el-enfoque-de-fisher-tests-de-significación" class="section level3" number="10.2.1">
 <h3>
@@ -222,11 +214,11 @@ H_1:\mu&gt;0.
 <li>una hipótesis nula <span class="math inline">\(H_0\)</span>,</li>
 <li>un estadístico de contraste <span class="math inline">\(T(X)\)</span> cuya distribución bajo <span class="math inline">\(H_0\)</span> es conocida o aproximable.</li>
 </ul>
-<p>A partir del valor observado <span class="math inline">\(T(x)\)</span>, se define el <strong>p-valor</strong> como</p>
+<p>Para un contraste de cola derecha con distribución nula especificada, el valor observado <span class="math inline">\(t_{\mathrm{obs}}=T(x)\)</span> da el <strong>p-valor</strong></p>
 <p><span class="math display">\[
-p=\mathbb{P}_{H_0}\bigl(T(X)\ge T(x)\bigr),
+p_{\mathrm v}=P_{H_0}\bigl(T(X)\ge t_{\mathrm{obs}}\bigr).
 \]</span></p>
-<p>o, más generalmente, como la probabilidad bajo <span class="math inline">\(H_0\)</span> de obtener un valor del estadístico tan extremo o más que el observado.</p>
+<p>La definición incluye los valores tan extremos como el observado según la dirección del contraste. En la <a href="pruebas-de-hip%C3%B3tesis.html#u9-pvalor">U9</a> vimos cómo cambiar de cola y cómo calcular el supremo para una nula compuesta.</p>
 <p>En este enfoque:</p>
 <ul>
 <li>no se formula explícitamente una hipótesis alternativa,</li>
@@ -286,9 +278,9 @@ H_1:\theta\in\Theta_1,
 <p>En las secciones siguientes adoptaremos principalmente el punto de vista de Neyman–Pearson, ya que permite <strong>formular de manera precisa el problema de la construcción de contrastes óptimos</strong>, sin perder de vista las limitaciones prácticas de dicho enfoque.</p>
 </div>
 </div>
-<div id="tests-óptimos-el-lema-de-neymanpearson" class="section level2" number="10.3">
+<div id="contrastes-óptimos-el-lema-de-neymanpearson" class="section level2" number="10.3">
 <h2>
-<span class="header-section-number">10.3</span> Tests óptimos: el lema de Neyman–Pearson<a class="anchor" aria-label="anchor" href="#tests-%C3%B3ptimos-el-lema-de-neymanpearson"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.3</span> Contrastes óptimos: el lema de Neyman–Pearson<a class="anchor" aria-label="anchor" href="#contrastes-%C3%B3ptimos-el-lema-de-neymanpearson"><i class="fas fa-link"></i></a>
 </h2>
 <p>En las secciones anteriores hemos visto que, una vez fijado el nivel de significación, existen múltiples contrastes posibles para un mismo problema, y que la potencia proporciona un criterio natural para compararlos. Surge entonces una pregunta fundamental:</p>
 <p>¿es posible construir un contraste que sea óptimo en el sentido de maximizar la potencia?</p>
@@ -304,30 +296,18 @@ H_0:\theta=\theta_0
 H_1:\theta=\theta_1,
 \]</span></p>
 <p>con <span class="math inline">\(\theta_0\neq\theta_1\)</span>.</p>
-<p>Denotemos por <span class="math inline">\(f_0(x)\)</span> y <span class="math inline">\(f_1(x)\)</span> la función de densidad (o de probabilidad) de la muestra bajo <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span>, respectivamente. Se define la <strong>razón de verosimilitudes</strong> a favor de la alternativa como</p>
+<p>Sean <span class="math inline">\(f_0(x)\)</span> y <span class="math inline">\(f_1(x)\)</span> las densidades o masas de la muestra respecto a una misma medida bajo <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span>. La <strong>razón de verosimilitudes a favor de la alternativa</strong> es</p>
 <p><span class="math display">\[
-\Lambda(x)=\frac{f_1(x)}{f_0(x)}.
+R(x)=\frac{f_1(x)}{f_0(x)}.
 \]</span></p>
-<p>Valores grandes de <span class="math inline">\(\Lambda(x)\)</span> indican mayor compatibilidad de los datos con <span class="math inline">\(H_1\)</span> que con <span class="math inline">\(H_0\)</span>.</p>
+<p>Un <span class="math inline">\(R(x)\)</span> grande indica mayor verosimilitud relativa bajo <span class="math inline">\(H_1\)</span>. Si <span class="math inline">\(f_0(x)=0&lt;f_1(x)\)</span>, la razón es <span class="math inline">\(+\infty\)</span>. Los puntos imposibles en ambos modelos no afectan a las probabilidades.</p>
 </div>
 <div id="enunciado-del-lema-de-neymanpearson" class="section level3" number="10.3.2">
 <h3>
 <span class="header-section-number">10.3.2</span> Enunciado del lema de Neyman–Pearson<a class="anchor" aria-label="anchor" href="#enunciado-del-lema-de-neymanpearson"><i class="fas fa-link"></i></a>
 </h3>
-<p>Entre todos los contrastes de nivel <span class="math inline">\(\alpha\)</span> para contrastar <span class="math inline">\(H_0\)</span> frente a <span class="math inline">\(H_1\)</span>, el contraste que rechaza <span class="math inline">\(H_0\)</span> cuando</p>
-<p><span class="math display">\[
-\Lambda(X)\ge c
-\]</span></p>
-<p>para una constante <span class="math inline">\(c\)</span> elegida de modo que</p>
-<p><span class="math display">\[
-\mathbb{P}_{H_0}\bigl(\Lambda(X)\ge c\bigr)=\alpha
-\]</span></p>
-<p>es el contraste <strong>más potente</strong>, es decir, el que maximiza la potencia</p>
-<p><span class="math display">\[
-\beta(\theta_1)=\mathbb{P}_{\theta_1}\bigl(\Lambda(X)\ge c\bigr)
-\]</span></p>
-<p>entre todos los contrastes de nivel <span class="math inline">\(\alpha\)</span>.</p>
-<p>Este contraste se denomina <strong>contraste de razón de verosimilitudes</strong> y proporciona una solución óptima en el caso de hipótesis simples.</p>
+<p>Si un umbral <span class="math inline">\(c\)</span> da <span class="math inline">\(P_{\theta_0}(R(X)\ge c)=\alpha\)</span>, rechazar <span class="math inline">\(H_0\)</span> cuando <span class="math inline">\(R(X)\ge c\)</span> maximiza la potencia bajo <span class="math inline">\(\theta_1\)</span> entre los contrastes de nivel <span class="math inline">\(\alpha\)</span>. El mismo resultado vale con el umbral estricto si con esa convención alcanzamos <span class="math inline">\(\alpha\)</span>.</p>
+<p>Si la distribución nula tiene masa en el umbral, puede ocurrir que ninguna de las dos convenciones alcance el nivel nominal. Una regla no aleatorizada que rechaza solo por encima del umbral puede tener tamaño inferior. El lema garantiza su optimalidad al tamaño que alcanza, si es una región de umbral de la razón. Para usar toda la probabilidad nominal, se puede aleatorizar en el umbral, como veremos en el ejemplo de Poisson.</p>
 <hr>
 </div>
 <div id="ejemplo-modelo-normal-con-varianza-conocida" class="section level3" number="10.3.3">
@@ -343,7 +323,7 @@ H_1:\mu=\mu_1,
 <p>con <span class="math inline">\(\mu_1&gt;\mu_0\)</span>.</p>
 <p>La razón de verosimilitudes viene dada por</p>
 <p><span class="math display">\[
-\Lambda(x)
+R(x)
 =\exp\!\left(
 \frac{\mu_1-\mu_0}{\sigma^2}\sum_{j=1}^n x_j
 -\frac{n(\mu_1^2-\mu_0^2)}{2\sigma^2}
@@ -366,35 +346,26 @@ H_1:\mu=\mu_1,
 <h3>
 <span class="header-section-number">10.3.4</span> Ejemplo: modelo de Poisson<a class="anchor" aria-label="anchor" href="#ejemplo-modelo-de-poisson"><i class="fas fa-link"></i></a>
 </h3>
-<p>Sea <span class="math inline">\(X_1,\dots,X_n\)</span> una muestra de una distribución Poisson con parámetro <span class="math inline">\(\lambda\)</span>. Consideremos el contraste</p>
+<p>Sea <span class="math inline">\(X_1,\dots,X_n\)</span> una muestra independiente de una distribución Poisson. Contrastamos <span class="math inline">\(H_0:\lambda=\lambda_0\)</span> frente a <span class="math inline">\(H_1:\lambda=\lambda_1\)</span>, con <span class="math inline">\(0&lt;\lambda_0&lt;\lambda_1\)</span>. Con <span class="math inline">\(S=\sum_j X_j\)</span>, la razón de verosimilitudes es</p>
 <p><span class="math display">\[
-H_0:\lambda=\lambda_0
-\qquad \text{frente a} \qquad
-H_1:\lambda=\lambda_1,
+R(x)=\left(\frac{\lambda_1}{\lambda_0}\right)^{\sum_j x_j}
+      \exp\bigl[-n(\lambda_1-\lambda_0)\bigr].
 \]</span></p>
-<p>con <span class="math inline">\(\lambda_1&gt;\lambda_0\)</span>.</p>
-<p>La razón de verosimilitudes es</p>
+<p>Como <span class="math inline">\(R\)</span> crece con <span class="math inline">\(S\)</span>, elegimos una cola superior. Por ejemplo, si <span class="math inline">\(n=10\)</span> y <span class="math inline">\(\lambda_0=2\)</span>, entonces <span class="math inline">\(S\sim\mathrm{Pois}(20)\)</span> bajo <span class="math inline">\(H_0\)</span>. Para <span class="math inline">\(\alpha=0.05\)</span>, la cola <span class="math inline">\(S\ge28\)</span> tiene probabilidad <span class="math inline">\(0.05248\)</span>, y la cola <span class="math inline">\(S\ge29\)</span> tiene probabilidad <span class="math inline">\(0.03433\)</span>. La segunda es la mayor cola superior no aleatorizada que respeta el nivel. El lema garantiza que es la más potente al tamaño efectivo <span class="math inline">\(0.03433\)</span>. Esa garantía se refiere al tamaño alcanzado.</p>
+<div class="pedagogical-box note">
+<p><strong>Aleatorización en el umbral.</strong> Si <span class="math inline">\(P_0(S&gt;k)\le\alpha\le P_0(S\ge k)\)</span> y <span class="math inline">\(P_0(S=k)&gt;0\)</span>, rechazamos siempre cuando <span class="math inline">\(S&gt;k\)</span>. Cuando <span class="math inline">\(S=k\)</span>, podemos rechazar con probabilidad</p>
 <p><span class="math display">\[
-\Lambda(x)
-=\left(\frac{\lambda_1}{\lambda_0}\right)^{\sum x_j}
-\exp\!\left(-n(\lambda_1-\lambda_0)\right).
+\gamma=\frac{\alpha-P_0(S&gt;k)}{P_0(S=k)},
 \]</span></p>
-<p>Esta expresión es monótonamente creciente en <span class="math inline">\(\sum X_j\)</span>. Por tanto, el contraste más potente rechaza <span class="math inline">\(H_0\)</span> cuando</p>
-<p><span class="math display">\[
-\sum_{j=1}^n X_j \ge c,
-\]</span></p>
-<p>donde <span class="math inline">\(c\)</span> se elige de modo que</p>
-<p><span class="math display">\[
-\mathbb{P}_{H_0}\!\left(\sum_{j=1}^n X_j \ge c\right)=\alpha.
-\]</span></p>
-<p>Este ejemplo muestra que el lema de Neyman–Pearson no se limita al modelo normal y se aplica de forma natural a modelos discretos.</p>
+<p>mediante un sorteo independiente de los datos. Así, la probabilidad de error de tipo I es <span class="math inline">\(P_0(S&gt;k)+\gamma P_0(S=k)=\alpha\)</span>. En el ejemplo, <span class="math inline">\(k=28\)</span> y <span class="math inline">\(\gamma\approx0.8633\)</span>.</p>
+</div>
 <hr>
 </div>
 <div id="extensiones-del-lema-de-neymanpearson" class="section level3" number="10.3.5">
 <h3>
 <span class="header-section-number">10.3.5</span> Extensiones del lema de Neyman–Pearson<a class="anchor" aria-label="anchor" href="#extensiones-del-lema-de-neymanpearson"><i class="fas fa-link"></i></a>
 </h3>
-<p>El lema de Neyman–Pearson garantiza la existencia de un contraste óptimo únicamente en el caso de hipótesis simples. Sin embargo, en determinadas situaciones puede extenderse a hipótesis compuestas.</p>
+<p>El lema compara una nula simple con una alternativa simple. En determinados modelos, una misma regla óptima sirve para todos los valores de una alternativa compuesta.</p>
 <p>Consideremos un contraste unilateral</p>
 <p><span class="math display">\[
 H_0:\theta=\theta_0
@@ -405,27 +376,14 @@ H_1:\theta&gt;\theta_0,
 <p><span class="math display">\[
 f(x|\theta)=\exp\!\left\{\eta(\theta)T(x)-A(\theta)+B(x)\right\}.
 \]</span></p>
-<p>Si la razón de verosimilitudes entre <span class="math inline">\(\theta_1&gt;\theta_0\)</span> y <span class="math inline">\(\theta_0\)</span> es monótona creciente en <span class="math inline">\(T(x)\)</span>, la región crítica obtenida mediante el lema de Neyman–Pearson <strong>no depende del valor concreto de <span class="math inline">\(\theta_1\)</span></strong>.</p>
-<p>En este caso existe un contraste <strong>uniformemente más potente</strong> (UMP) para la alternativa unilateral, que rechaza <span class="math inline">\(H_0\)</span> cuando</p>
-<p><span class="math display">\[
-T(X)\ge c,
-\]</span></p>
-<p>con <span class="math inline">\(c\)</span> elegido de modo que el nivel sea <span class="math inline">\(\alpha\)</span>.</p>
-<p>Este resultado explica la existencia de contrastes unilaterales simples y bien definidos en modelos como el normal, el Poisson o el binomial.</p>
-<hr>
+<p>Supongamos que cada razón de verosimilitudes entre <span class="math inline">\(\theta_1&gt;\theta_0\)</span> y <span class="math inline">\(\theta_0\)</span> es creciente en el mismo <span class="math inline">\(T(x)\)</span>. Para cada alternativa, el lema elige la misma cola de <span class="math inline">\(T\)</span> y el umbral se calibra con la distribución en <span class="math inline">\(\theta_0\)</span>. Si se alcanza el nivel <span class="math inline">\(\alpha\)</span>, la regla es <strong>uniformemente más potente</strong> (UMP) para <span class="math inline">\(\theta&gt;\theta_0\)</span>. En el caso discreto se aplica la salvedad anterior sobre tamaño efectivo y aleatorización en el umbral.</p>
+<p>Para <span class="math inline">\(H_0:\theta\le\theta_0\)</span>, la misma regla controla el nivel si su probabilidad de rechazo es máxima en la frontera dentro de <span class="math inline">\(H_0\)</span>. Esto ocurre, por ejemplo, cuando las distribuciones de <span class="math inline">\(T\)</span> son estocásticamente crecientes con <span class="math inline">\(\theta\)</span>.</p>
 </div>
 <div id="límites-del-enfoque" class="section level3" number="10.3.6">
 <h3>
 <span class="header-section-number">10.3.6</span> Límites del enfoque<a class="anchor" aria-label="anchor" href="#l%C3%ADmites-del-enfoque"><i class="fas fa-link"></i></a>
 </h3>
-<p>Cuando:</p>
-<ul>
-<li>la familia no es exponencial,</li>
-<li>la alternativa es bilateral,</li>
-<li>o la región crítica depende del parámetro bajo <span class="math inline">\(H_1\)</span>,</li>
-</ul>
-<p>no existe, en general, un contraste óptimo en el sentido de Neyman–Pearson.</p>
-<p>En estas situaciones es necesario recurrir a procedimientos más generales, como los <strong>contrastes de razón de verosimilitudes generalizados</strong> o a aproximaciones asintóticas, que se estudiarán en la siguiente sección.</p>
+<p>La familia exponencial proporciona ejemplos en los que la razón es monótona. La condición útil es la ordenación común para las alternativas consideradas. Cuando distintas alternativas requieren regiones críticas diferentes, como puede ocurrir en un problema bilateral, no tenemos un óptimo uniforme por este argumento. La razón de verosimilitudes generalizada ofrece entonces otra forma de construir la regla.</p>
 </div>
 </div>
 <div id="contrastes-de-razón-de-verosimilitudes-generalizados" class="section level2" number="10.4">
@@ -433,12 +391,12 @@ T(X)\ge c,
 <span class="header-section-number">10.4</span> Contrastes de razón de verosimilitudes generalizados<a class="anchor" aria-label="anchor" href="#contrastes-de-raz%C3%B3n-de-verosimilitudes-generalizados"><i class="fas fa-link"></i></a>
 </h2>
 <p>En la sección anterior hemos visto que el lema de Neyman–Pearson permite construir contrastes óptimos en el caso de hipótesis simples, y que en algunas situaciones particulares puede extenderse a hipótesis compuestas unilaterales. Sin embargo, en muchos problemas de interés práctico estas condiciones no se cumplen.</p>
-<p>Cuando no existe un contraste uniformemente más potente, una estrategia natural consiste en comparar <strong>qué tan bien explican los datos las hipótesis nula y alternativa</strong> mediante sus respectivas verosimilitudes. Esta idea conduce a los <strong>contrastes de razón de verosimilitudes generalizados</strong>.</p>
+<p>La razón de verosimilitudes generalizada compara el mejor ajuste permitido por <span class="math inline">\(H_0\)</span> con el mejor ajuste del modelo completo.</p>
 <div id="definición-del-estadístico-de-razón-de-verosimilitudes" class="section level3" number="10.4.1">
 <h3>
 <span class="header-section-number">10.4.1</span> Definición del estadístico de razón de verosimilitudes<a class="anchor" aria-label="anchor" href="#definici%C3%B3n-del-estad%C3%ADstico-de-raz%C3%B3n-de-verosimilitudes"><i class="fas fa-link"></i></a>
 </h3>
-<p>Sea <span class="math inline">\(L(\theta)\)</span> la función de verosimilitud del modelo y consideremos el contraste</p>
+<p>Sea <span class="math inline">\(L(\theta;x)\)</span> la verosimilitud del modelo para los datos <span class="math inline">\(x\)</span>. Consideramos el contraste</p>
 <p><span class="math display">\[
 H_0:\theta\in\Theta_0
 \qquad \text{frente a} \qquad
@@ -448,8 +406,8 @@ H_1:\theta\in\Theta\setminus\Theta_0.
 <p><span class="math display">\[
 \Lambda(X)
 =
-\frac{\sup_{\theta\in\Theta_0} L(\theta)}
-{\sup_{\theta\in\Theta} L(\theta)}.
+\frac{\sup_{\theta\in\Theta_0} L(\theta;X)}
+{\sup_{\theta\in\Theta} L(\theta;X)}.
 \]</span></p>
 <p>Este cociente compara el mejor ajuste del modelo bajo la restricción impuesta por <span class="math inline">\(H_0\)</span> con el mejor ajuste posible sin restricciones.</p>
 <p>Por construcción, <span class="math inline">\(0\le\Lambda(X)\le 1\)</span>. Valores cercanos a uno indican que la restricción impuesta por <span class="math inline">\(H_0\)</span> apenas reduce la verosimilitud, mientras que valores pequeños indican que el ajuste bajo <span class="math inline">\(H_0\)</span> es sustancialmente peor que el del modelo completo.</p>
@@ -459,17 +417,18 @@ H_1:\theta\in\Theta\setminus\Theta_0.
 <h3>
 <span class="header-section-number">10.4.2</span> Regla de decisión y aproximación asintótica<a class="anchor" aria-label="anchor" href="#regla-de-decisi%C3%B3n-y-aproximaci%C3%B3n-asint%C3%B3tica"><i class="fas fa-link"></i></a>
 </h3>
-<p>Bajo condiciones de regularidad bastante generales, y cuando el tamaño muestral es grande, se tiene que</p>
+<p>Bajo <span class="math inline">\(H_0\)</span>, el <strong>teorema de Wilks</strong> establece que, en modelos anidados regulares,</p>
 <p><span class="math display">\[
--2\log\Lambda(X)
-\;\xrightarrow{d}\;
-\chi^2_{\,\nu},
+-2\log\Lambda(X)\xrightarrow{d}\chi^2_\nu,
+\qquad
+\nu=\dim(\Theta)-\dim(\Theta_0).
 \]</span></p>
-<p>donde <span class="math inline">\(\nu=\dim(\Theta_1)-\dim(\Theta_0)\)</span> es el número de restricciones impuestas por <span class="math inline">\(H_0\)</span>.</p>
+<p>Los grados de libertad cuentan las restricciones del modelo nulo. La aproximación requiere, entre otras condiciones, un parámetro verdadero interior en el modelo completo, una parametrización identificable e información no singular. Las fronteras y singularidades pueden cambiar la distribución límite.</p>
 <p>Esto permite construir contrastes aproximados de nivel <span class="math inline">\(\alpha\)</span> rechazando <span class="math inline">\(H_0\)</span> cuando</p>
 <p><span class="math display">\[
--2\log\Lambda(X)\ge \chi^2_{\nu,1-\alpha}.
-\]</span></p>
+-2\log\Lambda(X)\ge \chi^2_{\nu,1-\alpha},
+\]</span>
+donde <span class="math inline">\(\chi^2_{\nu,1-\alpha}\)</span> es el cuantil acumulado de orden <span class="math inline">\(1-\alpha\)</span>.</p>
 <hr>
 </div>
 <div id="ejemplo-comparación-de-parámetros-en-un-modelo-de-poisson" class="section level3" number="10.4.3">
@@ -486,7 +445,7 @@ H_1:\lambda\neq\lambda_0.
 <p><span class="math display">\[
 L(\lambda)=\prod_{j=1}^n \frac{e^{-\lambda}\lambda^{x_j}}{x_j!}.
 \]</span></p>
-<p>El estimador de máxima verosimilitud bajo <span class="math inline">\(H_1\)</span> es</p>
+<p>El estimador de máxima verosimilitud en el modelo completo es</p>
 <p><span class="math display">\[
 \hat\lambda=\bar X.
 \]</span></p>
@@ -505,7 +464,7 @@ L(\lambda)=\prod_{j=1}^n \frac{e^{-\lambda}\lambda^{x_j}}{x_j!}.
 -(\bar X-\lambda_0)
 \right].
 \]</span></p>
-<p>Bajo <span class="math inline">\(H_0\)</span>, y para tamaños muestrales grandes, este estadístico sigue aproximadamente una distribución <span class="math inline">\(\chi^2_1\)</span>, lo que permite construir un contraste bilateral para <span class="math inline">\(\lambda\)</span>.</p>
+<p>Suponemos <span class="math inline">\(\lambda_0&gt;0\)</span>. Si <span class="math inline">\(\bar X=0\)</span>, usamos la extensión continua <span class="math inline">\(0\log 0=0\)</span> y, si el espacio exige <span class="math inline">\(\lambda&gt;0\)</span>, tomamos el supremo en el límite. Bajo <span class="math inline">\(H_0\)</span>, la distribución asintótica es <span class="math inline">\(\chi^2_1\)</span>.</p>
 <p>Este ejemplo muestra cómo el contraste de razón de verosimilitudes proporciona un procedimiento sistemático incluso cuando no existe un contraste óptimo en sentido de Neyman–Pearson.</p>
 <hr>
 </div>
@@ -513,7 +472,7 @@ L(\lambda)=\prod_{j=1}^n \frac{e^{-\lambda}\lambda^{x_j}}{x_j!}.
 <h3>
 <span class="header-section-number">10.4.4</span> Ejemplo: contraste en un modelo exponencial<a class="anchor" aria-label="anchor" href="#ejemplo-contraste-en-un-modelo-exponencial"><i class="fas fa-link"></i></a>
 </h3>
-<p>Sea <span class="math inline">\(X_1,\dots,X_n\)</span> una muestra de una distribución exponencial con parámetro <span class="math inline">\(\lambda\)</span>. Consideremos el contraste</p>
+<p>Sea <span class="math inline">\(X_1,\dots,X_n\)</span> una muestra de una distribución exponencial de tasa <span class="math inline">\(\lambda&gt;0\)</span>, con media <span class="math inline">\(1/\lambda\)</span>. Consideremos el contraste</p>
 <p><span class="math display">\[
 H_0:\lambda=\lambda_0
 \qquad \text{frente a} \qquad
@@ -523,7 +482,7 @@ H_1:\lambda\neq\lambda_0.
 <p><span class="math display">\[
 L(\lambda)=\lambda^n\exp\!\left(-\lambda\sum_{j=1}^n X_j\right).
 \]</span></p>
-<p>El estimador de máxima verosimilitud bajo <span class="math inline">\(H_1\)</span> es</p>
+<p>El estimador de máxima verosimilitud en el modelo completo es</p>
 <p><span class="math display">\[
 \hat\lambda=\frac{1}{\bar X}.
 \]</span></p>
@@ -551,88 +510,41 @@ H_0:(p_1,p_2,p_3)=(p_{10},p_{20},p_{30})
 \qquad \text{frente a} \qquad
 H_1:(p_1,p_2,p_3)\neq(p_{10},p_{20},p_{30}).
 \]</span></p>
-<p>La verosimilitud es</p>
+<p>En el modelo completo la verosimilitud es</p>
 <p><span class="math display">\[
-L(p_1,p_2,p_3)
-=
-\frac{n!}{N_1!N_2!N_3!}
-\prod_{i=1}^3 p_i^{N_i}.
+L(p_1,p_2,p_3;X)
+=\frac{n!}{N_1!N_2!N_3!}\prod_{i=1}^3 p_i^{N_i},
+\qquad
+\hat p_i=\frac{N_i}{n}.
 \]</span></p>
-<p>Bajo <span class="math inline">\(H_1\)</span>, los estimadores de máxima verosimilitud son</p>
-<p><span class="math display">\[
-\hat p_i=\frac{N_i}{n},
-\qquad i=1,2,3.
+<p>Con <span class="math inline">\(p_{i0}&gt;0\)</span> para todas las categorías, obtenemos
+<span class="math display">\[
+G^2=-2\log\Lambda
+=2\sum_{i=1}^3 N_i\log\frac{N_i}{n p_{i0}}.
 \]</span></p>
-<p>El estadístico de razón de verosimilitudes toma la forma</p>
-<p><span class="math display">\[
--2\log\Lambda
-=
-2\sum_{i=1}^3 N_i\log\frac{N_i}{n p_{i0}}.
-\]</span></p>
-<p>Bajo <span class="math inline">\(H_0\)</span>, y para tamaños muestrales grandes, este estadístico sigue aproximadamente una distribución <span class="math inline">\(\chi^2_2\)</span>, ya que hay dos grados de libertad independientes.</p>
-<p>Este contraste constituye la base teórica de los <strong>tests de ji-cuadrado de bondad de ajuste</strong>, que se estudiarán con más detalle en secciones posteriores.</p>
+<p>Para <span class="math inline">\(N_i=0\)</span>, el término de la suma vale cero por continuidad. Bajo <span class="math inline">\(H_0\)</span>, el límite es <span class="math inline">\(\chi^2_2\)</span>. El modelo completo tiene dos coordenadas libres y el nulo especifica todas las probabilidades.</p>
 </div>
-<div id="del-contraste-de-razón-de-verosimilitudes-al-test-ji-cuadrado" class="section level3" number="10.4.6">
+<div id="relación-con-el-contraste-ji-cuadrado-de-pearson" class="section level3" number="10.4.6">
 <h3>
-<span class="header-section-number">10.4.6</span> Del contraste de razón de verosimilitudes al test ji-cuadrado<a class="anchor" aria-label="anchor" href="#del-contraste-de-raz%C3%B3n-de-verosimilitudes-al-test-ji-cuadrado"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.4.6</span> Relación con el contraste ji-cuadrado de Pearson<a class="anchor" aria-label="anchor" href="#relaci%C3%B3n-con-el-contraste-ji-cuadrado-de-pearson"><i class="fas fa-link"></i></a>
 </h3>
-<p>Una de las razones por las que el contraste de razón de verosimilitudes es tan importante es que, en modelos multinomiales, conduce directamente al test ji-cuadrado de bondad de ajuste.</p>
-<p>Consideremos el caso trinomial. Sea <span class="math inline">\((N_1,N_2,N_3)\)</span> un vector de frecuencias con distribución multinomial con tamaño muestral <span class="math inline">\(n\)</span> y probabilidades <span class="math inline">\((p_1,p_2,p_3)\)</span>, con <span class="math inline">\(p_1+p_2+p_3=1\)</span>. Planteamos el contraste</p>
-<p><span class="math display">\[
-H_0:(p_1,p_2,p_3)=(p_{10},p_{20},p_{30})
-\qquad \text{frente a} \qquad
-H_1:(p_1,p_2,p_3)\neq(p_{10},p_{20},p_{30}).
-\]</span></p>
-<p>La verosimilitud es</p>
-<p><span class="math display">\[
-L(p_1,p_2,p_3)
-=
-\frac{n!}{N_1!N_2!N_3!}
-\prod_{i=1}^3 p_i^{N_i}.
-\]</span></p>
-<p>Bajo <span class="math inline">\(H_1\)</span>, los estimadores de máxima verosimilitud son</p>
-<p><span class="math display">\[
-\hat p_i=\frac{N_i}{n},\qquad i=1,2,3.
-\]</span></p>
-<p>El estadístico de razón de verosimilitudes generalizado es</p>
-<p><span class="math display">\[
-\Lambda
-=
-\frac{L(p_{10},p_{20},p_{30})}{L(\hat p_1,\hat p_2,\hat p_3)}.
-\]</span></p>
-<p>Sustituyendo y simplificando, se obtiene el estadístico (a veces llamado <em>G-test</em>)</p>
-<p><span class="math display">\[
--2\log\Lambda
-=
-2\sum_{i=1}^3 N_i\log\frac{N_i}{n p_{i0}}.
-\]</span></p>
-<p>Bajo condiciones generales (teorema de Wilks) y para tamaños muestrales grandes,</p>
-<p><span class="math display">\[
--2\log\Lambda \;\xrightarrow{d}\; \chi^2_2,
-\]</span></p>
-<p>ya que en el modelo completo hay <span class="math inline">\(3\)</span> probabilidades con una restricción (<span class="math inline">\(p_1+p_2+p_3=1\)</span>), es decir, <span class="math inline">\(\dim(\Theta)=2\)</span>, mientras que bajo <span class="math inline">\(H_0\)</span> no hay parámetros libres.</p>
-<p>Para conectar con la estadística clásica, definimos las frecuencias esperadas bajo <span class="math inline">\(H_0\)</span>:</p>
+<p>En el mismo modelo, el estadístico de razón de verosimilitudes y el de Pearson dan dos formas de comparar frecuencias. El primero mide una pérdida de log-verosimilitud. Para describir el segundo, definimos las frecuencias esperadas bajo <span class="math inline">\(H_0\)</span>.</p>
 <p><span class="math display">\[
 E_i=n p_{i0},\qquad i=1,2,3.
 \]</span></p>
-<p>El test ji-cuadrado de Pearson utiliza el estadístico</p>
+<p>El contraste ji-cuadrado de Pearson utiliza el estadístico</p>
 <p><span class="math display">\[
 X^2=\sum_{i=1}^3 \frac{(N_i-E_i)^2}{E_i}.
 \]</span></p>
-<p>Cuando las frecuencias esperadas <span class="math inline">\(E_i\)</span> son suficientemente grandes, se cumple que</p>
-<p><span class="math display">\[
--2\log\Lambda \approx X^2,
-\]</span></p>
-<p>y ambos estadísticos tienen aproximadamente distribución <span class="math inline">\(\chi^2_2\)</span> bajo <span class="math inline">\(H_0\)</span>. En particular, en este contexto los dos contrastes suelen dar conclusiones muy similares, aunque el contraste de razón de verosimilitudes es el que surge de manera natural a partir del principio de máxima verosimilitud.</p>
+<p>Para probabilidades nulas positivas fijas, las frecuencias esperadas crecen con <span class="math inline">\(n\)</span>. Una expansión de segundo orden de <span class="math inline">\(G^2\)</span> alrededor de las frecuencias esperadas da el estadístico <span class="math inline">\(X^2\)</span> de Pearson como término principal. Ambos tienen la misma distribución límite <span class="math inline">\(\chi^2_2\)</span> bajo <span class="math inline">\(H_0\)</span>, aunque sus valores y decisiones pueden diferir en muestras finitas.</p>
 <p>Este razonamiento se extiende sin cambios esenciales al caso multinomial general con <span class="math inline">\(k\)</span> categorías, donde el número de grados de libertad es <span class="math inline">\(k-1\)</span>.</p>
 </div>
 </div>
-<div id="tests-de-permutaciones" class="section level2" number="10.5">
+<div id="contrastes-de-permutaciones" class="section level2" number="10.5">
 <h2>
-<span class="header-section-number">10.5</span> Tests de permutaciones<a class="anchor" aria-label="anchor" href="#tests-de-permutaciones"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.5</span> Contrastes de permutaciones<a class="anchor" aria-label="anchor" href="#contrastes-de-permutaciones"><i class="fas fa-link"></i></a>
 </h2>
-<p>En esta sección presentamos los <strong>tests de permutaciones</strong> como una alternativa general para la construcción de contrastes de hipótesis. A diferencia de los contrastes paramétricos clásicos, estos métodos no requieren especificar una distribución probabilística para los datos ni recurrir a aproximaciones asintóticas.</p>
-<p>La validez de los tests de permutaciones se basa en una idea simple: <strong>bajo la hipótesis nula, ciertas transformaciones de los datos no alteran su distribución</strong>. En particular, si bajo <span class="math inline">\(H_0\)</span> las observaciones son intercambiables, todas las permutaciones posibles de los datos son igualmente probables.</p>
+<p>Un contraste de permutaciones se calibra con transformaciones de los datos que preservan su distribución bajo <span class="math inline">\(H_0\)</span>. Si dos muestras independientes proceden bajo <span class="math inline">\(H_0\)</span> de una misma distribución y son i.i.d. en cada grupo, las etiquetas de grupo son intercambiables. Podemos reasignar las etiquetas manteniendo fijos los tamaños de grupo. En otros diseños, las transformaciones permitidas dependen del supuesto de simetría o del mecanismo de aleatorización.</p>
 <div id="idea-básica" class="section level3" number="10.5.1">
 <h3>
 <span class="header-section-number">10.5.1</span> Idea básica<a class="anchor" aria-label="anchor" href="#idea-b%C3%A1sica"><i class="fas fa-link"></i></a>
@@ -641,14 +553,14 @@ X^2=\sum_{i=1}^3 \frac{(N_i-E_i)^2}{E_i}.
 <ol style="list-style-type: decimal">
 <li>Elegir un <strong>estadístico de contraste</strong> <span class="math inline">\(T(X)\)</span> que mida la discrepancia entre los datos observados y lo esperado bajo <span class="math inline">\(H_0\)</span>.</li>
 <li>Calcular el valor observado <span class="math inline">\(T(x)\)</span>.</li>
-<li>Generar la distribución de <span class="math inline">\(T\)</span> bajo <span class="math inline">\(H_0\)</span> considerando todas (o muchas) permutaciones de los datos.</li>
-<li>Calcular el <strong>p-valor</strong> como la proporción de permutaciones para las que el estadístico toma un valor tan extremo o más que el observado.</li>
+<li>Generar los valores de <span class="math inline">\(T\)</span> sobre todas las asignaciones admisibles, o sobre una muestra de ellas.</li>
+<li>Si enumeramos todas las asignaciones, calcular el p-valor como la proporción con un estadístico al menos tan extremo como el observado, incluidos los empates.</li>
 </ol>
-<p>Este procedimiento define un contraste exacto condicionado a los datos observados.</p>
+<p>La enumeración completa calibra el contraste en muestras finitas bajo el supuesto de intercambio y puede dar un tamaño inferior al nominal. Si usamos solo una muestra aleatoria de asignaciones, aproximamos la distribución de referencia por Monte Carlo.</p>
 </div>
-<div id="ejemplo-1-test-de-permutaciones-con-enumeración-completa" class="section level3" number="10.5.2">
+<div id="ejemplo-1-contraste-de-permutaciones-con-enumeración-completa" class="section level3" number="10.5.2">
 <h3>
-<span class="header-section-number">10.5.2</span> Ejemplo 1: test de permutaciones con enumeración completa<a class="anchor" aria-label="anchor" href="#ejemplo-1-test-de-permutaciones-con-enumeraci%C3%B3n-completa"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.5.2</span> Ejemplo 1: contraste de permutaciones con enumeración completa<a class="anchor" aria-label="anchor" href="#ejemplo-1-contraste-de-permutaciones-con-enumeraci%C3%B3n-completa"><i class="fas fa-link"></i></a>
 </h3>
 <p>Consideremos un ejemplo muy simple en el que podemos enumerar todas las permutaciones posibles.</p>
 <p>Observamos dos grupos con una variable cuantitativa:</p>
@@ -672,8 +584,8 @@ T(X)=\bar X_A-\bar X_B.
 <h3>
 <span class="header-section-number">10.5.3</span> Valor observado del estadístico<a class="anchor" aria-label="anchor" href="#valor-observado-del-estad%C3%ADstico"><i class="fas fa-link"></i></a>
 </h3>
-<p>Podemos evaluar el estadístico de test como:</p>
-<div class="sourceCode" id="cb115"><pre class="downlit sourceCode r">
+<p>Calculamos el estadístico observado.</p>
+<div class="sourceCode" id="cb121"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">xA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="va">xB</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">6</span>, <span class="fl">8</span><span class="op">)</span></span>
 <span></span>
@@ -685,8 +597,8 @@ T(X)=\bar X_A-\bar X_B.
 <h3>
 <span class="header-section-number">10.5.4</span> Distribución exacta por permutaciones<a class="anchor" aria-label="anchor" href="#distribuci%C3%B3n-exacta-por-permutaciones"><i class="fas fa-link"></i></a>
 </h3>
-<p>Bajo <span class="math inline">\(H_0\)</span>, cualquier asignación de dos observaciones al grupo A es igualmente probable. Existen exactamente <span class="math inline">\(\binom{4}{2}=6\)</span> permutaciones posibles.</p>
-<div class="sourceCode" id="cb117"><pre class="downlit sourceCode r">
+<p>Bajo <span class="math inline">\(H_0\)</span>, las <span class="math inline">\(\binom{4}{2}=6\)</span> asignaciones de dos observaciones al grupo A son equiprobables. Las posibilidades para <span class="math inline">\(T\)</span> son <span class="math inline">\(-4,-2,0,0,2,4\)</span>.</p>
+<div class="sourceCode" id="cb123"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="va">xA</span>, <span class="va">xB</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">idx</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/utils/combn.html">combn</a></span><span class="op">(</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fl">2</span><span class="op">)</span></span>
@@ -702,29 +614,29 @@ T(X)=\bar X_A-\bar X_B.
 <span class="header-section-number">10.5.4.1</span> Cálculo del p-valor<a class="anchor" aria-label="anchor" href="#c%C3%A1lculo-del-p-valor"><i class="fas fa-link"></i></a>
 </h4>
 <p>Para la alternativa unilateral considerada, el p-valor se calcula como</p>
-<div class="sourceCode" id="cb119"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb125"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/mean.html">mean</a></span><span class="op">(</span><span class="va">T_perm</span> <span class="op">&lt;=</span> <span class="va">T_obs</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## [1] 0.1666667</code></pre>
-<p>Este test es <strong>exacto</strong>, no depende de ninguna aproximación y es válido incluso con tamaños muestrales muy pequeños.</p>
+<p>El p-valor es <span class="math inline">\(1/6\)</span>. La discreción de la distribución condicionada limita así la resolución del contraste, aunque podamos enumerar todas las asignaciones.</p>
 </div>
 </div>
-<div id="ejemplo-2-test-de-permutaciones-mediante-simulación" class="section level3" number="10.5.5">
+<div id="ejemplo-2-contraste-de-permutaciones-mediante-simulación" class="section level3" number="10.5.5">
 <h3>
-<span class="header-section-number">10.5.5</span> Ejemplo 2: test de permutaciones mediante simulación<a class="anchor" aria-label="anchor" href="#ejemplo-2-test-de-permutaciones-mediante-simulaci%C3%B3n"><i class="fas fa-link"></i></a>
+<span class="header-section-number">10.5.5</span> Ejemplo 2: contraste de permutaciones mediante simulación<a class="anchor" aria-label="anchor" href="#ejemplo-2-contraste-de-permutaciones-mediante-simulaci%C3%B3n"><i class="fas fa-link"></i></a>
 </h3>
 <p>En problemas más realistas, el número de permutaciones posibles es demasiado grande como para enumerarlas todas. En estos casos se utiliza una aproximación por simulación.</p>
 <p>Consideremos dos grupos con tamaños moderados:</p>
-<div class="sourceCode" id="cb121"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb127"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html">set.seed</a></span><span class="op">(</span><span class="fl">123</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">xA</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">20</span>, mean <span class="op">=</span> <span class="fl">0</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
 <span><span class="va">xB</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">rnorm</a></span><span class="op">(</span><span class="fl">20</span>, mean <span class="op">=</span> <span class="fl">0.7</span>, sd <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p>Queremos contrastar nuevamente la igualdad de distribuciones utilizando un test de permutaciones basado en la diferencia de medias.</p>
+<p>Contrastamos la igualdad de las distribuciones con una alternativa bilateral y usamos como estadístico la diferencia de medias.</p>
 <div id="implementación-con-el-paquete-coin" class="section level4" number="10.5.5.1">
 <h4>
 <span class="header-section-number">10.5.5.1</span> Implementación con el paquete <code>coin</code><a class="anchor" aria-label="anchor" href="#implementaci%C3%B3n-con-el-paquete-coin"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb122"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb128"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html">library</a></span><span class="op">(</span><span class="va"><a href="http://coin.r-forge.r-project.org">coin</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">group</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html">factor</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/rep.html">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, each <span class="op">=</span> <span class="fl">20</span><span class="op">)</span><span class="op">)</span></span>
@@ -732,7 +644,8 @@ T(X)=\bar X_A-\bar X_B.
 <span></span>
 <span><span class="va">perm_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/coin/man/LocationTests.html">oneway_test</a></span><span class="op">(</span></span>
 <span>  <span class="va">x</span> <span class="op">~</span> <span class="va">group</span>,</span>
-<span>  distribution <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/coin/man/NullDistribution.html">approximate</a></span><span class="op">(</span>B <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span>
+<span>  alternative <span class="op">=</span> <span class="st">"two.sided"</span>,</span>
+<span>  distribution <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/pkg/coin/man/NullDistribution.html">approximate</a></span><span class="op">(</span>nresample <span class="op">=</span> <span class="fl">10000</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">perm_test</span></span></code></pre></div>
@@ -747,7 +660,7 @@ T(X)=\bar X_A-\bar X_B.
 <h4>
 <span class="header-section-number">10.5.5.2</span> Comparación con el test t clásico<a class="anchor" aria-label="anchor" href="#comparaci%C3%B3n-con-el-test-t-cl%C3%A1sico"><i class="fas fa-link"></i></a>
 </h4>
-<div class="sourceCode" id="cb124"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb130"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/t.test.html">t.test</a></span><span class="op">(</span><span class="va">xA</span>, <span class="va">xB</span>, var.equal <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
 <pre><code>## 
 ##  Two Sample t-test
@@ -766,13 +679,8 @@ T(X)=\bar X_A-\bar X_B.
 <h3>
 <span class="header-section-number">10.5.6</span> Comentario final<a class="anchor" aria-label="anchor" href="#comentario-final"><i class="fas fa-link"></i></a>
 </h3>
-<p>Los tests de permutaciones ilustran una forma alternativa de construir contrastes de hipótesis:</p>
-<ul>
-<li>el nivel se controla sin recurrir a distribuciones teóricas,</li>
-<li>la región crítica se define a partir de la distribución inducida por las permutaciones,</li>
-<li>y la validez del contraste descansa en una hipótesis de intercambio, no en un modelo paramétrico.</li>
-</ul>
-<p>Estos métodos cierran de forma natural el recorrido de este capítulo, mostrando que la construcción de contrastes puede basarse en principios distintos pero complementarios.</p>
+<p>La permutación aproxima aquí la distribución condicionada del estadístico bajo la hipótesis de igualdad de distribuciones. El contraste <span class="math inline">\(t\)</span> agrupado compara las medias y se calibra con un modelo normal de varianza común. En el ejemplo, los dos grupos se han generado con esa estructura y los dos procedimientos pueden compararse. Fuera de ese modelo, la igualdad de medias por sí sola puede ser insuficiente para permutar las etiquetas.</p>
+<p>Practica estas construcciones en los <a href="ex-contrastes.html#ex-u10-construccion">ejercicios resueltos</a> y en el <a href="questions/index.html?unit=10">cuestionario de la unidad</a>.</p>
 
 <div style="page-break-after: always;"></div>
 </div>
@@ -784,14 +692,14 @@ T(X)=\bar X_A-\bar X_B.
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="En esta página"><h2>En esta página</h2>
 <ul class="nav navbar-nav">
-<li><a class="nav-link" href="#construcci%C3%B3n-de-contrastes-de-hip%C3%B3tesis"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></li>
+<li><a class="nav-link" href="#u10-construccion"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></li>
 <li>
 <a class="nav-link" href="#qu%C3%A9-significa-construir-un-contraste-de-hip%C3%B3tesis"><span class="header-section-number">10.1</span> ¿Qué significa “construir” un contraste de hipótesis?</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#el-contraste-como-regla-de-decisi%C3%B3n"><span class="header-section-number">10.1.1</span> El contraste como regla de decisión</a></li>
 <li><a class="nav-link" href="#nivel-de-significaci%C3%B3n-como-restricci%C3%B3n-b%C3%A1sica"><span class="header-section-number">10.1.2</span> Nivel de significación como restricción básica</a></li>
 <li><a class="nav-link" href="#primer-ejemplo-distintos-contrastes-con-el-mismo-nivel"><span class="header-section-number">10.1.3</span> Primer ejemplo: distintos contrastes con el mismo nivel</a></li>
 <li><a class="nav-link" href="#potencia-como-criterio-de-comparaci%C3%B3n"><span class="header-section-number">10.1.4</span> Potencia como criterio de comparación</a></li>
-<li><a class="nav-link" href="#segundo-ejemplo-misma-alpha-distinta-potencia"><span class="header-section-number">10.1.5</span> Segundo ejemplo: misma alpha, distinta potencia</a></li>
+<li><a class="nav-link" href="#segundo-ejemplo-mismo-nivel-distinta-potencia"><span class="header-section-number">10.1.5</span> Segundo ejemplo: mismo nivel, distinta potencia</a></li>
 <li><a class="nav-link" href="#de-contrastes-razonables-a-contrastes-%C3%B3ptimos"><span class="header-section-number">10.1.6</span> De contrastes razonables a contrastes óptimos</a></li>
 </ul>
 </li>
@@ -804,7 +712,7 @@ T(X)=\bar X_A-\bar X_B.
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#tests-%C3%B3ptimos-el-lema-de-neymanpearson"><span class="header-section-number">10.3</span> Tests óptimos: el lema de Neyman–Pearson</a><ul class="nav navbar-nav">
+<a class="nav-link" href="#contrastes-%C3%B3ptimos-el-lema-de-neymanpearson"><span class="header-section-number">10.3</span> Contrastes óptimos: el lema de Neyman–Pearson</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#hip%C3%B3tesis-simples-y-raz%C3%B3n-de-verosimilitudes"><span class="header-section-number">10.3.1</span> Hipótesis simples y razón de verosimilitudes</a></li>
 <li><a class="nav-link" href="#enunciado-del-lema-de-neymanpearson"><span class="header-section-number">10.3.2</span> Enunciado del lema de Neyman–Pearson</a></li>
 <li><a class="nav-link" href="#ejemplo-modelo-normal-con-varianza-conocida"><span class="header-section-number">10.3.3</span> Ejemplo: modelo normal con varianza conocida</a></li>
@@ -820,16 +728,16 @@ T(X)=\bar X_A-\bar X_B.
 <li><a class="nav-link" href="#ejemplo-comparaci%C3%B3n-de-par%C3%A1metros-en-un-modelo-de-poisson"><span class="header-section-number">10.4.3</span> Ejemplo: comparación de parámetros en un modelo de Poisson</a></li>
 <li><a class="nav-link" href="#ejemplo-contraste-en-un-modelo-exponencial"><span class="header-section-number">10.4.4</span> Ejemplo: contraste en un modelo exponencial</a></li>
 <li><a class="nav-link" href="#ejemplo-contraste-en-un-modelo-trinomial"><span class="header-section-number">10.4.5</span> Ejemplo: contraste en un modelo trinomial</a></li>
-<li><a class="nav-link" href="#del-contraste-de-raz%C3%B3n-de-verosimilitudes-al-test-ji-cuadrado"><span class="header-section-number">10.4.6</span> Del contraste de razón de verosimilitudes al test ji-cuadrado</a></li>
+<li><a class="nav-link" href="#relaci%C3%B3n-con-el-contraste-ji-cuadrado-de-pearson"><span class="header-section-number">10.4.6</span> Relación con el contraste ji-cuadrado de Pearson</a></li>
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#tests-de-permutaciones"><span class="header-section-number">10.5</span> Tests de permutaciones</a><ul class="nav navbar-nav">
+<a class="nav-link" href="#contrastes-de-permutaciones"><span class="header-section-number">10.5</span> Contrastes de permutaciones</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#idea-b%C3%A1sica"><span class="header-section-number">10.5.1</span> Idea básica</a></li>
-<li><a class="nav-link" href="#ejemplo-1-test-de-permutaciones-con-enumeraci%C3%B3n-completa"><span class="header-section-number">10.5.2</span> Ejemplo 1: test de permutaciones con enumeración completa</a></li>
+<li><a class="nav-link" href="#ejemplo-1-contraste-de-permutaciones-con-enumeraci%C3%B3n-completa"><span class="header-section-number">10.5.2</span> Ejemplo 1: contraste de permutaciones con enumeración completa</a></li>
 <li><a class="nav-link" href="#valor-observado-del-estad%C3%ADstico"><span class="header-section-number">10.5.3</span> Valor observado del estadístico</a></li>
 <li><a class="nav-link" href="#distribuci%C3%B3n-exacta-por-permutaciones"><span class="header-section-number">10.5.4</span> Distribución exacta por permutaciones</a></li>
-<li><a class="nav-link" href="#ejemplo-2-test-de-permutaciones-mediante-simulaci%C3%B3n"><span class="header-section-number">10.5.5</span> Ejemplo 2: test de permutaciones mediante simulación</a></li>
+<li><a class="nav-link" href="#ejemplo-2-contraste-de-permutaciones-mediante-simulaci%C3%B3n"><span class="header-section-number">10.5.5</span> Ejemplo 2: contraste de permutaciones mediante simulación</a></li>
 <li><a class="nav-link" href="#comentario-final"><span class="header-section-number">10.5.6</span> Comentario final</a></li>
 </ul>
 </li>
@@ -839,7 +747,7 @@ T(X)=\bar X_A-\bar X_B.
 </div>
 </div>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-10-19.</p></div>
+<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-12-13.</p></div>
 <div class="col-12 col-md-6 mt-3"><p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p></div>
 </div></div></footer><script>(function(){var script=document.createElement("script");script.type="text/javascript";var src="true";if(src===""||src==="true")src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";if(location.protocol!=="file:")if(/^https?:/.test(src))src=src.replace(/^https?:/,'');script.src=src;document.getElementsByTagName("head")[0].appendChild(script);})();</script><script type="text/x-mathjax-config">const popovers=document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');for(let popover of popovers){const div=document.createElement('div');div.setAttribute('style','position:absolute;top:0,left:0;width:0,height:0,overflow:hidden;visibility:hidden;');div.innerHTML=popover.getAttribute('data-content');var has_math=div.querySelector("span.math");if(has_math){document.body.appendChild(div);MathJax.Hub.Queue(["Typeset",MathJax.Hub,div]);MathJax.Hub.Queue(function(){popover.setAttribute('data-content',div.innerHTML);document.body.removeChild(div)})}}</script>
 </body>

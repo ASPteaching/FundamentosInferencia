@@ -33,5 +33,15 @@ window.questionData = { units: [
     "id": 7,
     "title": "Estimación puntual",
     "file": "unit7.js"
+  },
+  {
+    "id": 9,
+    "title": "Fundamentos del contraste de hipótesis",
+    "file": "unit9.js"
+  },
+  {
+    "id": 10,
+    "title": "Construcción de contrastes de hipótesis",
+    "file": "unit10.js"
   }
 ], banks: {} };

@@ -109,13 +109,15 @@ Comprovar:
 - relació entre teoria, exemples i exercicis;
 - anticipacions de conceptes encara no introduïts.
 
-## 4.3 Densitat d'abstracció
+## 4.3 Densitat d'abstracció i enriquiment pedagògic
 
-Comprovar explícitament si els conceptes abstractes s'acompanyen prou aviat d'una representació concreta.
+Preservar l'estructura, el discurs docent, les formulacions originals i el nivell de formalisme sempre que siguin adequats. Comprovar si els conceptes abstractes s'acompanyen prou aviat d'una representació concreta. Incorporar, amb iniciativa, els recursos que aportin valor docent.
 
-Quan sigui pedagògicament útil, afegir **exemples breus** que ajudin l'estudiant a interpretar el concepte abans de continuar amb la formalització.
+Es poden afegir exemples en les caixes verdes del projecte, il·lustracions i gràfics, simulacions que aclareixin propietats o resultats estadístics, fragments breus i reproduïbles d'R i exemples que connectin la teoria amb situacions concretes. Triar-los amb criteri científic i pedagògic segons les necessitats de cada unitat, sense quota ni pretensió d'exhaustivitat.
 
-Aquests exemples:
+Aquestes incorporacions són millores de tipus B i es poden executar sense autorització docent prèvia. Han de ser científicament correctes, ajustar-se al nivell i als objectius de la unitat, respectar les convencions de notació, terminologia i presentació del projecte i evitar ampliacions substancials del temari o extensions innecessàries. Validar-les amb els mateixos criteris que la resta dels continguts, segons l'apartat 12.
+
+Els exemples breus segueixen aquestes convencions.
 
 - han de ser breus;
 - han d'aparèixer prop del concepte que il·lustren;
@@ -217,12 +219,11 @@ Canvis amb justificació pedagògica o editorial clara:
 
 - explicacions poc clares;
 - transicions millorables;
-- exemples breus necessaris;
+- recursos d'enriquiment pedagògic que compleixin els criteris de l'apartat 4.3;
 - ordre local millorable;
 - textos excessivament densos;
 - petites precisions conceptuals;
-- connexions útils amb R;
-- millores visuals;
+- ajustos visuals dels materials existents;
 - millor coherència amb les unitats revisades.
 
 Codex pot proposar i preparar una solució concreta.
@@ -297,13 +298,11 @@ Si durant la implementació apareix una nova decisió docent substantiva:
 Una vegada resoltes les decisions docents:
 
 1. aplicar les correccions A;
-2. aplicar les millores B justificades;
+2. aplicar les millores B justificades, inclòs l'enriquiment pedagògic de l'apartat 4.3;
 3. aplicar les decisions C;
 4. revisar la coherència global després dels canvis;
-5. incorporar exemples breus quan siguin necessaris;
-6. incorporar connexions breus amb R quan aportin valor;
-7. mantenir l'estil de les unitats ja revisades;
-8. evitar modificacions laterals innecessàries.
+5. mantenir l'estil de les unitats ja revisades;
+6. evitar modificacions laterals innecessàries.
 
 No editar les sortides publicades com a substitut de les fonts canòniques.
 
@@ -544,7 +543,8 @@ Una unitat només es pot declarar finalitzada quan:
 14. acceptació docent explícita;
 15. fonts canòniques actualitzades;
 16. commits i push completats;
-17. versió publicada comprovada.
+17. versió publicada comprovada;
+18. neteja final de temporals completada i registrada (fase 9).
 
 L'estat final és:
 
@@ -628,3 +628,43 @@ Resum substantiu.
 Només problemes realment oberts.
 
 No generar múltiples informes redundants ni conservar artefactes temporals sense utilitat posterior.
+
+---
+
+# 18. Fase 9 — Neteja d’artefactes temporals i tancament
+
+Després de publicar i verificar cada unitat, completar aquesta fase de manera sistemàtica, sense esperar una nova petició de neteja. La seqüència és: auditoria; decisions docents; implementació; revisió de Statmedia i qüestionari; validació tècnica; revisió docent; publicació; comprovació pública; neteja i tancament.
+
+## Preparació i organització
+
+- Crear builds i scratches preferentment fora de Dropbox, en un directori temporal identificable i exclusiu de cada revisió.
+- Evitar duplicar el llibre complet quan no calgui; reutilitzar els artefactes de validació correctes en lloc d’acumular iteracions equivalents.
+- Separar clarament temporals, lliurables definitius i evidències. La sortida canònica docs/ no és un scratch.
+- Si una revisió queda oberta o interrompuda, conservar tot el que calgui per reprendre-la. No depurar-la com si estigués tancada.
+
+## Inventari i dry-run obligatoris
+
+Abans d’eliminar res, comprovar l’estat Git, inclosos ignorats i no versionats, i confirmar que la revisió està tancada. Inventariar cada ruta absoluta candidata amb nombre de fitxers, mida lògica i, si es pot mesurar, espai assignat al disc; finalitat; unitat; caràcter derivat o original; i decisió motivada. No decidir només pel nom.
+
+Generar primer un dry-run amb les rutes exactes, recomptes i mides. Classificar:
+
+- A: temporals inequívocs, redundants i reproduïbles d’una revisió tancada; es poden eliminar autònomament.
+- B: materials que cal preservar: fonts canòniques, bancs i metadades, scripts originals de construcció/publicació/validació, configuracions, fitxers versionats, canvis locals no incorporats, originals i materials històrics, protocols, decisions docents, expedients UXX.md, informes finals i evidències mínimes.
+- C: materials dubtosos, potencialment compartits o d’origen no acreditat; no eliminar-los i demanar confirmació amb el motiu concret. Els materials d’altres projectes queden fora d’abast.
+
+## Condicions per eliminar
+
+Només eliminar directament un candidat A quan conté exclusivament còpies derivades; la revisió està publicada i verificada; no hi ha originals ni canvis locals sense preservar; els resultats finals són conservats o reproduïbles amb les fonts, dependències i configuracions vigents; i no s’afecta cap altre projecte.
+
+Es poden depurar còpies completes de compilació, HTML/PDF intermedis, renders fallits o superats, captures substituïdes, paquets docents redundants i logs/intermedis sense valor permanent. Si un temporal inclou scripts únics o informes finals, preservar-los primer, verificar-ne la còpia per hash i actualitzar-ne les referències abans de retirar la còpia redundant. Conservar només els resultats finals, l’informe resumit i les evidències mínimes necessàries.
+
+Verificar cada ruta absoluta resolta contra l’àmbit autoritzat abans d’una eliminació recursiva. No seguir enllaços simbòlics ni unions de directoris. No fer neteges recursives indiscriminades de Dropbox, .codex, Temp ni altres arrels compartides. No utilitzar git clean -fdx ni ordres equivalents sobre directoris amplis. No eliminar fitxers versionats ni modificar l’estat de treball per facilitar la neteja. Un checkout temporal amb canvis locals o commits no preservats es tracta com a C.
+
+## Verificació i registre
+
+- Registrar només les rutes depurades, recompte, mida i espai recuperat, distingint mida lògica d’espai real assignat quan difereixin (per exemple, fitxers sota demanda de Dropbox).
+- Comprovar després que les fonts, scripts, bancs i configuracions continuen presents; que Git no mostra eliminacions accidentals; i que els canvis locals previs es preserven.
+- Contrastar que docs/ i la publicació existent no s’han alterat. No fer compilacions completes només per validar una neteja.
+- Revisar les referències dels informes finals: substituir les rutes d’evidència traslladada o marcar explícitament les evidències temporals com a depurades, amb remissió al resum conservat. No deixar-les presentades com a fitxers encara disponibles.
+- Afegir a UXX.md que la neteja està completada, amb data, resum i pendents C. La Definition of Done inclou aquesta fase després de la verificació pública.
+- La neteja no autoritza per si mateixa un commit, push, canvi de configuració de desplegament ni nova publicació; seguir l’autorització vigent de la sessió.

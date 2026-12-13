@@ -1,10 +1,18 @@
 \newpage
 
-# Construcción de contrastes de hipótesis
+# Construcción de contrastes de hipótesis {#u10-construccion}
+
+:::::{.pedagogical-box .key}
+**Guía de lectura.** En la unidad anterior hemos introducido los conceptos fundamentales de los contrastes de hipótesis. En esta unidad nos planteamos cómo construirlos y qué criterios podemos utilizar para elegir entre distintos contrastes.
+
+El contenido tiene un carácter algo más formal que el de la unidad anterior. En una primera lectura, os recomendamos centraros en entender las ideas que hay detrás de cada uno de los métodos de construcción y trabajar los ejemplos que los acompañan. Podéis dejar para una segunda lectura algunos de los desarrollos matemáticos más detallados, como el de los contrastes aleatorizados.
+
+Las cuatro unidades siguientes os permitirán ver cómo estas ideas se concretan en los contrastes de hipótesis que utilizamos habitualmente en el análisis de datos.
+:::::
 
 ## ¿Qué significa “construir” un contraste de hipótesis?
 
-En el capítulo 9 se han presentado los contrastes de hipótesis como procedimientos operativos basados en un **estadístico de contraste** y una **región crítica** asociada a dicho estadístico. En esta sección adoptamos ese mismo punto de vista y lo llevamos un paso más allá: no nos preguntamos cómo aplicar un contraste concreto, sino **cómo se construye un contraste en general** y qué criterios permiten decidir cuándo un contraste es preferible a otro.
+En el capítulo 9 hemos usado un estadístico de contraste y una región crítica para decidir si rechazamos $H_0$. Ahora estudiamos cómo elegir ambos y cómo comparar las reglas posibles. La [regla binomial de la U9](#u9-regla-binomial) y su cola izquierda simétrica tienen tamaño $0.0546875$, pero sus potencias bajo $p=0.6$ son $0.16729$ y $0.012295$, respectivamente.
 
 ### El contraste como regla de decisión
 
@@ -41,20 +49,13 @@ Desde este punto de vista, **construir un contraste equivale a elegir el estadí
 
 ### Nivel de significación como restricción básica
 
-El primer requisito que debe cumplir un contraste es el control del **error de tipo I**, es decir, la probabilidad de rechazar $H_0$ cuando esta es verdadera.
-
-El **nivel de significación** del contraste se define como
+Hay **error de tipo I** cuando la regla rechaza $H_0$ y esta es cierta. El **tamaño del contraste** es
 
 $$
-\alpha
-=
-\sup_{\theta\in\Theta_0}
-\mathbb{P}_\theta\bigl(T(X)\in C\bigr).
+\sup_{\theta\in\Theta_0} P_\theta\bigl(T(X)\in C\bigr).
 $$
 
-Un contraste es de nivel $\alpha$ si esta probabilidad no supera el valor prefijado $\alpha$.
-
-Fijar el nivel impone una restricción clara sobre la elección de $C$, pero **no determina un contraste único**. Incluso fijando el modelo probabilístico, las hipótesis $H_0$ y $H_1$ y el nivel $\alpha$, siguen existiendo múltiples elecciones posibles del estadístico $T$ y de la región crítica $C$.
+El contraste es de **nivel de significación** $\alpha$ cuando su tamaño es como máximo $\alpha$. El nivel nominal restringe cómo podemos elegir $C$. Para un mismo problema puede haber varios estadísticos y varias regiones que respeten el límite.
 
 ### Primer ejemplo: distintos contrastes con el mismo nivel
 
@@ -84,18 +85,9 @@ $$
 \mathbb{P}_{H_0}(\bar X>c)=\alpha.
 $$
 
-Sin embargo, este no es el único contraste posible de nivel $\alpha$. Por ejemplo, también podríamos definir:
+También podríamos rechazar $H_0$ si $X_1>k$ o si $0.8\,\bar X+0.2\,X_1>d$. Podemos elegir $k$ y $d$ para que cada regla tenga tamaño $\alpha$. En el tercer caso, el estadístico es normal con varianza $0.96/n+0.04$, pues $\operatorname{Cov}(\bar X,X_1)=1/n$.
 
-- Rechazar $H_0$ si $X_1>k$,
-- Rechazar $H_0$ si $0.8\,\bar X+0.2\,X_1>d$,
-
-eligiendo $k$ o $d$ de forma que
-
-$$
-\mathbb{P}_{H_0}\bigl(T(X)\in C\bigr)=\alpha.
-$$
-
-Todos estos contrastes controlan el error de tipo I, pero **no utilizan la información de la muestra de la misma forma**. El control del nivel, por sí solo, no permite decidir qué contraste es preferible.
+Los tres contrastes controlan el error de tipo I. Para decidir entre ellos necesitamos saber cómo se comportan bajo la alternativa.
 
 ### Potencia como criterio de comparación
 
@@ -110,28 +102,33 @@ $$
 \qquad \theta\in\Theta.
 $$
 
-Para $\theta\in\Theta_0$, $\beta(\theta)$ coincide con la probabilidad de error de tipo I. Para $\theta\in\Theta_1$, $\beta(\theta)$ es la probabilidad de rechazar correctamente $H_0$.
+Para $\theta\in\Theta_0$, $\beta(\theta)$ es la probabilidad de error de tipo I en ese valor del parámetro. Para $\theta\in\Theta_1$, $\beta(\theta)$ es la probabilidad de rechazar correctamente $H_0$ y $1-\beta(\theta)$ es la probabilidad de error de tipo II. En general, encontrar la mayor potencia para una alternativa concreta no garantiza que la misma regla sea la mejor para todos los valores de la alternativa.
 
-Un contraste será tanto mejor cuanto mayor sea su potencia bajo la alternativa. En general, no existe un contraste que maximice simultáneamente la potencia para todos los valores de $\theta\in\Theta_1$, lo que introduce un compromiso inevitable.
+### Segundo ejemplo: mismo nivel, distinta potencia
 
-### Segundo ejemplo: misma alpha, distinta potencia
-
-En el ejemplo anterior, consideremos dos contrastes de nivel $\alpha$:
-
-1. **Contraste A**: rechazar $H_0$ si $\bar X>c$.
-2. **Contraste B**: rechazar $H_0$ si $X_1>k$.
-
-Ambos controlan el error de tipo I al nivel $\alpha$. Sin embargo, para $\mu>0$ se tiene, en general,
+:::::{.ejemplo}
+**Ejemplo.** Comparamos las reglas $\bar X>c$ y $X_1>k$ en el modelo normal anterior. Como $c=z_{1-\alpha}/\sqrt n$ y $k=z_{1-\alpha}$, su potencia es, respectivamente,
 
 $$
-\mathbb{P}_\mu(\bar X>c)
->
-\mathbb{P}_\mu(X_1>k),
+1-\Phi(z_{1-\alpha}-\sqrt n\,\mu)
+\qquad\text{y}\qquad
+1-\Phi(z_{1-\alpha}-\mu).
 $$
 
-ya que $\bar X$ utiliza toda la información de la muestra, mientras que $X_1$ solo utiliza una observación.
+Si $n>1$ y $\mu>0$, el primer argumento de $\Phi$ es menor que el segundo. La regla basada en $\bar X$ tiene, por tanto, mayor potencia para toda $\mu>0$ al mismo nivel. Para $n=1$, ambas reglas coinciden.
+:::::
 
-Desde el punto de vista inferencial, el contraste A es preferible: **tiene mayor potencia y discrimina mejor entre $H_0$ y $H_1$**.
+```{r u10-compare-power, echo=FALSE, fig.width=6.6, fig.height=3.5, fig.cap="Potencia de dos reglas de nivel 0.05 en el modelo normal.", fig.alt="Para n igual a 10, la potencia de la media muestral crece más rápidamente que la regla de primera observación."}
+u10_mu <- seq(0, 2, length.out = 201)
+u10_z <- qnorm(.95)
+plot(u10_mu, pnorm(u10_z - sqrt(10)*u10_mu, lower.tail = FALSE), type = "l",
+     lwd = 2, col = "#426B93", ylim = c(0, 1),
+     xlab = "Media poblacional", ylab = "Potencia")
+lines(u10_mu, pnorm(u10_z - u10_mu, lower.tail = FALSE),
+      col = "#924526", lty = 2, lwd = 2)
+legend("bottomright", c("Media muestral", "Primera observación"),
+       col = c("#426B93", "#924526"), lty = 1:2, bty = "n", cex = 0.85)
+```
 
 ### De contrastes razonables a contrastes óptimos
 
@@ -146,7 +143,7 @@ Las secciones siguientes se centran en estos criterios de optimalidad y en las e
 
 ## Evidencia y decisión: dos enfoques clásicos
 
-La necesidad de comparar contrastes con el mismo nivel conduce de forma natural a preguntarse **qué criterio debe utilizarse para decidir cuándo un contraste es preferible a otro**. Históricamente, esta cuestión dio lugar a dos enfoques distintos para la inferencia por contrastes, asociados a :contentReference[oaicite:0]{index=0} por un lado, y a :contentReference[oaicite:1]{index=1} y :contentReference[oaicite:2]{index=2} por otro.
+Históricamente, el contraste de hipótesis se desarrolló desde dos enfoques. Ronald A. Fisher estudió los contrastes de significación y Jerzy Neyman y Egon Pearson formularon el problema como una regla de decisión. [Una lectura sobre ambos enfoques](https://pmc.ncbi.nlm.nih.gov/articles/PMC4347431/) muestra cómo se combinan en la práctica.
 
 Aunque ambos enfoques conviven hoy en la práctica estadística, sus objetivos y su interpretación del contraste de hipótesis son conceptualmente diferentes.
 
@@ -159,13 +156,13 @@ El punto de partida es:
 - una hipótesis nula $H_0$,
 - un estadístico de contraste $T(X)$ cuya distribución bajo $H_0$ es conocida o aproximable.
 
-A partir del valor observado $T(x)$, se define el **p-valor** como
+Para un contraste de cola derecha con distribución nula especificada, el valor observado $t_{\mathrm{obs}}=T(x)$ da el **p-valor**
 
 $$
-p=\mathbb{P}_{H_0}\bigl(T(X)\ge T(x)\bigr),
+p_{\mathrm v}=P_{H_0}\bigl(T(X)\ge t_{\mathrm{obs}}\bigr).
 $$
 
-o, más generalmente, como la probabilidad bajo $H_0$ de obtener un valor del estadístico tan extremo o más que el observado.
+La definición incluye los valores tan extremos como el observado según la dirección del contraste. En la [U9](#u9-pvalor) vimos cómo cambiar de cola y cómo calcular el supremo para una nula compuesta.
 
 En este enfoque:
 
@@ -225,7 +222,7 @@ En las secciones siguientes adoptaremos principalmente el punto de vista de Neym
 
 
 
-## Tests óptimos: el lema de Neyman–Pearson
+## Contrastes óptimos: el lema de Neyman–Pearson
 
 En las secciones anteriores hemos visto que, una vez fijado el nivel de significación, existen múltiples contrastes posibles para un mismo problema, y que la potencia proporciona un criterio natural para compararlos. Surge entonces una pregunta fundamental:
 
@@ -245,37 +242,19 @@ $$
 
 con $\theta_0\neq\theta_1$.
 
-Denotemos por $f_0(x)$ y $f_1(x)$ la función de densidad (o de probabilidad) de la muestra bajo $H_0$ y $H_1$, respectivamente. Se define la **razón de verosimilitudes** a favor de la alternativa como
+Sean $f_0(x)$ y $f_1(x)$ las densidades o masas de la muestra respecto a una misma medida bajo $H_0$ y $H_1$. La **razón de verosimilitudes a favor de la alternativa** es
 
 $$
-\Lambda(x)=\frac{f_1(x)}{f_0(x)}.
+R(x)=\frac{f_1(x)}{f_0(x)}.
 $$
 
-Valores grandes de $\Lambda(x)$ indican mayor compatibilidad de los datos con $H_1$ que con $H_0$.
+Un $R(x)$ grande indica mayor verosimilitud relativa bajo $H_1$. Si $f_0(x)=0<f_1(x)$, la razón es $+\infty$. Los puntos imposibles en ambos modelos no afectan a las probabilidades.
 
 ### Enunciado del lema de Neyman–Pearson
 
-Entre todos los contrastes de nivel $\alpha$ para contrastar $H_0$ frente a $H_1$, el contraste que rechaza $H_0$ cuando
+Si un umbral $c$ da $P_{\theta_0}(R(X)\ge c)=\alpha$, rechazar $H_0$ cuando $R(X)\ge c$ maximiza la potencia bajo $\theta_1$ entre los contrastes de nivel $\alpha$. El mismo resultado vale con el umbral estricto si con esa convención alcanzamos $\alpha$.
 
-$$
-\Lambda(X)\ge c
-$$
-
-para una constante $c$ elegida de modo que
-
-$$
-\mathbb{P}_{H_0}\bigl(\Lambda(X)\ge c\bigr)=\alpha
-$$
-
-es el contraste **más potente**, es decir, el que maximiza la potencia
-
-$$
-\beta(\theta_1)=\mathbb{P}_{\theta_1}\bigl(\Lambda(X)\ge c\bigr)
-$$
-
-entre todos los contrastes de nivel $\alpha$.
-
-Este contraste se denomina **contraste de razón de verosimilitudes** y proporciona una solución óptima en el caso de hipótesis simples.
+Si la distribución nula tiene masa en el umbral, puede ocurrir que ninguna de las dos convenciones alcance el nivel nominal. Una regla no aleatorizada que rechaza solo por encima del umbral puede tener tamaño inferior. El lema garantiza su optimalidad al tamaño que alcanza, si es una región de umbral de la razón. Para usar toda la probabilidad nominal, se puede aleatorizar en el umbral, como veremos en el ejemplo de Poisson.
 
 ---
 
@@ -294,7 +273,7 @@ con $\mu_1>\mu_0$.
 La razón de verosimilitudes viene dada por
 
 $$
-\Lambda(x)
+R(x)
 =\exp\!\left(
 \frac{\mu_1-\mu_0}{\sigma^2}\sum_{j=1}^n x_j
 -\frac{n(\mu_1^2-\mu_0^2)}{2\sigma^2}
@@ -321,43 +300,30 @@ Este procedimiento conduce exactamente al contraste Z unilateral habitual. El le
 
 ### Ejemplo: modelo de Poisson
 
-Sea $X_1,\dots,X_n$ una muestra de una distribución Poisson con parámetro $\lambda$. Consideremos el contraste
+Sea $X_1,\dots,X_n$ una muestra independiente de una distribución Poisson. Contrastamos $H_0:\lambda=\lambda_0$ frente a $H_1:\lambda=\lambda_1$, con $0<\lambda_0<\lambda_1$. Con $S=\sum_j X_j$, la razón de verosimilitudes es
 
 $$
-H_0:\lambda=\lambda_0
-\qquad \text{frente a} \qquad
-H_1:\lambda=\lambda_1,
+R(x)=\left(\frac{\lambda_1}{\lambda_0}\right)^{\sum_j x_j}
+      \exp\bigl[-n(\lambda_1-\lambda_0)\bigr].
 $$
 
-con $\lambda_1>\lambda_0$.
+Como $R$ crece con $S$, elegimos una cola superior. Por ejemplo, si $n=10$ y $\lambda_0=2$, entonces $S\sim\mathrm{Pois}(20)$ bajo $H_0$. Para $\alpha=0.05$, la cola $S\ge28$ tiene probabilidad $0.05248$, y la cola $S\ge29$ tiene probabilidad $0.03433$. La segunda es la mayor cola superior no aleatorizada que respeta el nivel. El lema garantiza que es la más potente al tamaño efectivo $0.03433$. Esa garantía se refiere al tamaño alcanzado.
 
-La razón de verosimilitudes es
-
-$$
-\Lambda(x)
-=\left(\frac{\lambda_1}{\lambda_0}\right)^{\sum x_j}
-\exp\!\left(-n(\lambda_1-\lambda_0)\right).
-$$
-
-Esta expresión es monótonamente creciente en $\sum X_j$. Por tanto, el contraste más potente rechaza $H_0$ cuando
+:::::{.pedagogical-box .note}
+**Aleatorización en el umbral.** Si $P_0(S>k)\le\alpha\le P_0(S\ge k)$ y $P_0(S=k)>0$, rechazamos siempre cuando $S>k$. Cuando $S=k$, podemos rechazar con probabilidad
 
 $$
-\sum_{j=1}^n X_j \ge c,
+\gamma=\frac{\alpha-P_0(S>k)}{P_0(S=k)},
 $$
 
-donde $c$ se elige de modo que
-
-$$
-\mathbb{P}_{H_0}\!\left(\sum_{j=1}^n X_j \ge c\right)=\alpha.
-$$
-
-Este ejemplo muestra que el lema de Neyman–Pearson no se limita al modelo normal y se aplica de forma natural a modelos discretos.
+mediante un sorteo independiente de los datos. Así, la probabilidad de error de tipo I es $P_0(S>k)+\gamma P_0(S=k)=\alpha$. En el ejemplo, $k=28$ y $\gamma\approx0.8633$.
+:::::
 
 ---
 
 ### Extensiones del lema de Neyman–Pearson
 
-El lema de Neyman–Pearson garantiza la existencia de un contraste óptimo únicamente en el caso de hipótesis simples. Sin embargo, en determinadas situaciones puede extenderse a hipótesis compuestas.
+El lema compara una nula simple con una alternativa simple. En determinados modelos, una misma regla óptima sirve para todos los valores de una alternativa compuesta.
 
 Consideremos un contraste unilateral
 
@@ -373,42 +339,24 @@ $$
 f(x|\theta)=\exp\!\left\{\eta(\theta)T(x)-A(\theta)+B(x)\right\}.
 $$
 
-Si la razón de verosimilitudes entre $\theta_1>\theta_0$ y $\theta_0$ es monótona creciente en $T(x)$, la región crítica obtenida mediante el lema de Neyman–Pearson **no depende del valor concreto de $\theta_1$**.
+Supongamos que cada razón de verosimilitudes entre $\theta_1>\theta_0$ y $\theta_0$ es creciente en el mismo $T(x)$. Para cada alternativa, el lema elige la misma cola de $T$ y el umbral se calibra con la distribución en $\theta_0$. Si se alcanza el nivel $\alpha$, la regla es **uniformemente más potente** (UMP) para $\theta>\theta_0$. En el caso discreto se aplica la salvedad anterior sobre tamaño efectivo y aleatorización en el umbral.
 
-En este caso existe un contraste **uniformemente más potente** (UMP) para la alternativa unilateral, que rechaza $H_0$ cuando
-
-$$
-T(X)\ge c,
-$$
-
-con $c$ elegido de modo que el nivel sea $\alpha$.
-
-Este resultado explica la existencia de contrastes unilaterales simples y bien definidos en modelos como el normal, el Poisson o el binomial.
-
----
+Para $H_0:\theta\le\theta_0$, la misma regla controla el nivel si su probabilidad de rechazo es máxima en la frontera dentro de $H_0$. Esto ocurre, por ejemplo, cuando las distribuciones de $T$ son estocásticamente crecientes con $\theta$.
 
 ### Límites del enfoque
 
-Cuando:
-
-- la familia no es exponencial,
-- la alternativa es bilateral,
-- o la región crítica depende del parámetro bajo $H_1$,
-
-no existe, en general, un contraste óptimo en el sentido de Neyman–Pearson.
-
-En estas situaciones es necesario recurrir a procedimientos más generales, como los **contrastes de razón de verosimilitudes generalizados** o a aproximaciones asintóticas, que se estudiarán en la siguiente sección.
+La familia exponencial proporciona ejemplos en los que la razón es monótona. La condición útil es la ordenación común para las alternativas consideradas. Cuando distintas alternativas requieren regiones críticas diferentes, como puede ocurrir en un problema bilateral, no tenemos un óptimo uniforme por este argumento. La razón de verosimilitudes generalizada ofrece entonces otra forma de construir la regla.
 
 ## Contrastes de razón de verosimilitudes generalizados
 
 En la sección anterior hemos visto que el lema de Neyman–Pearson permite construir contrastes óptimos en el caso de hipótesis simples, y que en algunas situaciones particulares puede extenderse a hipótesis compuestas unilaterales. Sin embargo, en muchos problemas de interés práctico estas condiciones no se cumplen.
 
-Cuando no existe un contraste uniformemente más potente, una estrategia natural consiste en comparar **qué tan bien explican los datos las hipótesis nula y alternativa** mediante sus respectivas verosimilitudes. Esta idea conduce a los **contrastes de razón de verosimilitudes generalizados**.
+La razón de verosimilitudes generalizada compara el mejor ajuste permitido por $H_0$ con el mejor ajuste del modelo completo.
 
 
 ### Definición del estadístico de razón de verosimilitudes
 
-Sea $L(\theta)$ la función de verosimilitud del modelo y consideremos el contraste
+Sea $L(\theta;x)$ la verosimilitud del modelo para los datos $x$. Consideramos el contraste
 
 $$
 H_0:\theta\in\Theta_0
@@ -421,8 +369,8 @@ Se define el **estadístico de razón de verosimilitudes** como
 $$
 \Lambda(X)
 =
-\frac{\sup_{\theta\in\Theta_0} L(\theta)}
-{\sup_{\theta\in\Theta} L(\theta)}.
+\frac{\sup_{\theta\in\Theta_0} L(\theta;X)}
+{\sup_{\theta\in\Theta} L(\theta;X)}.
 $$
 
 Este cociente compara el mejor ajuste del modelo bajo la restricción impuesta por $H_0$ con el mejor ajuste posible sin restricciones.
@@ -434,21 +382,22 @@ En consecuencia, valores pequeños de $\Lambda(X)$ proporcionan evidencia contra
 
 ### Regla de decisión y aproximación asintótica
 
-Bajo condiciones de regularidad bastante generales, y cuando el tamaño muestral es grande, se tiene que
+Bajo $H_0$, el **teorema de Wilks** establece que, en modelos anidados regulares,
 
 $$
--2\log\Lambda(X)
-\;\xrightarrow{d}\;
-\chi^2_{\,\nu},
+-2\log\Lambda(X)\xrightarrow{d}\chi^2_\nu,
+\qquad
+\nu=\dim(\Theta)-\dim(\Theta_0).
 $$
 
-donde $\nu=\dim(\Theta_1)-\dim(\Theta_0)$ es el número de restricciones impuestas por $H_0$.
+Los grados de libertad cuentan las restricciones del modelo nulo. La aproximación requiere, entre otras condiciones, un parámetro verdadero interior en el modelo completo, una parametrización identificable e información no singular. Las fronteras y singularidades pueden cambiar la distribución límite.
 
 Esto permite construir contrastes aproximados de nivel $\alpha$ rechazando $H_0$ cuando
 
 $$
--2\log\Lambda(X)\ge \chi^2_{\nu,1-\alpha}.
+-2\log\Lambda(X)\ge \chi^2_{\nu,1-\alpha},
 $$
+donde $\chi^2_{\nu,1-\alpha}$ es el cuantil acumulado de orden $1-\alpha$.
 
 ---
 
@@ -468,7 +417,7 @@ $$
 L(\lambda)=\prod_{j=1}^n \frac{e^{-\lambda}\lambda^{x_j}}{x_j!}.
 $$
 
-El estimador de máxima verosimilitud bajo $H_1$ es
+El estimador de máxima verosimilitud en el modelo completo es
 
 $$
 \hat\lambda=\bar X.
@@ -493,7 +442,7 @@ $$
 \right].
 $$
 
-Bajo $H_0$, y para tamaños muestrales grandes, este estadístico sigue aproximadamente una distribución $\chi^2_1$, lo que permite construir un contraste bilateral para $\lambda$.
+Suponemos $\lambda_0>0$. Si $\bar X=0$, usamos la extensión continua $0\log 0=0$ y, si el espacio exige $\lambda>0$, tomamos el supremo en el límite. Bajo $H_0$, la distribución asintótica es $\chi^2_1$.
 
 Este ejemplo muestra cómo el contraste de razón de verosimilitudes proporciona un procedimiento sistemático incluso cuando no existe un contraste óptimo en sentido de Neyman–Pearson.
 
@@ -501,7 +450,7 @@ Este ejemplo muestra cómo el contraste de razón de verosimilitudes proporciona
 
 ### Ejemplo: contraste en un modelo exponencial
 
-Sea $X_1,\dots,X_n$ una muestra de una distribución exponencial con parámetro $\lambda$. Consideremos el contraste
+Sea $X_1,\dots,X_n$ una muestra de una distribución exponencial de tasa $\lambda>0$, con media $1/\lambda$. Consideremos el contraste
 
 $$
 H_0:\lambda=\lambda_0
@@ -515,7 +464,7 @@ $$
 L(\lambda)=\lambda^n\exp\!\left(-\lambda\sum_{j=1}^n X_j\right).
 $$
 
-El estimador de máxima verosimilitud bajo $H_1$ es
+El estimador de máxima verosimilitud en el modelo completo es
 
 $$
 \hat\lambda=\frac{1}{\bar X}.
@@ -549,112 +498,46 @@ H_0:(p_1,p_2,p_3)=(p_{10},p_{20},p_{30})
 H_1:(p_1,p_2,p_3)\neq(p_{10},p_{20},p_{30}).
 $$
 
-La verosimilitud es
+En el modelo completo la verosimilitud es
 
 $$
-L(p_1,p_2,p_3)
-=
-\frac{n!}{N_1!N_2!N_3!}
-\prod_{i=1}^3 p_i^{N_i}.
+L(p_1,p_2,p_3;X)
+=\frac{n!}{N_1!N_2!N_3!}\prod_{i=1}^3 p_i^{N_i},
+\qquad
+\hat p_i=\frac{N_i}{n}.
 $$
 
-Bajo $H_1$, los estimadores de máxima verosimilitud son
-
+Con $p_{i0}>0$ para todas las categorías, obtenemos
 $$
-\hat p_i=\frac{N_i}{n},
-\qquad i=1,2,3.
-$$
-
-El estadístico de razón de verosimilitudes toma la forma
-
-$$
--2\log\Lambda
-=
-2\sum_{i=1}^3 N_i\log\frac{N_i}{n p_{i0}}.
+G^2=-2\log\Lambda
+=2\sum_{i=1}^3 N_i\log\frac{N_i}{n p_{i0}}.
 $$
 
-Bajo $H_0$, y para tamaños muestrales grandes, este estadístico sigue aproximadamente una distribución $\chi^2_2$, ya que hay dos grados de libertad independientes.
+Para $N_i=0$, el término de la suma vale cero por continuidad. Bajo $H_0$, el límite es $\chi^2_2$. El modelo completo tiene dos coordenadas libres y el nulo especifica todas las probabilidades.
 
-Este contraste constituye la base teórica de los **tests de ji-cuadrado de bondad de ajuste**, que se estudiarán con más detalle en secciones posteriores.
+### Relación con el contraste ji-cuadrado de Pearson
 
-### Del contraste de razón de verosimilitudes al test ji-cuadrado
+En el mismo modelo, el estadístico de razón de verosimilitudes y el de Pearson dan dos formas de comparar frecuencias. El primero mide una pérdida de log-verosimilitud. Para describir el segundo, definimos las frecuencias esperadas bajo $H_0$.
 
-Una de las razones por las que el contraste de razón de verosimilitudes es tan importante es que, en modelos multinomiales, conduce directamente al test ji-cuadrado de bondad de ajuste.
 
-Consideremos el caso trinomial. Sea $(N_1,N_2,N_3)$ un vector de frecuencias con distribución multinomial con tamaño muestral $n$ y probabilidades $(p_1,p_2,p_3)$, con $p_1+p_2+p_3=1$. Planteamos el contraste
-
-$$
-H_0:(p_1,p_2,p_3)=(p_{10},p_{20},p_{30})
-\qquad \text{frente a} \qquad
-H_1:(p_1,p_2,p_3)\neq(p_{10},p_{20},p_{30}).
-$$
-
-La verosimilitud es
-
-$$
-L(p_1,p_2,p_3)
-=
-\frac{n!}{N_1!N_2!N_3!}
-\prod_{i=1}^3 p_i^{N_i}.
-$$
-
-Bajo $H_1$, los estimadores de máxima verosimilitud son
-
-$$
-\hat p_i=\frac{N_i}{n},\qquad i=1,2,3.
-$$
-
-El estadístico de razón de verosimilitudes generalizado es
-
-$$
-\Lambda
-=
-\frac{L(p_{10},p_{20},p_{30})}{L(\hat p_1,\hat p_2,\hat p_3)}.
-$$
-
-Sustituyendo y simplificando, se obtiene el estadístico (a veces llamado *G-test*)
-
-$$
--2\log\Lambda
-=
-2\sum_{i=1}^3 N_i\log\frac{N_i}{n p_{i0}}.
-$$
-
-Bajo condiciones generales (teorema de Wilks) y para tamaños muestrales grandes,
-
-$$
--2\log\Lambda \;\xrightarrow{d}\; \chi^2_2,
-$$
-
-ya que en el modelo completo hay $3$ probabilidades con una restricción ($p_1+p_2+p_3=1$), es decir, $\dim(\Theta)=2$, mientras que bajo $H_0$ no hay parámetros libres.
-
-Para conectar con la estadística clásica, definimos las frecuencias esperadas bajo $H_0$:
 
 $$
 E_i=n p_{i0},\qquad i=1,2,3.
 $$
 
-El test ji-cuadrado de Pearson utiliza el estadístico
+El contraste ji-cuadrado de Pearson utiliza el estadístico
 
 $$
 X^2=\sum_{i=1}^3 \frac{(N_i-E_i)^2}{E_i}.
 $$
 
-Cuando las frecuencias esperadas $E_i$ son suficientemente grandes, se cumple que
-
-$$
--2\log\Lambda \approx X^2,
-$$
-
-y ambos estadísticos tienen aproximadamente distribución $\chi^2_2$ bajo $H_0$. En particular, en este contexto los dos contrastes suelen dar conclusiones muy similares, aunque el contraste de razón de verosimilitudes es el que surge de manera natural a partir del principio de máxima verosimilitud.
+Para probabilidades nulas positivas fijas, las frecuencias esperadas crecen con $n$. Una expansión de segundo orden de $G^2$ alrededor de las frecuencias esperadas da el estadístico $X^2$ de Pearson como término principal. Ambos tienen la misma distribución límite $\chi^2_2$ bajo $H_0$, aunque sus valores y decisiones pueden diferir en muestras finitas.
 
 Este razonamiento se extiende sin cambios esenciales al caso multinomial general con $k$ categorías, donde el número de grados de libertad es $k-1$.
 
-## Tests de permutaciones
+## Contrastes de permutaciones
 
-En esta sección presentamos los **tests de permutaciones** como una alternativa general para la construcción de contrastes de hipótesis. A diferencia de los contrastes paramétricos clásicos, estos métodos no requieren especificar una distribución probabilística para los datos ni recurrir a aproximaciones asintóticas.
-
-La validez de los tests de permutaciones se basa en una idea simple: **bajo la hipótesis nula, ciertas transformaciones de los datos no alteran su distribución**. En particular, si bajo $H_0$ las observaciones son intercambiables, todas las permutaciones posibles de los datos son igualmente probables.
+Un contraste de permutaciones se calibra con transformaciones de los datos que preservan su distribución bajo $H_0$. Si dos muestras independientes proceden bajo $H_0$ de una misma distribución y son i.i.d. en cada grupo, las etiquetas de grupo son intercambiables. Podemos reasignar las etiquetas manteniendo fijos los tamaños de grupo. En otros diseños, las transformaciones permitidas dependen del supuesto de simetría o del mecanismo de aleatorización.
 
 ### Idea básica
 
@@ -662,12 +545,12 @@ El esquema general de un test de permutaciones es el siguiente:
 
 1. Elegir un **estadístico de contraste** $T(X)$ que mida la discrepancia entre los datos observados y lo esperado bajo $H_0$.
 2. Calcular el valor observado $T(x)$.
-3. Generar la distribución de $T$ bajo $H_0$ considerando todas (o muchas) permutaciones de los datos.
-4. Calcular el **p-valor** como la proporción de permutaciones para las que el estadístico toma un valor tan extremo o más que el observado.
+3. Generar los valores de $T$ sobre todas las asignaciones admisibles, o sobre una muestra de ellas.
+4. Si enumeramos todas las asignaciones, calcular el p-valor como la proporción con un estadístico al menos tan extremo como el observado, incluidos los empates.
 
-Este procedimiento define un contraste exacto condicionado a los datos observados.
+La enumeración completa calibra el contraste en muestras finitas bajo el supuesto de intercambio y puede dar un tamaño inferior al nominal. Si usamos solo una muestra aleatoria de asignaciones, aproximamos la distribución de referencia por Monte Carlo.
 
-### Ejemplo 1: test de permutaciones con enumeración completa
+### Ejemplo 1: contraste de permutaciones con enumeración completa
 
 Consideremos un ejemplo muy simple en el que podemos enumerar todas las permutaciones posibles.
 
@@ -692,7 +575,7 @@ $$
 
 ### Valor observado del estadístico
 
-Podemos evaluar el estadístico de test como:
+Calculamos el estadístico observado.
 
 ```{r}
 xA <- c(2, 4)
@@ -705,7 +588,7 @@ T_obs
 
 ### Distribución exacta por permutaciones
 
-Bajo $H_0$, cualquier asignación de dos observaciones al grupo A es igualmente probable. Existen exactamente $\binom{4}{2}=6$ permutaciones posibles.
+Bajo $H_0$, las $\binom{4}{2}=6$ asignaciones de dos observaciones al grupo A son equiprobables. Las posibilidades para $T$ son $-4,-2,0,0,2,4$.
 
 ```{r}
 x <- c(xA, xB)
@@ -727,9 +610,9 @@ Para la alternativa unilateral considerada, el p-valor se calcula como
 mean(T_perm <= T_obs)
 ```
 
-Este test es **exacto**, no depende de ninguna aproximación y es válido incluso con tamaños muestrales muy pequeños.
+El p-valor es $1/6$. La discreción de la distribución condicionada limita así la resolución del contraste, aunque podamos enumerar todas las asignaciones.
 
-### Ejemplo 2: test de permutaciones mediante simulación
+### Ejemplo 2: contraste de permutaciones mediante simulación
 
 En problemas más realistas, el número de permutaciones posibles es demasiado grande como para enumerarlas todas. En estos casos se utiliza una aproximación por simulación.
 
@@ -742,7 +625,7 @@ xA <- rnorm(20, mean = 0, sd = 1)
 xB <- rnorm(20, mean = 0.7, sd = 1)
 ```
 
-Queremos contrastar nuevamente la igualdad de distribuciones utilizando un test de permutaciones basado en la diferencia de medias.
+Contrastamos la igualdad de las distribuciones con una alternativa bilateral y usamos como estadístico la diferencia de medias.
 
 #### Implementación con el paquete `coin`
 
@@ -754,7 +637,8 @@ x <- c(xA, xB)
 
 perm_test <- oneway_test(
   x ~ group,
-  distribution = approximate(B = 10000)
+  alternative = "two.sided",
+  distribution = approximate(nresample = 10000)
 )
 
 perm_test
@@ -768,10 +652,6 @@ t.test(xA, xB, var.equal = TRUE)
 
 ### Comentario final
 
-Los tests de permutaciones ilustran una forma alternativa de construir contrastes de hipótesis:
+La permutación aproxima aquí la distribución condicionada del estadístico bajo la hipótesis de igualdad de distribuciones. El contraste $t$ agrupado compara las medias y se calibra con un modelo normal de varianza común. En el ejemplo, los dos grupos se han generado con esa estructura y los dos procedimientos pueden compararse. Fuera de ese modelo, la igualdad de medias por sí sola puede ser insuficiente para permutar las etiquetas.
 
-- el nivel se controla sin recurrir a distribuciones teóricas,
-- la región crítica se define a partir de la distribución inducida por las permutaciones,
-- y la validez del contraste descansa en una hipótesis de intercambio, no en un modelo paramétrico.
-
-Estos métodos cierran de forma natural el recorrido de este capítulo, mostrando que la construcción de contrastes puede basarse en principios distintos pero complementarios.
+`r if (knitr::is_html_output()) "Practica estas construcciones en los [ejercicios resueltos](#ex-u10-construccion) y en el [cuestionario de la unidad](questions/index.html?unit=10)." else "Practica estos métodos en la sección Construcción de contrastes del cuaderno de ejercicios."`

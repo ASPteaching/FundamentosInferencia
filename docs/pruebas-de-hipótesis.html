@@ -18,9 +18,9 @@
 <style type="text/css">div.csl-bib-body{}div.csl-entry{clear:both;}.hanging div.csl-entry{margin-left:2em;text-indent:-2em;}div.csl-left-margin{min-width:2em;float:left;}div.csl-right-inline{margin-left:2em;padding-left:1em;}div.csl-indent{margin-left:2em;}</style>
 <link rel="stylesheet" href="blocks.css">
 <link rel="stylesheet" href="bs4-style.css">
-<meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   9.1 Introducción  9.1.1 De las hipótesis científicas a las hipótesis estadísticas Antes de introducir los conceptos asociados al...">
-<meta property="og:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   9.1 Introducción  9.1.1 De las hipótesis científicas a las hipótesis estadísticas Antes de introducir los conceptos asociados al...">
-<meta name="twitter:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)   9.1 Introducción  9.1.1 De las hipótesis científicas a las hipótesis estadísticas Antes de introducir los conceptos asociados al...">
+<meta name="description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)  Guía de lectura. Sigue primero el caso de las cacatúas desde la formulación de las hipótesis hasta la decisión. Usa la tabla de...">
+<meta property="og:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)  Guía de lectura. Sigue primero el caso de las cacatúas desde la formulación de las hipótesis hasta la decisión. Usa la tabla de...">
+<meta name="twitter:description" content="Teoría  Problemas  Cuestiones Teoría (PDF)  Ejercicios (PDF)  Guía de lectura. Sigue primero el caso de las cacatúas desde la formulación de las hipótesis hasta la decisión. Usa la tabla de...">
 </head>
 <body data-spy="scroll" data-target="#toc">
 <div class="container-fluid">
@@ -46,7 +46,7 @@
 <li><a class="" href="estimaci%C3%B3n-puntual.html"><span class="header-section-number">7</span> Estimación puntual</a></li>
 <li><a class="" href="estimaci%C3%B3n-por-int%C3%A9rvalos.html"><span class="header-section-number">8</span> Estimación por intérvalos</a></li>
 <li><a class="active" href="pruebas-de-hip%C3%B3tesis.html"><span class="header-section-number">9</span> Pruebas de hipótesis</a></li>
-<li><a class="" href="construcci%C3%B3n-de-contrastes-de-hip%C3%B3tesis.html"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></li>
+<li><a class="" href="construcción-de-contrastes-de-hipótesis.html"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></li>
 <li><a class="" href="pruebas-de-una-muestra.html"><span class="header-section-number">11</span> Pruebas de una muestra</a></li>
 <li><a class="" href="contrastes-con-dos-muestras.html"><span class="header-section-number">12</span> Contrastes con dos muestras</a></li>
 <li><a class="" href="las-pruebas-chi-cuadrado.html"><span class="header-section-number">13</span> Las pruebas “Chi-cuadrado”</a></li>
@@ -60,7 +60,7 @@
 <li><a class="" href="ex-muestreo.html"><span class="header-section-number">19</span> Muestreo y Distribuciones en el Muestreo</a></li>
 <li><a class="" href="ex-estimacion.html"><span class="header-section-number">20</span> Estimación puntual</a></li>
 <li><a class="" href="ex-intervalos.html"><span class="header-section-number">21</span> Intervalos de confianza</a></li>
-<li><a class="" href="ex-contrastes.html"><span class="header-section-number">22</span> Contrastes de Hipótesis</a></li>
+<li><a class="" href="ex-contrastes.html"><span class="header-section-number">22</span> Contrastes de hipótesis</a></li>
 <li><a class="" href="ex-inferencia-aplicada.html"><span class="header-section-number">23</span> Aplicaciones de los contrastes de hipótesis</a></li>
 <li><a class="" href="ex-computacion-intensiva.html"><span class="header-section-number">24</span> Bootstrap y tests de permutación</a></li>
 <li><a class="" href="bibliografia.html">Bibliografia</a></li>
@@ -76,6 +76,10 @@
 <h1>
 <span class="header-section-number">Capítulo 9</span> Pruebas de hipótesis<a class="anchor" aria-label="anchor" href="#pruebas-de-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
 </h1>
+<div class="pedagogical-box key">
+<p><strong>Guía de lectura.</strong> Sigue primero el caso de las cacatúas desde la formulación de las hipótesis hasta la decisión. Usa la tabla de decisión para distinguir los dos errores y vuelve al mismo caso al estudiar el p-valor.</p>
+<p>En una segunda lectura, compara el recuento binomial con la media del caso de la statdrolona. Fíjate en qué cambia entre una y dos colas y en cómo el intervalo de confianza complementa la decisión.</p>
+</div>
 <div id="introducción-2" class="section level2" number="9.1">
 <h2>
 <span class="header-section-number">9.1</span> Introducción<a class="anchor" aria-label="anchor" href="#introducci%C3%B3n-2"><i class="fas fa-link"></i></a>
@@ -126,7 +130,7 @@
 <span class="header-section-number">9.1.4</span> Caso 1: Modelo de probabilidad<a class="anchor" aria-label="anchor" href="#caso-1-modelo-de-probabilidad"><i class="fas fa-link"></i></a>
 </h3>
 <p>El Dr. da Souza Faria ha contado en 10 nidos el número de hembras (complementariamente, el de machos). La variable es, por tanto, discreta y su soporte es el conjunto <span class="math inline">\(\{0,1,2,3,4,5,6,7,8,9,10\}\)</span>.</p>
-<p>Si asumimos que el posible nacimiento de hembras es independiente entre nidos, y definimos:</p>
+<p>Supongamos que los resultados de los nidos son independientes y que la probabilidad <span class="math inline">\(p\)</span> de observar una hembra es la misma en todos ellos. Si definimos:</p>
 <p><span class="math display">\[
 X=\text { número de hembras en un total de } 10 \text { nidos. }
 \]</span></p>
@@ -134,38 +138,37 @@ X=\text { número de hembras en un total de } 10 \text { nidos. }
 <p><span class="math display">\[
 f(k)=p(X=k)=\binom{10}{k} p^{k}(1-p)^{10-k}
 \]</span></p>
-<p>el único parámetro desconocido es la proporción <span class="math inline">\(\boldsymbol{p}\)</span> de hembras. Las hipótesis estadísticas se referirán solo a <span class="math inline">\(p\)</span>.</p>
+<p>El único parámetro desconocido es la proporción <span class="math inline">\(p\)</span> de hembras. Las hipótesis estadísticas se referirán solo a <span class="math inline">\(p\)</span>.</p>
 </div>
 <div id="caso-2-presentación" class="section level3" number="9.1.5">
 <h3>
 <span class="header-section-number">9.1.5</span> Caso 2: Presentación<a class="anchor" aria-label="anchor" href="#caso-2-presentaci%C3%B3n"><i class="fas fa-link"></i></a>
 </h3>
-<p>En el mundo del deporte profesional se controlan con mucha precisión algunos metabolitos que aparecen en bajas concentraciones en condiciones normales. Este es el caso de la statdrolona<a href="#fn2" class="footnote-ref" id="fnref2"><sup>2</sup></a>, que en individuos normales presenta una concentración media de 7.0 nanogramos por ml de orina. Este valor se ha establecido mediante una muestra muy grande de deportistas después de años de análisis antes, durante y después de competiciones. Asimismo, se ha descrito que la desviación estándar es de <span class="math inline">\(\mathbf{2 . 4 ~ n g} / \mathbf{m l}\)</span>. Estos dos valores poblacionales sirven como justificación médica a las autoridades deportivas para declarar cuándo la tasa de statdrolona se asocia a un presunto dopaje.</p>
+<p>En el mundo del deporte profesional se controlan con mucha precisión algunos metabolitos que aparecen en bajas concentraciones en condiciones normales. Este es el caso de la statdrolona<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a>, que en individuos normales presenta una concentración media de 7.0 nanogramos por ml de orina. Este valor se ha establecido mediante una muestra muy grande de deportistas después de años de análisis antes, durante y después de competiciones. Asimismo, se ha descrito que la desviación estándar es de <span class="math inline">\(\mathbf{2 . 4 ~ n g} / \mathbf{m l}\)</span>. Estos dos valores poblacionales sirven como justificación médica a las autoridades deportivas para declarar cuándo la concentración de statdrolona se asocia a un presunto dopaje.</p>
 <p>No obstante, un estudio reciente encargado por la asociación de deportistas ADG a un prestigioso departamento universitario de fisiología sostiene que, cuando se mide la concentración de statdrolona en individuos no dopados con cierto tipo de alimentos sobreabundantes en su dieta (queso parmesano, por ejemplo), el valor de la media poblacional es del orden de <span class="math inline">\(\mathbf{1 . 5}\)</span> unidades mayor. En cambio, la desviación estándar poblacional se mantiene en el valor <span class="math inline">\(2,4 \mathrm{ng} / \mathrm{ml}\)</span>, es decir, equivalente a la normal. Si esta hipótesis fuera cierta, permitiría explicar algunos de los falsos positivos detectados en los últimos tiempos. Como prueba experimental aportan una serie de datos sobre 16 deportistas que se detallarán más adelante.</p>
 </div>
 <div id="caso-2-modelo-de-probabilidad" class="section level3" number="9.1.6">
 <h3>
 <span class="header-section-number">9.1.6</span> Caso 2: Modelo de probabilidad<a class="anchor" aria-label="anchor" href="#caso-2-modelo-de-probabilidad"><i class="fas fa-link"></i></a>
 </h3>
-<p>El análisis de la concentración de statdrolona se mide en términos de nanogramos por <span class="math inline">\(\mathrm{mil} \cdot\)</span> litro, por lo tanto, parece razonable considerarla como una variable continua. El conjunto de resultados posibles será un subconjunto de los reales.</p>
-<p>Como muchas otras variables antropométricas, la concentración se puede asociar a la distribución Normal. Se puede justificar la adopción de este modelo de acuerdo con el teorema central del límite.</p>
+<p>La concentración de statdrolona se mide en nanogramos por mililitro y se modela como una variable continua. Para desarrollar el ejemplo, suponemos que su distribución es normal.</p>
 <p>Según las autoridades deportivas, los valores en un deportista no dopado deben corresponder a una media de <span class="math inline">\(7.0 \mathrm{ng} / \mathrm{ml}\)</span>, mientras que para ADG la media puede ser mayor en algunas circunstancias. En cualquier caso, la variable:</p>
 <p><span class="math display">\[
 X=\text { concentración de statdrolona en un deportista. }
 \]</span></p>
-<p>se aceptará que tiene distribución Normal. Así, la discusión se centrará solo en el parámetro <span class="math inline">\(\mu\)</span> desconocido, mientras que la desviación estándar se tomará, para simplificar la explicación, como <span class="math inline">\(\sigma=2.4\)</span> (conocida), aunque se sabe que es más realista seleccionarla como desconocida (véase más adelante en el curso, o los temas anteriores de intérvalos de confianza y distribuciones en el muestreo).</p>
+<p>se aceptará que tiene distribución Normal. Así, la discusión se centrará solo en el parámetro <span class="math inline">\(\mu\)</span> desconocido, mientras que la desviación estándar se tomará, para simplificar la explicación, como <span class="math inline">\(\sigma=2.4\)</span> (conocida), aunque se sabe que es más realista seleccionarla como desconocida (véase más adelante en el curso, o los temas anteriores de intervalos de confianza y distribuciones en el muestreo).</p>
 <p>La fórmula de la densidad Normal:</p>
 <p><span class="math display">\[
 f_{X}(x)=\frac{1}{2.4 \sqrt{2 \pi}} \exp \left(-\frac{(x-\mu)^{2}}{2 \times 2.4^{2}}\right)
 \]</span></p>
 <p>indica para este caso que el único parámetro desconocido es la media de la población <span class="math inline">\(\boldsymbol{\mu}\)</span>, a la que se referirán las hipótesis estadísticas.</p>
-<p>Ahora bien, también resulta importante describir la densidad de la media de los dieciséis deportistas, ya que jugará un papel importante en la construcción del test. Si aceptamos la distribución <span class="math inline">\(\mathrm{N}(\mu, 2.4)\)</span> para un deportista, y <em>consideramos que el muestreo es aleatorio simple</em>, entonces:</p>
+<p>Si aceptamos el modelo <span class="math inline">\(N(\mu,2.4^2)\)</span> para la concentración de un deportista y suponemos que los 16 valores forman una muestra aleatoria simple, la media muestral tiene una distribución normal exacta.</p>
 <p><span class="math display">\[
 \bar{X}_{16}=\text { media concentración statdrolona en } 16 \text { deportistas }
 \]</span></p>
 <p>que tendrá una densidad de la forma:</p>
 <p><span class="math display">\[
-\bar{X}_{16} \approx N(\mu, 2.4 / \sqrt{16})
+\bar{X}_{16} \sim N(\mu, 2.4^2/16)
 \]</span></p>
 <p>Simplificando 2.4 por la raíz cuadrada de 16 resulta 0.6 , así pues:</p>
 <p><span class="math display">\[
@@ -173,7 +176,7 @@ f_{\bar{X}_{16}}(x)=\frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-\mu)^{2}}{2 
 \]</span></p>
 <p>Una expresión más general para todo <span class="math inline">\(n\)</span> sería:</p>
 <p><span class="math display">\[
-\bar{X}_{n} \approx N(\mu, 2.4 / \sqrt{n})
+\bar{X}_{n} \sim N(\mu, 2.4^2/n)
 \]</span></p>
 <p>La densidad para todo <span class="math inline">\(n\)</span> es:</p>
 <p><span class="math display">\[
@@ -190,20 +193,16 @@ f_{\bar{X}_{n}}(x)=\frac{\sqrt{n}}{\sigma \sqrt{2 \pi}} \exp \left(-\frac{n \tim
 <span class="header-section-number">9.2</span> Las hipótesis del contraste de hipótesis<a class="anchor" aria-label="anchor" href="#las-hip%C3%B3tesis-del-contraste-de-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
 </h2>
 <p>La teoría del contraste de hipótesis es una de las partes más discutidas de la estadística, por motivos que esperamos iran quedando claros a medida que se avanza en este tema y los siguientes.</p>
-<p>De hecho esta teoría ya nació entre la polémica porque, prácticamente desee sus comienzos hubieron dos escuelas de pensamiento enfrentadas. La escuela de Ronald A. Fisher, genético y estadístic británico y la de los matemáticos Polacos y Americanos Neymann y Pearson.</p>
-<p>Con el fin de evitar que la polémica confunda el aprendizaje, al menos en esta fae inicial, lo que se presenta a continuación se basa principalmente en las ideas de Neymann y Pearson que, con la finalidad de encontrar el mejor contraste posible para un problema dado, plantearon los contrastes de hipótesis estadísticos como una <em>decisión entre dos hipótesis</em>: la <strong>hipótesis nula</strong> y la <strong>hipótesis alternativa</strong>.</p>
-<ul>
-<li><p>La <em>hipótesis nula</em> consiste, en general, en una afirmación sobre (alguna característica de) la población de origen de la muestra. Usualmente representa algún tipo de simplificación (por ejemplo: el tratamiento administrado NO tiene efecto por lo que no hay diferencia entre antes y después de recibirlo. La hipótesis nula se designa con el símbolo <span class="math inline">\(\mathbf{H}_{\mathbf{0}}\)</span>.</p></li>
-<li><p>La <em>hipótesis alternativa</em> es igualmente una afirmación sobre la población de origen, y, amenudo, aunque no siempre, consiste simplemente en negar la afirmación de <span class="math inline">\(\mathrm{H}_{0}\)</span>. La hipótesis alternativa se designa con el símbolo <span class="math inline">\(\mathbf{H}_{1}\)</span>.</p></li>
-</ul>
+<p>Desde sus comienzos, dos enfoques marcaron el desarrollo del contraste de hipótesis: el de Ronald A. Fisher y el de Jerzy Neyman y Egon Pearson.</p>
+<p>Aquí partimos de las ideas de Neyman y Pearson. El contraste parte de dos afirmaciones sobre la población: la <strong>hipótesis nula</strong> <span class="math inline">\(H_0\)</span> y la <strong>hipótesis alternativa</strong> <span class="math inline">\(H_1\)</span>. Si <span class="math inline">\(\theta\in\Theta\)</span> es el parámetro del modelo, escribimos <span class="math inline">\(H_0:\theta\in\Theta_0\)</span> y <span class="math inline">\(H_1:\theta\in\Theta_1\)</span>, con <span class="math inline">\(\Theta_0\cap\Theta_1=\varnothing\)</span>. Algunos problemas solo consideran un subconjunto de <span class="math inline">\(\Theta\)</span> al formular las hipótesis.</p>
 <p>En el estudio del contraste de hipótesis se suele partir del caso, que de tan sencillo resulta poco realista, en el cual las dos hipótesis hacen referencia a un único valor del parámetro. En esta situación general, las hipótesis se refieren a un parámetro <span class="math inline">\(\theta\)</span> (theta). La formulación es:</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp; \mathrm{H}_{0}: \theta=\theta_{0} \\
 &amp; \mathrm{H}_{1}: \theta=\theta_{1}
 \end{aligned}
-\]</span> De hecho, sería mucho más realista plantear que la alternativa a un valor <span class="math inline">\(\theta_0\)</span> sea que el parámetro toma valores superiores (<span class="math inline">\(\mathrm{H}_{1}: \theta \geq \theta_{0}\)</span>), inferiores (<span class="math inline">\(\mathrm{H}_{1}: \theta \leq \theta_{0}\)</span>) o distintos (<span class="math inline">\(\mathrm{H}_{1}: \theta \neq \theta_{0}\)</span>)a <span class="math inline">\(\theta_0\)</span>. En la práctica este será el planteamiento de los tests que se presentará más adelante.</p>
-<p>En la teoría del contraste de hipótesis este tipo de planteamiento se conoce como contraste de hipótesis <em>simple contra simple</em>. Así pues, una hipótesis simple postula que el parámetro <span class="math inline">\(\theta\)</span> solo puede tomar un valor, o, más técnicamente, que el conjunto de parámetros de una hipótesis simple consiste en un solo punto.</p>
+\]</span></p>
+<p>Una hipótesis es <em>simple</em> si especifica una única distribución para los datos. En el caso anterior, con <span class="math inline">\(\theta_0\ne\theta_1\)</span> y sin otros parámetros libres, ambas hipótesis son simples. Si permite varias distribuciones, la hipótesis es <em>compuesta</em>. Por ejemplo, con <span class="math inline">\(H_0:\theta=\theta_0\)</span>, las alternativas <span class="math inline">\(\theta&gt;\theta_0\)</span>, <span class="math inline">\(\theta&lt;\theta_0\)</span> y <span class="math inline">\(\theta\ne\theta_0\)</span> suelen ser compuestas.</p>
 <div id="caso-1-hipótesis-para-dirimir-la-controversia-sobre-el-número-de-hembras" class="section level3" number="9.2.1">
 <h3>
 <span class="header-section-number">9.2.1</span> Caso 1: Hipótesis para dirimir la controversia sobre el número de hembras<a class="anchor" aria-label="anchor" href="#caso-1-hip%C3%B3tesis-para-dirimir-la-controversia-sobre-el-n%C3%BAmero-de-hembras"><i class="fas fa-link"></i></a>
@@ -260,9 +259,9 @@ f_{\bar{X}_{n}}(x)=\frac{\sqrt{n}}{\sigma \sqrt{2 \pi}} \exp \left(-\frac{n \tim
 </table></div>
 <p>En resumen, ha observado que en <span class="math inline">\(\mathbf{6}\)</span> de los nidos hay una hembra.</p>
 </div>
-<div id="caso-2-hipótesis-a-contrastar-en-el-problema-de-la-tasa-de-statdrolona" class="section level3" number="9.2.2">
+<div id="caso-2-hipótesis-a-contrastar-en-el-problema-de-la-concentración-de-statdrolona" class="section level3" number="9.2.2">
 <h3>
-<span class="header-section-number">9.2.2</span> Caso 2: Hipótesis a contrastar en el problema de la tasa de statdrolona<a class="anchor" aria-label="anchor" href="#caso-2-hip%C3%B3tesis-a-contrastar-en-el-problema-de-la-tasa-de-statdrolona"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.2.2</span> Caso 2: Hipótesis a contrastar en el problema de la concentración de statdrolona<a class="anchor" aria-label="anchor" href="#caso-2-hip%C3%B3tesis-a-contrastar-en-el-problema-de-la-concentraci%C3%B3n-de-statdrolona"><i class="fas fa-link"></i></a>
 </h3>
 <p>Las autoridades deportivas postulan una media de <span class="math inline">\(7.0 \mathrm{ng} / \mathrm{ml}\)</span>, mientras que ADG indica una media de <span class="math inline">\(8.5 \mathrm{ng} / \mathrm{ml}\)</span> para los individuos sometidos a este tipo de dieta. Por tanto, en síntesis el contraste consistirá en:</p>
 <p><span class="math display">\[
@@ -339,10 +338,8 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 <span class="header-section-number">9.3</span> Compatibilidad de resultados e hipótesis<a class="anchor" aria-label="anchor" href="#compatibilidad-de-resultados-e-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
 </h2>
 <p>Volviendo a la cuestión fundamental de la verificación de hipótesis, un resultado incompatible con una hipótesis es aquel que no puede haberse producido de ninguna manera si dicha hipótesis es cierta.</p>
-<p>En este sentido, incompatible es sinónimo de imposible. En términos de probabilidad, un resultado incompatible es aquel que tiene probabilidad cero de producirse si la hipótesis es cierta. La lógica elemental indica que si se obtiene un resultado incompatible con una hipótesis, esta última es forzosamente falsa.</p>
-<p>Ahora bien, cuando se toma un modelo aleatorio para explicar el fenómeno observado, el carácter probabilístico del modelo habitualmente evita que se descarte cualquier hipótesis por haber obtenido datos incompatibles con ella.</p>
-<p>Al contrario, todos los resultados serán estrictamente compatibles con las dos hipótesis, o dicho de otro modo, cualquier conjunto de datos que se obtenga en el estudio se puede llegar a observar tanto bajo <span class="math inline">\(\mathrm{H}_{0}\)</span> como bajo <span class="math inline">\(\mathrm{H}_{1}\)</span>. Esto rompe el esquema excesivamente simple expuesto antes en la verificación ideal de hipótesis.</p>
-<p>En definitiva, si se modela la realidad como un fenómeno aleatorio, se debe abandonar la idea de la toma de decisiones basada solo en una inspección de resultados que descarte sin error en la toma de decisión una de las dos hipótesis.</p>
+<p>El soporte de cada modelo indica qué resultados pueden observarse. En una distribución continua, cada valor aislado tiene probabilidad cero, incluso si pertenece al soporte.</p>
+<p>En los modelos que usamos en los dos casos, <span class="math inline">\(H_0\)</span> y <span class="math inline">\(H_1\)</span> tienen el mismo soporte. Un resultado puede ser posible bajo ambas hipótesis y, sin embargo, pertenecer a una región que es muy poco probable bajo <span class="math inline">\(H_0\)</span>.</p>
 <div id="caso-1-compatibilidad-de-resultados-e-hipótesis" class="section level3" number="9.3.1">
 <h3>
 <span class="header-section-number">9.3.1</span> Caso 1: Compatibilidad de resultados e hipótesis<a class="anchor" aria-label="anchor" href="#caso-1-compatibilidad-de-resultados-e-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
@@ -351,53 +348,53 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 <p>Como ya hemos visto, <span class="math inline">\(X\)</span> (n.º de hembras en 10 nidos) es una <span class="math inline">\(\operatorname{Binomial}(10,0.5)\)</span>. En la tabla siguiente se detallan los resultados que podían haber sucedido bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>, junto con la probabilidad de obtenerlos según la fórmula de la densidad binomial:</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="right">X</th>
-<th align="right">Prob</th>
+<th align="center">Recuento</th>
+<th align="center">Probabilidad</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right">0</td>
-<td align="right">0.0010</td>
+<td align="center">0</td>
+<td align="center">0.0010</td>
 </tr>
 <tr class="even">
-<td align="right">1</td>
-<td align="right">0.0098</td>
+<td align="center">1</td>
+<td align="center">0.0098</td>
 </tr>
 <tr class="odd">
-<td align="right">2</td>
-<td align="right">0.0439</td>
+<td align="center">2</td>
+<td align="center">0.0439</td>
 </tr>
 <tr class="even">
-<td align="right">3</td>
-<td align="right">0.1172</td>
+<td align="center">3</td>
+<td align="center">0.1172</td>
 </tr>
 <tr class="odd">
-<td align="right">4</td>
-<td align="right">0.2051</td>
+<td align="center">4</td>
+<td align="center">0.2051</td>
 </tr>
 <tr class="even">
-<td align="right">5</td>
-<td align="right">0.2461</td>
+<td align="center">5</td>
+<td align="center">0.2461</td>
 </tr>
 <tr class="odd">
-<td align="right">6</td>
-<td align="right">0.2051</td>
+<td align="center">6</td>
+<td align="center">0.2051</td>
 </tr>
 <tr class="even">
-<td align="right">7</td>
-<td align="right">0.1172</td>
+<td align="center">7</td>
+<td align="center">0.1172</td>
 </tr>
 <tr class="odd">
-<td align="right">8</td>
-<td align="right">0.0439</td>
+<td align="center">8</td>
+<td align="center">0.0439</td>
 </tr>
 <tr class="even">
-<td align="right">9</td>
-<td align="right">0.0098</td>
+<td align="center">9</td>
+<td align="center">0.0098</td>
 </tr>
 <tr class="odd">
-<td align="right">10</td>
-<td align="right">0.0010</td>
+<td align="center">10</td>
+<td align="center">0.0010</td>
 </tr>
 </tbody>
 </table></div>
@@ -405,79 +402,79 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 <p>En la tabla siguiente se detallan los resultados que podrían haberse observado bajo <span class="math inline">\(\mathrm{H}_{1}\)</span>, junto con la probabilidad de obtenerlos según la fórmula de la densidad binomial:</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="right">X</th>
-<th align="right">Prob</th>
+<th align="center">Recuento</th>
+<th align="center">Probabilidad</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="right">0</td>
-<td align="right">0.0001049</td>
+<td align="center">0</td>
+<td align="center">0.0001</td>
 </tr>
 <tr class="even">
-<td align="right">1</td>
-<td align="right">0.0015729</td>
+<td align="center">1</td>
+<td align="center">0.0016</td>
 </tr>
 <tr class="odd">
-<td align="right">2</td>
-<td align="right">0.0106168</td>
+<td align="center">2</td>
+<td align="center">0.0106</td>
 </tr>
 <tr class="even">
-<td align="right">3</td>
-<td align="right">0.0424673</td>
+<td align="center">3</td>
+<td align="center">0.0425</td>
 </tr>
 <tr class="odd">
-<td align="right">4</td>
-<td align="right">0.1114767</td>
+<td align="center">4</td>
+<td align="center">0.1115</td>
 </tr>
 <tr class="even">
-<td align="right">5</td>
-<td align="right">0.2006581</td>
+<td align="center">5</td>
+<td align="center">0.2007</td>
 </tr>
 <tr class="odd">
-<td align="right">6</td>
-<td align="right">0.2508227</td>
+<td align="center">6</td>
+<td align="center">0.2508</td>
 </tr>
 <tr class="even">
-<td align="right">7</td>
-<td align="right">0.2149908</td>
+<td align="center">7</td>
+<td align="center">0.2150</td>
 </tr>
 <tr class="odd">
-<td align="right">8</td>
-<td align="right">0.1209324</td>
+<td align="center">8</td>
+<td align="center">0.1209</td>
 </tr>
 <tr class="even">
-<td align="right">9</td>
-<td align="right">0.0403108</td>
+<td align="center">9</td>
+<td align="center">0.0403</td>
 </tr>
 <tr class="odd">
-<td align="right">10</td>
-<td align="right">0.0060466</td>
+<td align="center">10</td>
+<td align="center">0.0060</td>
 </tr>
 </tbody>
 </table></div>
-<!-- ![](https://cdn.mathpix.com/cropped/2024_12_15_dc401fd40c75e9888fdeg-09.jpg?height=507&width=838&top_left_y=386&top_left_x=615) --><p>Un sencillo código R puede calcular las probabilidades tienen los once resultados bajo otras hipótesis que se podrían formular sobre el verdadero valor de la probabilidad <span class="math inline">\(p\)</span> de la población.</p>
-<div class="sourceCode" id="cb114"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">prob_p</span> <span class="op">&lt;-</span> <span class="va">p</span> <span class="co"># p algun valor entre 0 y 1</span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">dbinom</a></span><span class="op">(</span>x<span class="op">=</span><span class="fl">0</span><span class="op">:</span><span class="fl">10</span>, size<span class="op">=</span><span class="fl">10</span>, prob<span class="op">=</span><span class="va">prob_p</span><span class="op">)</span></span></code></pre></div>
+<!-- ![](https://cdn.mathpix.com/cropped/2024_12_15_dc401fd40c75e9888fdeg-09.jpg?height=507&width=838&top_left_y=386&top_left_x=615) --><p>Con R puedes calcular estas probabilidades para otro valor del parámetro. Aquí probamos con <span class="math inline">\(p=0.7\)</span>.</p>
+<div class="sourceCode" id="cb118"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/stats/Binomial.html">dbinom</a></span><span class="op">(</span><span class="fl">0</span><span class="op">:</span><span class="fl">10</span>, size <span class="op">=</span> <span class="fl">10</span>, prob <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span></code></pre></div>
+<pre><code>##  [1] 0.0000059049 0.0001377810 0.0014467005 0.0090016920 0.0367569090
+##  [6] 0.1029193452 0.2001209490 0.2668279320 0.2334744405 0.1210608210
+## [11] 0.0282475249</code></pre>
 <p>Podemos entender estas diferentes ” <span class="math inline">\(p\)</span> ” como hipótesis distintas que se podrían haber establecido como alternativa a <span class="math inline">\(\mathrm{H}_{0}\)</span>. Excepto en los casos triviales <span class="math inline">\(p=0\)</span> o <span class="math inline">\(p=1\)</span>, no hay ningún resultado que no pueda presentarse, aunque sea con probabilidades muy pequeñas.</p>
 </div>
 <div id="caso-2-compatibilidad-de-resultados-e-hipótesis" class="section level3" number="9.3.2">
 <h3>
 <span class="header-section-number">9.3.2</span> Caso 2: Compatibilidad de resultados e hipótesis<a class="anchor" aria-label="anchor" href="#caso-2-compatibilidad-de-resultados-e-hip%C3%B3tesis"><i class="fas fa-link"></i></a>
 </h3>
-<p>La asociación ADG ha obtenido una muestra con media <span class="math inline">\(8.54 \mathrm{ng} / \mathrm{ml}\)</span> de statdrolona para 16 deportistas. Ya hemos visto en el modelo de probabilidad qué densidad asociamos con la variable de cada deportista y con la media de todos ellos. Hay que recordar que una variable continua tiene probabilidad cero de obtener un resultado puntual y que las probabilidades en variables continuas se calculan sobre intervalos. Así pues, el valor 8.54 debe interpretarse como un intervalo <span class="math inline">\((8.54-\epsilon, 8.54+\epsilon)\)</span>, ya que las medidas de los deportistas individualmente corresponden en realidad a cierto intervalo de precisión experimental (por ejemplo, 0.3 <span class="math inline">\(\mathrm{ng} / \mathrm{ml}\)</span>). El valor 8.54 elegido como marca de un cierto intervalo no es en absoluto incompatible con la hipótesis nula. De hecho, es posible obtener cualquier media.</p>
-<p>En la parte izquierda de la tabla que se presenta a continuación se detallan las probabilidades de diferentes resultados que podían haber sucedido bajo <span class="math inline">\(H_0\)</span> expresadas en términos de la función de distribución. La media de los 11 resultados corresponde a una Normal (8.5, 0.6).</p>
-<p>En la parte derecha de la tabla se detallan las probabilidades para intervalos de anchura <span class="math inline">\(0.3 ml\)</span> más cercanos a la media bajo <span class="math inline">\(H_0\)</span>.</p>
+<p>La asociación ADG ha obtenido una media muestral de <span class="math inline">\(8.54\)</span> ng/ml. Bajo <span class="math inline">\(H_0\)</span>, <span class="math inline">\(\bar X_{16}\)</span> sigue una <span class="math inline">\(N(7,0.6^2)\)</span>. En una distribución continua calculamos probabilidades de intervalos o colas. La tabla muestra valores de la función de distribución a la izquierda y probabilidades de intervalos a la derecha. Salvo el primer intervalo, que empieza en <span class="math inline">\(-\infty\)</span>, tienen una anchura de 0.3 ng/ml.</p>
 <!-- ```{r echo=FALSE, out.width="90%", fig.align='center'} -->
 <!-- knitr::include_graphics("images/cap9-comparaProbs.png") -->
 <!-- ``` -->
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center"><span class="math inline">\(X\)</span></th>
-<th align="center"><span class="math inline">\(P(X\leq x)\)</span></th>
-<th align="center"><span class="math inline">\(X-\epsilon\)</span></th>
-<th align="center"><span class="math inline">\(X+\epsilon\)</span></th>
-<th align="center"><span class="math inline">\(P(X)\)</span></th>
+<th align="center"><span class="math inline">\(b\)</span></th>
+<th align="center"><span class="math inline">\(P(\bar X_{16}\le b)\)</span></th>
+<th align="center"><span class="math inline">\(a\)</span></th>
+<th align="center"><span class="math inline">\(b\)</span></th>
+<th align="center"><span class="math inline">\(P(a&lt;\bar X_{16}\le b)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -559,15 +556,14 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 </tr>
 </tbody>
 </table></div>
-<p>En el caso de <span class="math inline">\(\mathrm{H}_{1}\)</span> tampoco es incompatible ninguna media, y por tanto en particular no lo es el valor 8.54. Ahora la densidad de la media de los 16 valores es una variable aleatoria Normal <span class="math inline">\(\mathrm{N}(8.5,0.6)\)</span>.</p>
-<p>En la parte izquierda de la tabla se detallan las probabilidades de diferentes resultados que podrían haber sucedido bajo <span class="math inline">\(\mathrm{H}_{1}\)</span> expresadas en términos de la función de distribución. En la parte de la derecha se muestran las probabilidades para intervalos de anchura <span class="math inline">\(0.3 ml\)</span></p>
+<p>Bajo <span class="math inline">\(H_1\)</span> la media muestral sigue una <span class="math inline">\(N(8.5,0.6^2)\)</span>. Usamos los mismos intervalos para comparar las probabilidades.</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center"><span class="math inline">\(X\)</span></th>
-<th align="center"><span class="math inline">\(P(X\leq x)\)</span></th>
-<th align="center"><span class="math inline">\(X-\epsilon\)</span></th>
-<th align="center"><span class="math inline">\(X+\epsilon\)</span></th>
-<th align="center"><span class="math inline">\(P(X)\)</span></th>
+<th align="center"><span class="math inline">\(b\)</span></th>
+<th align="center"><span class="math inline">\(P(\bar X_{16}\le b)\)</span></th>
+<th align="center"><span class="math inline">\(a\)</span></th>
+<th align="center"><span class="math inline">\(b\)</span></th>
+<th align="center"><span class="math inline">\(P(a&lt;\bar X_{16}\le b)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -656,24 +652,23 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 <h2>
 <span class="header-section-number">9.4</span> No todo es igualmente probable…<a class="anchor" aria-label="anchor" href="#no-todo-es-igualmente-probable"><i class="fas fa-link"></i></a>
 </h2>
-<p>La segunda consideración fundamental en un contraste de hipótesis estadístico es que no todos los resultados son igualmente probables bajo <span class="math inline">\(\mathrm{H}_{0} \circ \mathrm{H}_{1}\)</span>. Este es el principal argumento para establecer un criterio de decisión -una regla- que permita decidir en la práctica si es aceptable <span class="math inline">\(\mathrm{H}_{0}\)</span> o bien <span class="math inline">\(\mathrm{H}_{1}\)</span>.</p>
+<p>La regla de decisión se apoya en una idea: ciertos resultados son mucho menos probables que otros bajo la hipótesis nula.</p>
 <p>La idea provisional que debe guiar al lector en este momento, cuando inspecciona los casos prácticos, es que <em>los resultados (muy) improbables bajo cierta hipótesis sugieren que ésta seguramente no es válida</em>. Así pues, en el contraste estadístico de hipótesis no hay resultados imposibles, solo improbables, y por lo tanto en las decisiones se introduce forzosamente una probabilidad de error.</p>
-<div id="caso-1-una-región-con-número-de-hembras-con-baja-probabilidad-bajo-mathrmh_0" class="section level3" number="9.4.1">
+<div id="u9-cola-binomial" class="section level3" number="9.4.1">
 <h3>
-<span class="header-section-number">9.4.1</span> Caso 1: Una región con número de hembras con baja probabilidad bajo <span class="math inline">\(\mathrm{H}_{0}\)</span><a class="anchor" aria-label="anchor" href="#caso-1-una-regi%C3%B3n-con-n%C3%BAmero-de-hembras-con-baja-probabilidad-bajo-mathrmh_0"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.4.1</span> Caso 1: Una región con número de hembras con baja probabilidad bajo <span class="math inline">\(H_0\)</span><a class="anchor" aria-label="anchor" href="#u9-cola-binomial"><i class="fas fa-link"></i></a>
 </h3>
 <p>Hemos visto antes las probabilidades de obtener cada uno de los resultados posibles para <span class="math inline">\(X\)</span>: <span class="math inline">\(0,1, \ldots\)</span>, hasta 10 hembras. El sentido común indica que si se obtienen valores de X cercanos a 0 o a 10, la hipótesis <span class="math inline">\(p=0.5\)</span> resulta poco verosímil.</p>
 <p>Es importante entender que el verdadero valor de <span class="math inline">\(p\)</span> (el valor en la población) no es, ni será nunca, conocido en la práctica, solo formulamos hipótesis sobre este valor.</p>
-<p>Veamos cuál es la probabilidad de obtener valores mayores que 8 hembras. Para abreviar, designamos la región de valores mayores o iguales a 8 con el símbolo <span class="math inline">\(\mathrm{W}_{\alpha}=\{8,9,10\}\)</span>.</p>
+<p>Veamos la probabilidad de obtener al menos 8 hembras. Para abreviar, designamos la región correspondiente por <span class="math inline">\(C=\{8,9,10\}\)</span>.</p>
 <!-- ```{r echo=FALSE, out.width="90%", fig.align='center'} -->
 <!-- knitr::include_graphics("images/cap9-ProbsH0.png") -->
 <!-- ``` -->
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center">Valor de <span class="math inline">\(X\)</span>
+<th align="center">Valor <span class="math inline">\(t\)</span>
 </th>
-<th align="center">Prob. <span class="math inline">\(X&gt;=X\)</span>
-</th>
+<th align="center"><span class="math inline">\(P_{0.5}(T\ge t)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -723,21 +718,20 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 </tbody>
 </table></div>
 </div>
-<div id="caso-2-medias-de-las-tasas-de-statdrolona-improbables-si-se-cumple-mathrmh_0" class="section level3" number="9.4.2">
+<div id="u9-cola-normal" class="section level3" number="9.4.2">
 <h3>
-<span class="header-section-number">9.4.2</span> Caso 2: Medias de las tasas de statdrolona improbables si se cumple <span class="math inline">\(\mathrm{H}_{0}\)</span><a class="anchor" aria-label="anchor" href="#caso-2-medias-de-las-tasas-de-statdrolona-improbables-si-se-cumple-mathrmh_0"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.4.2</span> Caso 2: Medias improbables bajo <span class="math inline">\(H_0\)</span><a class="anchor" aria-label="anchor" href="#u9-cola-normal"><i class="fas fa-link"></i></a>
 </h3>
 <p>De la misma manera que se ha razonado para el caso 1, en esta ocasión con las dos hipótesis ( <span class="math inline">\(\mu=7\)</span> contra <span class="math inline">\(\mu=8.5\)</span> ) que tenemos en el caso de la detección de la statdrolona, el sentido común indica que si obtenemos una media de statdrolona en los 16 atletas alejada del valor de referencia 7, hará inverosímil la hipótesis nula.</p>
-<p>En la tabla siguiente se muestran las probabilidades de obtener valores mayores que 7 <span class="math inline">\(\mathrm{ng} / \mathrm{ml}\)</span>. Observemos particularmente la región de valores mayores que 7.9869, que se representará con el símbolo <span class="math inline">\(\mathrm{W}_{\alpha}\)</span>. Expresada como intervalo, <span class="math inline">\(\mathrm{W}_{\alpha}=[7.9869, \infty)\)</span>.</p>
+<p>En la tabla siguiente se muestran las probabilidades de obtener valores mayores que 7 <span class="math inline">\(\mathrm{ng} / \mathrm{ml}\)</span>. Observemos particularmente la región de valores mayores que 7.9869, que se representará con el símbolo <span class="math inline">\(C\)</span>. Expresada como intervalo, <span class="math inline">\(C=[7.9869, \infty)\)</span>.</p>
 <!-- ```{r echo=FALSE, out.width="90%", fig.align='center'} -->
 <!-- knitr::include_graphics("images/cap9-ProbsH1.png") -->
 <!-- ``` -->
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center">Miljana <span class="math inline">\((x)\)</span>
+<th align="center">Media <span class="math inline">\(t\)</span>
 </th>
-<th align="center">Prob. <span class="math inline">\(X=x\)</span>
-</th>
+<th align="center"><span class="math inline">\(P_7(\bar X_{16}\ge t)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -792,59 +786,48 @@ Los datos del estudio que ha obtenido la asociación ADG, y que según ellos res
 <h2>
 <span class="header-section-number">9.5</span> El papel privilegiado de la hipótesis nula: criterio de decisión<a class="anchor" aria-label="anchor" href="#el-papel-privilegiado-de-la-hip%C3%B3tesis-nula-criterio-de-decisi%C3%B3n"><i class="fas fa-link"></i></a>
 </h2>
-<p>Un contraste estadístico de hipótesis consta forzosamente de un criterio de decisión. En resumen, consiste en una regla operativa que divide en dos partes disjuntas el espacio muestral. Estas partes se llaman región crítica y región de aceptación respectivamente. En cualquier test estadístico, si la muestra obtenida pertenece a la región crítica, se debe aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span>. En caso contrario, si pertenece a la región de aceptación, se aceptará <span class="math inline">\(\mathrm{H}_{0}\)</span>.</p>
-<p>Un primer principio básico consiste en priorizar en el criterio de decisión a <span class="math inline">\(\mathrm{H}_{0}\)</span>, en el siguiente sentido: se construye el criterio fijando a priori la probabilidad de error asociada con el hecho de rechazar -erróneamente- <span class="math inline">\(\mathrm{H}_{0}\)</span>. A fin de que el criterio de decisión sea razonable debe resultar improbable obtener una muestra que pertenezca a la región crítica cuando sea cierta <span class="math inline">\(\mathrm{H}_{0}\)</span>. En el ejemplo siguiente se propondrá una regla de decisión provisional.</p>
-<div id="caso-1-n.º-de-nidos-propuestos-ad-hoc-como-inicio-de-región-crítica.-regla-de-decisión-resultante" class="section level3" number="9.5.1">
+<p>Un contraste establece una regla de decisión. Si escribimos <span class="math inline">\(X=(X_1,\ldots,X_n)\)</span> para la muestra aleatoria y <span class="math inline">\(x\)</span> para la muestra observada, la regla rechaza <span class="math inline">\(H_0\)</span> cuando <span class="math inline">\(x\)</span> pertenece a la región crítica <span class="math inline">\(\mathcal R\)</span>. Su complemento es la región de no rechazo.</p>
+<p>Al diseñar el contraste elegimos de antemano un límite para la probabilidad de rechazar <span class="math inline">\(H_0\)</span> cuando es cierta. En el ejemplo siguiente elegimos primero una regla y calculamos después su probabilidad de error.</p>
+<div id="u9-regla-binomial" class="section level3" number="9.5.1">
 <h3>
-<span class="header-section-number">9.5.1</span> Caso 1: N.º de nidos propuestos ad hoc como inicio de región crítica. Regla de decisión resultante<a class="anchor" aria-label="anchor" href="#caso-1-n.%C2%BA-de-nidos-propuestos-ad-hoc-como-inicio-de-regi%C3%B3n-cr%C3%ADtica.-regla-de-decisi%C3%B3n-resultante"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.5.1</span> Caso 1: Regla de decisión basada en el recuento<a class="anchor" aria-label="anchor" href="#u9-regla-binomial"><i class="fas fa-link"></i></a>
 </h3>
 <p>Definiremos la región crítica de la siguiente forma:</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}=\{8,9,10\}
+C=\{8,9,10\}
 \]</span></p>
-<p>Por lo tanto, la región de aceptación será:</p>
+<p>Por lo tanto, la región de no rechazo será:</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}^{\mathrm{C}}=\{0,1,2,3,4,5,6,7\}
+C^{\mathrm c}=\{0,1,2,3,4,5,6,7\}
 \]</span></p>
 <p>El criterio de decisión será por tanto:</p>
 <ul>
-<li>si el número de hembras es mayor o igual que 8, se acepta <span class="math inline">\(\mathrm{H}_{1}\)</span> (la probabilidad de hembras es 0.6)<br>
-</li>
-<li>si el número de hembras es menor o igual que 7, se acepta <span class="math inline">\(\mathrm{H}_{0}\)</span> (la probabilidad de hembras es 0.5)</li>
+<li>Si el recuento observado es al menos 8, rechazamos <span class="math inline">\(H_0\)</span>.</li>
+<li>Si el recuento observado es como máximo 7, no rechazamos <span class="math inline">\(H_0\)</span>.</li>
 </ul>
 <p>Es importante entender en este momento que se propone ad hoc la región crítica. Más adelante se justificará por qué esta propuesta es razonable.</p>
-<p>Nota: en la muestra obtenida se han observado 6 hembras, por tanto da Souza debe aceptar <span class="math inline">\(\mathrm{H}_{0}\)</span>.</p>
+<p>En la muestra se han observado 6 hembras. Con esta regla, da Souza no rechaza <span class="math inline">\(H_0\)</span>.</p>
 </div>
 </div>
 <div id="hipótesis-nula-y-nivel-de-significación" class="section level2" number="9.6">
 <h2>
 <span class="header-section-number">9.6</span> Hipótesis nula y nivel de significación<a class="anchor" aria-label="anchor" href="#hip%C3%B3tesis-nula-y-nivel-de-significaci%C3%B3n"><i class="fas fa-link"></i></a>
 </h2>
-<p>Se ha indicado anteriormente que, en los contrastes estadísticos, la hipótesis nula juega un papel privilegiado, ya que la regla de decisión se ajusta de acuerdo con la probabilidad de equivocarse al rechazar <span class="math inline">\(H_{0}\)</span> cuando ésta es cierta.</p>
-<p>Esta probabilidad se designa de forma equivalente como:</p>
-<ul>
-<li>error de tipo I (o de primera especie)<br>
-</li>
-<li>nivel de significación del contraste</li>
-</ul>
-<p>y usualmente se simboliza con la letra griega alfa.<br>
-El nivel de significación se puede definir equivalentemente de las dos maneras siguientes:<br>
-- <span class="math inline">\(\alpha=\)</span> probabilidad de rechazo de <span class="math inline">\(\mathbf{H}_{\mathbf{0}}\)</span>, cuando <span class="math inline">\(\mathrm{H}_{0}\)</span> es cierta<br>
-- <span class="math inline">\(\alpha=\)</span> probabilidad de que la muestra pertenezca a la región crítica, cuando <span class="math inline">\(\mathbf{H}_{0}\)</span> es cierta.</p>
+<p>El <strong>error de tipo I</strong> consiste en rechazar <span class="math inline">\(H_0\)</span> cuando es cierta. Para un valor <span class="math inline">\(\theta\)</span> de la hipótesis nula, su probabilidad es <span class="math inline">\(P_\theta(X\in\mathcal R)\)</span>. El <strong>tamaño del contraste</strong> es la mayor probabilidad posible bajo la hipótesis nula, o su supremo si no se alcanza:</p>
+<p><span class="math display">\[
+\sup_{\theta\in\Theta_0} P_\theta(X\in\mathcal R).
+\]</span></p>
+<p>Un contraste es de <strong>nivel de significación</strong> <span class="math inline">\(\alpha\)</span> si su tamaño es como máximo <span class="math inline">\(\alpha\)</span>. Si <span class="math inline">\(H_0\)</span> es simple, calculamos el tamaño con la única distribución nula.</p>
 <div id="caso-1-nivel-de-significación" class="section level3" number="9.6.1">
 <h3>
 <span class="header-section-number">9.6.1</span> Caso 1: Nivel de significación<a class="anchor" aria-label="anchor" href="#caso-1-nivel-de-significaci%C3%B3n"><i class="fas fa-link"></i></a>
 </h3>
-<p>En el apartado 9.5.1 se ha indicado la tabla resultante de los cálculos de la cola derecha de la Binomial, cuando se verifica la hipótesis nula <span class="math inline">\((p=0.5)\)</span>. Como la definición de nivel de significación es:</p>
+<p>La <a href="pruebas-de-hip%C3%B3tesis.html#u9-cola-binomial">tabla de la cola binomial</a> permite calcular el tamaño de la <a href="pruebas-de-hip%C3%B3tesis.html#u9-regla-binomial">regla anterior</a>, que rechaza <span class="math inline">\(H_0\)</span> para <span class="math inline">\(T\ge 8\)</span>.
+Simbólicamente hemos calculado:</p>
 <p><span class="math display">\[
-\alpha=\text { prob. muestra pertenezca a la región crítica, cuando } \mathbf{H}_{0} \text { es cierta }
+P_{0.5}(T\ge8)=\sum_{i=8}^{10}P_{0.5}(T=i)=\sum_{i=8}^{10}\binom{10}{i}0.5^{10}
 \]</span></p>
-<p>en la fila correspondiente a prob <span class="math inline">\((\mathrm{X} \geq 8)\)</span> de la tabla anterior se puede observar la probabilidad de rechazar <span class="math inline">\(\mathrm{H}_{0}\)</span> cuando ésta es cierta (véase el criterio de decisión adoptado en el apartado 9.6.1).</p>
-<p>Simbólicamente hemos calculado:</p>
-<p><span class="math display">\[
-\alpha=p\left(X \geq 8 / H_{0}\right)=\sum_{i=8}^{10} p\left(X=i / H_{0}\right)=\sum_{i=8}^{10}\binom{10}{i} 0.5^{10}
-\]</span></p>
-<p>Resulta pues: <span class="math inline">\(\quad \alpha=0.0547\)</span>.</p>
+<p>El tamaño es <span class="math inline">\(0.0546875\)</span>. Si fijamos un nivel nominal de <span class="math inline">\(0.05\)</span>, la regla <span class="math inline">\(T\ge8\)</span> excede ese límite. La regla <span class="math inline">\(T\ge9\)</span> sí lo respeta y tiene tamaño <span class="math inline">\(0.0107422\)</span>.</p>
 </div>
 <div id="caso-1-elección-de-la-región-crítica" class="section level3" number="9.6.2">
 <h3>
@@ -852,42 +835,34 @@ El nivel de significación se puede definir equivalentemente de las dos maneras 
 </h3>
 <p>Se ha propuesto antes, de forma directa, la región crítica:</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}=\{8,9,10\}
+C=\{8,9,10\}
 \]</span></p>
-<p>Podemos considerar ahora otra región que nos proporcionaría un nivel de significación idéntico (ver tabla de probabilidades bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>):</p>
+<p>Podemos considerar ahora otra región que nos proporcionaría el mismo tamaño (ver tabla de probabilidades bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>):</p>
 <p><span class="math display">\[
 \begin{gathered}
-\mathrm{W}_{\alpha}^{\prime}=\{0,1,2\} \\
-\alpha=0.0010+0.0098+0.0439=0.0547
+C^{\prime}=\{0,1,2\} \\
+P_{0.5}(T\le2)\approx0.0010+0.0098+0.0439=0.0547
 \end{gathered}
 \]</span></p>
-<p>Ahora bien, un criterio de decisión basado en <span class="math inline">\(\mathrm{W}^{\prime}{ }_{\alpha}=\{0,1,2\}\)</span> es absurdo, teniendo en cuenta que <span class="math inline">\(\mathrm{H}_{1}\)</span> es <span class="math inline">\(p=0.6\)</span>. Veamos por qué.</p>
-<p>El valor <span class="math inline">\(\alpha=0.0547\)</span> indica que es improbable obtener menos de 3 hembras bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>. Si se elige <span class="math inline">\(\mathrm{W}^{\prime}{ }_{\alpha}\)</span> como región crítica, implica aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span> cuando el número de hembras es menor que 3. Sin embargo, cuando se consulta la tabla de probabilidades bajo <span class="math inline">\(\mathrm{H}_{1}\)</span>, resulta:<br>
-prob. (número hembras <span class="math inline">\(&lt;3 / \mathrm{H}_{1}\)</span> cierta) <span class="math inline">\(=0.0001+0.0016+0.0106=0.0123\)</span><br>
-Es, por tanto, todavía más improbable obtener 3 hembras bajo <span class="math inline">\(\mathrm{H}_{1}\)</span>. En otras palabras, <span class="math inline">\(\mathrm{W}^{\prime}{ }_{\alpha}\)</span> induce un criterio absurdo, ya que llevaría a aceptar la hipótesis menos verosímil de las dos.</p>
+<p>La comparación bajo la alternativa <span class="math inline">\(p=0.6\)</span> permite elegir entre las dos reglas.</p>
+<p>Las dos regiones tienen tamaño <span class="math inline">\(0.0546875\)</span>. Bajo <span class="math inline">\(p=0.6\)</span>, sus probabilidades de rechazo son <span class="math inline">\(0.16729\)</span> para <span class="math inline">\(T\ge8\)</span> y <span class="math inline">\(0.012295\)</span> para <span class="math inline">\(T\le2\)</span>. A igual tamaño, la cola derecha detecta con mayor frecuencia la alternativa planteada.</p>
 </div>
 <div id="caso-2-elección-de-la-región-crítica" class="section level3" number="9.6.3">
 <h3>
 <span class="header-section-number">9.6.3</span> Caso 2: Elección de la región crítica<a class="anchor" aria-label="anchor" href="#caso-2-elecci%C3%B3n-de-la-regi%C3%B3n-cr%C3%ADtica"><i class="fas fa-link"></i></a>
 </h3>
-<p>A continuación se definen las regiones crítica y de aceptación, respectivamente, como:</p>
+<p>Las regiones crítica y de no rechazo son</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}=[7.9869,+\infty) \quad \mathrm{W}_{\alpha}^{\mathrm{C}}=(-\infty, 7.9869)
+C=[7.9869,+\infty) \quad C^{\mathrm c}=(-\infty, 7.9869)
 \]</span></p>
-<p>El criterio de decisión será, por tanto:<br>
-si el nivel de statdrolona es mayor o igual que 7.9869, se acepta <span class="math inline">\(\mathbf{H}_{\mathbf{1}}\)</span> (el nivel es 8.5)<br>
-Al igual que en el caso 1, también se ha propuesto la región crítica de forma ad hoc. Si se consultan en la tabla del apartado 9.5.2 los valores de la cola derecha de la Normal, como la definición de nivel de significación es:</p>
-<p><span class="math display">\[
-\alpha=\text { prob. muestra pertenezca a la región crítica, cuando } \mathbf{H}_{0} \text { es cierta }
-\]</span></p>
-<p>en la fila correspondiente a prob <span class="math inline">\((\mathrm{X}&gt;=7.987)\)</span> de la tabla se puede observar la probabilidad de rechazar <span class="math inline">\(\mathrm{H}_{0}(\mu=7.0)\)</span> cuando ésta es cierta. Simbólicamente hemos calculado:</p>
+<p>Rechazamos <span class="math inline">\(H_0\)</span> cuando la media observada alcanza o supera 7.9869. La <a href="pruebas-de-hip%C3%B3tesis.html#u9-cola-normal">tabla de cola normal</a> muestra que esta regla tiene un tamaño aproximadamente igual a <span class="math inline">\(0.05\)</span>.</p>
 <p><span class="math display">\[
 \alpha=p\left(\bar{X}_{16} \geq 7.9869 / H_{0}\right)=\int_{7.9869}^{\infty} \frac{1}{0.6 \sqrt{2 \pi}} \exp \left\{-\frac{(x-7)^{2}}{2 \times 0.6^{2}}\right\} d x=\\ = 1-F_{Z}\left(\frac{7.9869-7}{2.4 / \sqrt{16}}\right)
 \]</span></p>
 <p>donde <span class="math inline">\(F_{z}\)</span> es la función de distribución de la Normal tipificada <span class="math inline">\(N(0,1)\)</span>.<br>
-La región crítica <span class="math inline">\(\mathrm{W}_{\alpha}=[7.9869,+\infty)\)</span> lleva asociado un nivel de significación <span class="math inline">\(\alpha=0.05\)</span>. Ahora bien, como el estadístico media muestral es una variable continua, concretamente Normal, se pueden encontrar infinitas regiones que satisfagan la condición:</p>
+La región crítica <span class="math inline">\(C=[7.9869,+\infty)\)</span> lleva asociado un nivel de significación <span class="math inline">\(\alpha=0.05\)</span>. Ahora bien, como el estadístico media muestral es una variable continua, concretamente Normal, se pueden encontrar infinitas regiones que satisfagan la condición:</p>
 <p><span class="math display">\[
-\operatorname{prob}\left(\operatorname{muestra} \text { en } \mathrm{W}_{\alpha} / \mathrm{H}_{0}\right)=0.05
+P_7(T\in C)=0.05
 \]</span></p>
 </div>
 </div>
@@ -895,26 +870,7 @@ La región crítica <span class="math inline">\(\mathrm{W}_{\alpha}=[7.9869,+\in
 <h2>
 <span class="header-section-number">9.7</span> Región crítica y formalización del contraste<a class="anchor" aria-label="anchor" href="#regi%C3%B3n-cr%C3%ADtica-y-formalizaci%C3%B3n-del-contraste"><i class="fas fa-link"></i></a>
 </h2>
-<p>La regla de decisión queda definida siempre (aunque sea implícitamente) a partir de una región crítica. A esta región crítica le corresponde un determinado nivel de significación.<br>
-La información contenida en la muestra se resume mediante un estadístico de test, así que una práctica habitual es definir la región crítica en función del estadístico de test empleado. Un estadístico de test es una variable aleatoria y, como tal, tiene asociada una ley de distribución que juega un papel capital en el contraste.</p>
-<p>Reuniendo los conceptos, en un contraste de hipótesis <span class="math inline">\(\mathrm{H}_{0}\)</span> contra <span class="math inline">\(\mathrm{H}_{1}\)</span>, tenemos:</p>
-<p><span class="math display">\[
-\begin{aligned}
-\alpha &amp; =\text { nivel de significación, } \\
-\mathrm{W}_{\alpha} &amp; =\text { región crítica, subconjunto del espacio muestral definido a partir de } \mathrm{T}
-\end{aligned}
-\]</span></p>
-<p>Regla de decisión:</p>
-<ul>
-<li>si la muestra pertenece a <span class="math inline">\(\mathrm{W}_{\alpha}\)</span> entonces rechazar <span class="math inline">\(\mathrm{H}_{0}\)</span><br>
-</li>
-<li>si la muestra no pertenece a <span class="math inline">\(\mathrm{W}_{\alpha}\)</span> entonces rechazar <span class="math inline">\(\mathrm{H}_{1}\)</span>
-</li>
-</ul>
-<p>Finalmente:</p>
-<p><span class="math display">\[
-\alpha=\text { prob.(rechazar } H_{0} / H_{0} \text { cierta) = prob.(muestra pertenezca a } W_{\alpha} / H_{0} \text { cierta) }
-\]</span></p>
+<p>El <strong>estadístico de contraste</strong> <span class="math inline">\(T=T(X)\)</span> resume la información de la muestra que usa la regla. Su valor observado es <span class="math inline">\(t_{\mathrm{obs}}=T(x)\)</span>. Si <span class="math inline">\(C\)</span> es la región crítica en el espacio de valores del estadístico, rechazamos <span class="math inline">\(H_0\)</span> cuando <span class="math inline">\(t_{\mathrm{obs}}\in C\)</span>. El complemento de <span class="math inline">\(C\)</span> dentro del soporte de <span class="math inline">\(T\)</span> da los valores de no rechazo. Para una cola derecha, por ejemplo, <span class="math inline">\(C\)</span> puede incluir todos los valores de <span class="math inline">\(T\)</span> a partir de un valor crítico <span class="math inline">\(c\)</span>.</p>
 <div id="caso-1-resumen-de-conceptos-asociados-al-contraste.-región-crítica" class="section level3" number="9.7.1">
 <h3>
 <span class="header-section-number">9.7.1</span> Caso 1: Resumen de conceptos asociados al contraste. Región crítica<a class="anchor" aria-label="anchor" href="#caso-1-resumen-de-conceptos-asociados-al-contraste.-regi%C3%B3n-cr%C3%ADtica"><i class="fas fa-link"></i></a>
@@ -926,15 +882,15 @@ La información contenida en la muestra se resume mediante un estadístico de te
 </colgroup>
 <thead><tr class="header">
 <th align="left">Región crítica</th>
-<th align="center"><span class="math inline">\(\mathrm{W}_{\alpha}=\{8,9,10\}\)</span></th>
+<th align="center"><span class="math inline">\(C=\{8,9,10\}\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">Región de aceptación</td>
-<td align="center"><span class="math inline">\(\mathrm{W}_{\alpha}^{\mathrm{C}}=\{0,1,2,3,4,5,6,7\}\)</span></td>
+<td align="left">Región de no rechazo</td>
+<td align="center"><span class="math inline">\(C^{\mathrm c}=\{0,1,2,3,4,5,6,7\}\)</span></td>
 </tr>
 <tr class="even">
-<td align="left">Estadístico de test</td>
+<td align="left">Estadístico de contraste</td>
 <td align="center">
 <span class="math inline">\(\mathrm{T}=\)</span> número de hembras totales en los 10 nidos</td>
 </tr>
@@ -943,24 +899,24 @@ La información contenida en la muestra se resume mediante un estadístico de te
 <td align="center"></td>
 </tr>
 <tr class="even">
-<td align="left">aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span> si</td>
+<td align="left">rechazar <span class="math inline">\(H_0\)</span> si</td>
 <td align="center"><span class="math inline">\(\mathrm{T} \geq 8\)</span></td>
 </tr>
 <tr class="odd">
-<td align="left">aceptar <span class="math inline">\(\mathrm{H}_{0}\)</span> si</td>
+<td align="left">no rechazar <span class="math inline">\(H_0\)</span> si</td>
 <td align="center"><span class="math inline">\(\mathrm{T} \leq 7\)</span></td>
 </tr>
 <tr class="even">
-<td align="left">Nivel de significación</td>
-<td align="center"><span class="math inline">\(\alpha=0.0547\)</span></td>
+<td align="left">Tamaño del contraste</td>
+<td align="center"><span class="math inline">\(0.0546875\)</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>La distribución del estadístico de test T es una Binomial B (10, p). Se puede adoptar un estadístico alternativo: la frecuencia relativa <span class="math inline">\(=\mathbf{f r}\)</span> del número de hembras en los 10 nidos.</p>
+<p>La distribución del estadístico de contraste T es una Binomial B (10, p). Se puede adoptar un estadístico alternativo: la frecuencia relativa <span class="math inline">\(=\mathbf{f r}\)</span> del número de hembras en los 10 nidos.</p>
 </div>
-<div id="caso-2-tabla-resumen-de-la-región-crítica-el-estadístico-de-test-y-del-criterio-de-decisión" class="section level3" number="9.7.2">
+<div id="caso-2-tabla-resumen-de-la-región-crítica-el-estadístico-de-contraste-y-del-criterio-de-decisión" class="section level3" number="9.7.2">
 <h3>
-<span class="header-section-number">9.7.2</span> Caso 2: Tabla resumen de la región crítica, el estadístico de test y del criterio de decisión<a class="anchor" aria-label="anchor" href="#caso-2-tabla-resumen-de-la-regi%C3%B3n-cr%C3%ADtica-el-estad%C3%ADstico-de-test-y-del-criterio-de-decisi%C3%B3n"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.7.2</span> Caso 2: Tabla resumen de la región crítica, el estadístico de contraste y del criterio de decisión<a class="anchor" aria-label="anchor" href="#caso-2-tabla-resumen-de-la-regi%C3%B3n-cr%C3%ADtica-el-estad%C3%ADstico-de-contraste-y-del-criterio-de-decisi%C3%B3n"><i class="fas fa-link"></i></a>
 </h3>
 <div class="inline-table"><table class="table table-sm">
 <colgroup>
@@ -969,15 +925,15 @@ La información contenida en la muestra se resume mediante un estadístico de te
 </colgroup>
 <thead><tr class="header">
 <th align="left">Región crítica</th>
-<th align="center"><span class="math inline">\(\mathrm{W}_{\alpha}=[7.9869,+\infty)\)</span></th>
+<th align="center"><span class="math inline">\(C=[7.9869,+\infty)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">Región de aceptación</td>
-<td align="center"><span class="math inline">\(\mathrm{W}_{\alpha}^{\mathrm{C}}=(-\infty, 7.9869)\)</span></td>
+<td align="left">Región de no rechazo</td>
+<td align="center"><span class="math inline">\(C^{\mathrm c}=(-\infty, 7.9869)\)</span></td>
 </tr>
 <tr class="even">
-<td align="left">Estadístico de test</td>
+<td align="left">Estadístico de contraste</td>
 <td align="center">
 <span class="math inline">\(\mathrm{T}=\)</span> media de statdrolona en 16 atletas</td>
 </tr>
@@ -986,11 +942,11 @@ La información contenida en la muestra se resume mediante un estadístico de te
 <td align="center"></td>
 </tr>
 <tr class="even">
-<td align="left">aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span> si</td>
+<td align="left">rechazar <span class="math inline">\(H_0\)</span> si</td>
 <td align="center"><span class="math inline">\(\mathrm{T} \geq 7.9869\)</span></td>
 </tr>
 <tr class="odd">
-<td align="left">aceptar <span class="math inline">\(\mathrm{H}_{0}\)</span> si</td>
+<td align="left">no rechazar <span class="math inline">\(H_0\)</span> si</td>
 <td align="center"><span class="math inline">\(\mathrm{T}&lt;7.9869\)</span></td>
 </tr>
 <tr class="even">
@@ -999,23 +955,17 @@ La información contenida en la muestra se resume mediante un estadístico de te
 </tr>
 </tbody>
 </table></div>
-<p>La distribución del estadístico de test T bajo <span class="math inline">\(\mathrm{H}_{0}\)</span> es una normal <span class="math inline">\(\mathrm{N}(7,0.6)\)</span>.</p>
+<p>Bajo <span class="math inline">\(H_0\)</span>, <span class="math inline">\(T\sim N(7,0.6^2)\)</span>.</p>
 </div>
 <div id="región-crítica-frente-a-estadístico-de-test" class="section level3" number="9.7.3">
 <h3>
 <span class="header-section-number">9.7.3</span> Región crítica frente a Estadístico de Test<a class="anchor" aria-label="anchor" href="#regi%C3%B3n-cr%C3%ADtica-frente-a-estad%C3%ADstico-de-test"><i class="fas fa-link"></i></a>
 </h3>
-<p>En los párrafos anteriores se han introducido y utilizado los conceptos de estadístico de test y región crítica dandose a entender que la región crítica esta definida por <em>aquellos valores del estadístico de test que llevan a rechazar la hipótesis nula</em>.</p>
-<p>Aunque esta aproximación es habitual, también lo es el presentarlos ambos como dos formas equivalentes de definir una región de rechazo. Es decir, la decisión de rechazar <span class="math inline">\(H_0\)</span> puede llevarse a cabo:</p>
-<ol style="list-style-type: decimal">
-<li><p>Mediante una <strong>región crítica</strong> <span class="math inline">\(\mathcal{R}\)</span>, entendida como un subconjunto del espacio muestral, de modo que se rechaza <span class="math inline">\(H_0\)</span> cuando la muestra observada pertenece a <span class="math inline">\(\mathcal{R}\)</span>.</p></li>
-<li><p>Mediante un <strong>estadístico de contraste</strong> <span class="math inline">\(T=T(X)\)</span> y una condición sobre los valores que puede tomar dicho estadístico. En este caso, se rechaza <span class="math inline">\(H_0\)</span> cuando <span class="math inline">\(T(X)\in C\)</span>, donde <span class="math inline">\(C\)</span> es un subconjunto del espacio de valores de <span class="math inline">\(T\)</span>.</p></li>
-</ol>
-<p>En esta segunda formulación, la región crítica en el espacio muestral viene dada implícitamente por</p>
+<p>La región crítica <span class="math inline">\(\mathcal R\)</span> es un conjunto de muestras y <span class="math inline">\(C\)</span> es un conjunto de valores del estadístico. La misma regla puede describirse en cualquiera de los dos espacios:</p>
 <p><span class="math display">\[
-\mathcal{R}=\{x:T(x)\in C\}.
+\mathcal R=\{x:T(x)\in C\}.
 \]</span></p>
-<p>Aunque la primera formulación es conceptualmente más general, en la práctica se trabaja casi siempre con el estadístico de contraste por ser más operativo. En este capítulo utilizaremos ambas formulaciones, dando preferencia a la segunda.</p>
+<p>Por ejemplo, en el caso binomial <span class="math inline">\(C=\{8,9,10\}\)</span>, y <span class="math inline">\(\mathcal R\)</span> contiene todas las secuencias de diez observaciones con al menos ocho hembras.</p>
 </div>
 </div>
 <div id="tabla-de-decisión-del-contraste" class="section level2" number="9.8">
@@ -1025,38 +975,28 @@ La información contenida en la muestra se resume mediante un estadístico de te
 <p>Cuando se resuelve un contraste la decisión final puede ser correcta o bien conducir a un error. En esta tabla se presentan las cuatro posibles situaciones que se pueden producir:</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center"></th>
-<th align="center">Hipótesis verdadera</th>
-<th align="center"></th>
+<th align="left">Decisión</th>
+<th align="left">
+<span class="math inline">\(H_0\)</span> cierta</th>
+<th align="left">
+<span class="math inline">\(H_1\)</span> cierta</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="center">Hipótesis aceptada</td>
-<td align="center"><span class="math inline">\(\mathrm{H}_{0}\)</span></td>
-<td align="center"><span class="math inline">\(\mathrm{H}_{1}\)</span></td>
+<td align="left">No rechazar <span class="math inline">\(H_0\)</span>
+</td>
+<td align="left">Decisión correcta</td>
+<td align="left">Error de tipo II</td>
 </tr>
 <tr class="even">
-<td align="center"><span class="math inline">\(\mathrm{H}_{0}\)</span></td>
-<td align="center">-</td>
-<td align="center">error tipo II</td>
-</tr>
-<tr class="odd">
-<td align="center"><span class="math inline">\(\mathrm{H}_{1}\)</span></td>
-<td align="center">error tipo I</td>
-<td align="center">-</td>
+<td align="left">Rechazar <span class="math inline">\(H_0\)</span>
+</td>
+<td align="left">Error de tipo I</td>
+<td align="left">Decisión correcta</td>
 </tr>
 </tbody>
 </table></div>
-<p>Existe, por tanto, un segundo tipo de error, designado como error de tipo II o de segunda especie. Se puede definir de manera equivalente para cualquiera de las dos expresiones siguientes:</p>
-<ul>
-<li>
-<span class="math inline">\(1-\beta=\)</span> probabilidad de rechazar <span class="math inline">\(\mathrm{H}_{1}\)</span>, cuando <span class="math inline">\(\mathrm{H}_{1}\)</span> es cierta<br>
-</li>
-<li>
-<span class="math inline">\(1-\beta=\)</span> probabilidad de que la muestra no pertenezca a la región crítica, cuando <span class="math inline">\(\mathbf{H}_{1}\)</span> es cierta</li>
-</ul>
-<p>En realidad, solo una de las hipótesis es verdadera. Una vez se obtenga la muestra, se aceptará o se rechazará <span class="math inline">\(\mathrm{H}_{1}\)</span> según el criterio de decisión. Si se decide de manera equivocada, se producirá solo uno de los dos errores, según cuál sea la hipótesis verdadera. Es decir, a posteriori se produce, como mucho, solo uno de los errores.</p>
-<p>Ahora bien, el contraste se lleva a cabo precisamente porque se ignora cuál de las dos hipótesis es la verdadera. Como consecuencia, sin que ello contradiga el párrafo anterior, los dos errores tienen importancia a priori.</p>
+<p>Para un valor concreto <span class="math inline">\(\theta\)</span> de la alternativa, la probabilidad de error de tipo II es <span class="math inline">\(P_\theta(T\notin C)\)</span>. La probabilidad complementaria es la potencia <span class="math inline">\(\beta(\theta)=P_\theta(T\in C)\)</span>. La tabla describe el comportamiento de la regla en repeticiones del experimento.</p>
 <p>Un contraste será más adecuado si son menores los dos errores asociados.</p>
 <div id="caso-1-evaluación-de-los-dos-errores-asociados-al-contraste" class="section level3" number="9.8.1">
 <h3>
@@ -1065,17 +1005,17 @@ La información contenida en la muestra se resume mediante un estadístico de te
 <p>El criterio de decisión que se ha adoptado para este caso consiste en:</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center">aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span> si</th>
+<th align="center">rechazar <span class="math inline">\(H_0\)</span> si</th>
 <th align="center"><span class="math inline">\(\mathrm{T} \geq 8\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="center">aceptar <span class="math inline">\(\mathrm{H}_{0}\)</span> si</td>
+<td align="center">no rechazar <span class="math inline">\(H_0\)</span> si</td>
 <td align="center"><span class="math inline">\(\mathrm{T} \leq 7\)</span></td>
 </tr>
 <tr class="even">
-<td align="center">Nivel de significación</td>
-<td align="center"><span class="math inline">\(\alpha=0.0547\)</span></td>
+<td align="center">Tamaño del contraste</td>
+<td align="center"><span class="math inline">\(0.0546875\)</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -1085,10 +1025,9 @@ La información contenida en la muestra se resume mediante un estadístico de te
 <!-- ``` -->
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center">Valor de <span class="math inline">\(X\)</span>
+<th align="center">Valor <span class="math inline">\(t\)</span>
 </th>
-<th align="center">Prob. <span class="math inline">\(X&lt;=\mathrm{X}\)</span>
-</th>
+<th align="center"><span class="math inline">\(P_{0.6}(T\le t)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -1137,7 +1076,7 @@ La información contenida en la muestra se resume mediante un estadístico de te
 </tr>
 </tbody>
 </table></div>
-<p><span class="math inline">\(1-\beta=\)</span> prob. (rechazar <span class="math inline">\(H_{1}/H_{1}\)</span> cierta)= prob. <span class="math inline">\((T \leq 7/H_{1}\)</span> cierta) <span class="math inline">\(=\mathbf{0 . 8 3 2 7}\)</span><br>
+<p>La probabilidad de error de tipo II bajo <span class="math inline">\(p=0.6\)</span> es <span class="math inline">\(P_{0.6}(T\le7)=0.83271\)</span>.
 Simbólicamente corresponde a calcular:</p>
 <p><span class="math display">\[
 1-\beta=p\left(X&lt;8 / H_{1}\right)=\sum_{i=0}^{7} p\left(X=i / H_{1}\right)=\sum_{i=0}^{7}\binom{10}{i} 0.6^{i} 0.4^{10-i}
@@ -1150,7 +1089,7 @@ Simbólicamente corresponde a calcular:</p>
 <p>El criterio de decisión que se ha elegido para este caso consiste en:</p>
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center">aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span> si</th>
+<th align="center">rechazar <span class="math inline">\(H_0\)</span> si</th>
 <th align="center"><span class="math inline">\(\mathrm{T} \geq 7.9869\)</span></th>
 </tr></thead>
 <tbody><tr class="odd">
@@ -1166,10 +1105,9 @@ Simbólicamente corresponde a calcular:</p>
 <!--  ``` -->
 <div class="inline-table"><table class="table table-sm">
 <thead><tr class="header">
-<th align="center">Mitiana <span class="math inline">\((x)\)</span>
+<th align="center">Media <span class="math inline">\(t\)</span>
 </th>
-<th align="center">Prob. <span class="math inline">\(X==x\)</span>
-</th>
+<th align="center"><span class="math inline">\(P_{8.5}(\bar X_{16}\ge t)\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
@@ -1205,8 +1143,8 @@ Simbólicamente corresponde a calcular:</p>
 <td align="center">0.9004</td>
 </tr>
 <tr class="odd">
-<td align="center">7,987</td>
-<td align="center">0.8040</td>
+<td align="center">7.987</td>
+<td align="center">0.8037</td>
 </tr>
 <tr class="even">
 <td align="center">8,243</td>
@@ -1218,7 +1156,7 @@ Simbólicamente corresponde a calcular:</p>
 </tr>
 </tbody>
 </table></div>
-<p><span class="math inline">\(1-\beta=\)</span> prob. (rechazar <span class="math inline">\(\mathrm{H}_{1}/\mathrm{H}_{1}\)</span> cierta)= prob. <span class="math inline">\((\mathrm{T}&lt;7.9869/\mathrm{H}_{1})=1-0.8040=0.1960\)</span><br>
+<p>Bajo <span class="math inline">\(\mu=8.5\)</span>, la probabilidad de error de tipo II es <span class="math inline">\(P_{8.5}(T&lt;7.9869)\approx0.19623\)</span>.
 Simbólicamente, corresponde a calcular:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -1232,23 +1170,37 @@ Simbólicamente, corresponde a calcular:</p>
 <h2>
 <span class="header-section-number">9.9</span> Relación entre el error de tipo I y el de tipo II<a class="anchor" aria-label="anchor" href="#relaci%C3%B3n-entre-el-error-de-tipo-i-y-el-de-tipo-ii"><i class="fas fa-link"></i></a>
 </h2>
-<p>Es importante entender que no es posible reducir simultáneamente los dos errores en un contraste de hipótesis.</p>
-<p>Supongamos que se intenta reducir a cero el nivel de significación. Esto equivale a plantear que la probabilidad de que una muestra pertenezca a la región crítica, en el caso de que sea cierta <span class="math inline">\(\mathrm{H}_{0}\)</span>, es cero. En la mayoría de situaciones aplicadas este hecho da lugar a una región crítica igual al conjunto vacío, o lo que es lo mismo, provoca que se acepte siempre <span class="math inline">\(\mathrm{H}_{0}\)</span>, independientemente del resultado obtenido en la muestra. Se llega por tanto a la situación absurda de poder prescindir de la muestra, aceptando siempre <span class="math inline">\(H_{0}\)</span>! Así, reducir <span class="math inline">\(\alpha\)</span> a cero tiene la grave contrapartida de rechazar siempre <span class="math inline">\(\mathrm{H}_{1}\)</span>, lo que implica a su vez que el error de tipo II sea uno. De manera análoga se puede razonar para un error de tipo II nulo. En conclusión, los dos errores están relacionados: disminuir <span class="math inline">\(\alpha\)</span> conlleva reducir el tamaño de la región crítica y, por lo tanto, aumentar 1- <span class="math inline">\(\beta\)</span>.</p>
+<p>Con el mismo modelo, la misma muestra y regiones críticas anidadas, ampliar <span class="math inline">\(C\)</span> aumenta o mantiene la probabilidad de rechazo para todo <span class="math inline">\(\theta\)</span>. Por tanto, aumenta o mantiene la probabilidad de error de tipo I bajo la nula y reduce o mantiene la de error de tipo II bajo la alternativa. La comparación cambia si cambiamos de estadístico o de tamaño muestral.</p>
 <div id="caso-1-evaluación-de-alpha-y-1--beta-para-diferentes-regiones-críticas" class="section level3" number="9.9.1">
 <h3>
 <span class="header-section-number">9.9.1</span> Caso 1: Evaluación de <span class="math inline">\(\alpha\)</span> y 1- <span class="math inline">\(\beta\)</span> para diferentes regiones críticas<a class="anchor" aria-label="anchor" href="#caso-1-evaluaci%C3%B3n-de-alpha-y-1--beta-para-diferentes-regiones-cr%C3%ADticas"><i class="fas fa-link"></i></a>
 </h3>
-<p>Una vez se especifica la región crítica, los errores de tipo I y II quedan determinados. En los dos cuadros siguientes hay dos regiones críticas y sus errores asociados. En la versión interactiva ( <em>no disponible</em>) de Statmedia se podía cambiar dinámicamente la región crítica y se calculaban automáticamente los errores:</p>
-<div class="inline-figure"><img src="images/cap9-ProbsErrTipo2b.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>Una vez se especifica la región crítica, los errores de tipo I y II quedan determinados. En los dos cuadros siguientes hay los recuentos en la región de no rechazo y las probabilidades de error al variar el umbral. En la versión interactiva ( <em>no disponible</em>) de Statmedia se podía cambiar dinámicamente la región crítica y se calculaban automáticamente los errores:</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-decision"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-decision-1.png" alt="Se destacan los recuentos hasta siete, que forman la región de no rechazo." width="633.6"><p class="caption">
+Figure 9.1: Masas binomiales en la alternativa.
+</p>
+</div>
 <p>En el gráfico siguiente se representan los dos errores simultáneamente para diferentes regiones críticas. Para simplificar la comprensión del gráfico, se consideran solo regiones de la forma <span class="math inline">\(\{a, a+1, \ldots 10\}\)</span>, donde <span class="math inline">\(a\)</span> es un entero entre 0 y 10. Así, por ejemplo, el punto de abscisas 8 representa la región crítica <span class="math inline">\(\{8,9,10\}\)</span>. La hipótesis alternativa considerada es <span class="math inline">\(p_{1}=0.6\)</span>, tal y como se indica en la leyenda del gráfico.</p>
-<div class="inline-figure"><img src="images/cap9-PlotProbsErrTipo2b.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-errors"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-errors-1.png" alt="El error I desciende y el error II aumenta con el umbral." width="633.6"><p class="caption">
+Figure 9.2: Probabilidades de error al cambiar el valor crítico.
+</p>
+</div>
 </div>
 <div id="caso-2-relación-entre-los-errores-de-primera-alpha-y-segunda-especie-1--beta" class="section level3" number="9.9.2">
 <h3>
 <span class="header-section-number">9.9.2</span> Caso 2: Relación entre los errores de primera ( <span class="math inline">\(\alpha\)</span> ) y segunda especie (1- <span class="math inline">\(\beta\)</span> )<a class="anchor" aria-label="anchor" href="#caso-2-relaci%C3%B3n-entre-los-errores-de-primera-alpha-y-segunda-especie-1--beta"><i class="fas fa-link"></i></a>
 </h3>
 <p>La relación entre los errores de tipo I y II es más fácil de interpretar en este caso, dado que la media es un estadístico de distribución continua. En los cuadros siguientes se presentan dos regiones críticas y los errores asociados, visualizando el área que representan.</p>
-<div class="inline-figure"><img src="images/cap9-PlotProbsErrTipo_1_y_2.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-errors-areas"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-errors-areas-1.png" alt="Se colorean las áreas de error en las densidades nula y alternativa." width="633.6"><p class="caption">
+Figure 9.3: Regiones de error para la regla de cola derecha.
+</p>
+</div>
 <div class="calloutBox Note">
 <p>Aunque esta aplicación ya no está disponible en los siguientes enlaces encontraréis una versión actualizada de la misma, que permite investigar de forma interactiva la relación entre los errores de tipo I, tipo II y la potencia.</p>
 <ul>
@@ -1261,34 +1213,34 @@ Simbólicamente, corresponde a calcular:</p>
 \mathrm{H}_{1}: \mu_{1}=8.5
 \]</span></p>
 <p>y para cada región crítica de la forma <span class="math inline">\([a,+\infty)\)</span> se calculan <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(1-\beta\)</span>. En el eje de abscisas se representa el extremo inferior (a) de las regiones críticas más relevantes, las próximas a <span class="math inline">\(\mu_{0}\)</span>.</p>
-<div class="inline-figure"><img src="images/cap9-PlotProbsErrTipo_1_y_2b.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-errors"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-errors-1.png" alt="El error I desciende y el error II aumenta al elevar el umbral." width="633.6"><p class="caption">
+Figure 9.4: Probabilidades de error según el umbral de la media.
+</p>
 </div>
 </div>
-<div id="potencia-y-test-más-potente" class="section level2" number="9.10">
+</div>
+<div id="potencia-y-contraste-más-potente" class="section level2" number="9.10">
 <h2>
-<span class="header-section-number">9.10</span> Potencia y test más potente<a class="anchor" aria-label="anchor" href="#potencia-y-test-m%C3%A1s-potente"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.10</span> Potencia y contraste más potente<a class="anchor" aria-label="anchor" href="#potencia-y-contraste-m%C3%A1s-potente"><i class="fas fa-link"></i></a>
 </h2>
-<p>La potencia de un contraste se define como:<br><span class="math inline">\(\beta=\)</span> prob.(aceptar <span class="math inline">\(H_{1}/H_{1}\)</span> cierta) = prob.(muestra pertenezca a <span class="math inline">\(W_{a}/H_{1}\)</span> cierta)<br>
-es, por tanto, la probabilidad complementaria al error del tipo II.<br>
-Retomando ideas anteriores, un contraste debe pretender un compromiso razonable entre el nivel de significación (lo más bajo posible) y la potencia (lo más alta posible).</p>
-<p>En principio, si hay varios tests alternativos (basados en diferentes reglas de decisión y/o estadísticos) para resolver un mismo contraste paramétrico, el mejor test será aquel que, una vez fijados <span class="math inline">\(\mathrm{H}_{0}, \mathrm{H}_{1}\)</span> y el nivel de significación <span class="math inline">\(\alpha\)</span>, proporcione la potencia más alta entre todos ellos.</p>
-<p>Un test que tenga esta propiedad se denomina test más potente. Simbólicamente, si <span class="math inline">\(mp\)</span> designa el test más potente, deberá cumplir:</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp; \beta_{m p}=\text { prob.(aceptar } \mathrm{H}_{1} \text { con el test } m p / \mathrm{H}_{1} \text { cierta) } \\
-&amp; \geq \beta_{t}=\text { prob.(aceptar } \mathrm{H}_{1} \text { con el test } t / \mathrm{H}_{1} \text { cierta) }
-\end{aligned}
-\]</span></p>
-<p>donde <span class="math inline">\(t\)</span> es cualquier otro test con el mismo nivel de significación que <span class="math inline">\(mp\)</span>.</p>
+<p>Para una alternativa simple <span class="math inline">\(\theta=\theta_1\)</span>, la potencia es <span class="math inline">\(\beta(\theta_1)=P_{\theta_1}(T\in C)\)</span>. Su complemento es la probabilidad de error de tipo II en <span class="math inline">\(\theta_1\)</span>.</p>
+<p>Una regla es <strong>más potente</strong> al nivel nominal <span class="math inline">\(\alpha\)</span> si respeta ese nivel y, en <span class="math inline">\(\theta_1\)</span>, su potencia es al menos la de cualquier otra regla que también lo respete. La comparación de las dos colas binomiales ilustra por qué controlar el error de tipo I deja abierta la elección de la región crítica.</p>
 <div id="caso-1-potencia-en-hipótesis-simple-vs-simple" class="section level3" number="9.10.1">
 <h3>
 <span class="header-section-number">9.10.1</span> Caso 1: Potencia en hipótesis simple vs simple<a class="anchor" aria-label="anchor" href="#caso-1-potencia-en-hip%C3%B3tesis-simple-vs-simple"><i class="fas fa-link"></i></a>
 </h3>
 <p>En la tabla siguiente se indica la probabilidad para cada uno de los valores del soporte. Se destaca en color diferente la región crítica.</p>
-<div class="inline-figure"><img src="images/cap9-ProbsTestOptim.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-power-area"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-power-area-1.png" alt="Las barras de 8 a 10 hembras forman la región de rechazo." width="633.6"><p class="caption">
+Figure 9.5: Potencia binomial bajo p igual a 0.6.
+</p>
+</div>
 <p>Se puede leer entonces que la potencia es:</p>
 <p><span class="math display">\[
-\beta=\operatorname{prob} .\left(\operatorname{aceptar} \mathrm{H}_{1} / \mathrm{H}_{1}\right)=\operatorname{prob} .\left(X \text { en } \mathrm{W}_{\alpha} / \mathrm{H}_{1}\right)=0.1673
+\beta=\operatorname{prob} .\left(\text{rechazar }H_0 / \mathrm{H}_{1}\right)=\operatorname{prob} .\left(X \text { en } C / \mathrm{H}_{1}\right)=0.1673
 \]</span></p>
 <p>Simbólicamente hemos calculado:</p>
 <p><span class="math display">\[
@@ -1300,17 +1252,22 @@ Retomando ideas anteriores, un contraste debe pretender un compromiso razonable 
 <h3>
 <span class="header-section-number">9.10.2</span> Caso 2: Potencia en hipótesis simple vs simple<a class="anchor" aria-label="anchor" href="#caso-2-potencia-en-hip%C3%B3tesis-simple-vs-simple"><i class="fas fa-link"></i></a>
 </h3>
-<p>Hemos definido antes la región crítica para este caso. En el cuadro siguiente se pueden visualizar los dos errores (I= verde y II= naranja) y, opcionalmente, la potencia del test (región amarilla).</p>
-<div class="inline-figure"><img src="images/cap9-PlotProbsTestOptim.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>Con el umbral anterior, la zona sombreada bajo la distribución alternativa representa la potencia.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-power-area"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-power-area-1.png" alt="Área a la derecha del umbral bajo la densidad de la alternativa." width="633.6"><p class="caption">
+Figure 9.6: Potencia del contraste normal de cola derecha.
+</p>
+</div>
 <p>La definición de potencia aplicada a este caso resulta:</p>
 <p><span class="math display">\[
-\beta=\operatorname{prob} .\left(\operatorname{aceptar} \mathrm{H}_{1} / \mathrm{H}_{1}\right)=\operatorname{prob} .\left(X \text { en } \mathrm{W}_{\alpha} / \mathrm{H}_{1}\right)=0.80377
+\beta=\operatorname{prob} .\left(\text{rechazar }H_0 / \mathrm{H}_{1}\right)=\operatorname{prob} .\left(X \text { en } C / \mathrm{H}_{1}\right)=0.80377
 \]</span></p>
 <p>Simbólicamente hemos calculado:</p>
 <p><span class="math display">\[
 \beta=p\left(\bar{X}_{16} \geq 7.9869 / H_{1}\right)=\int_{7.9869}^{\infty} \frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-8.5)^{2}}{2 \times 0.6^{2}}\right) d x
 \]</span></p>
-<p>En el documento interactivo se especifica la expresión para todo <span class="math inline">\(n\)</span>.</p>
+<p>Para otro tamaño muestral se usa la desviación estándar <span class="math inline">\(\sigma/\sqrt n\)</span>.</p>
 </div>
 </div>
 <div id="efecto-del-tamaño-muestral" class="section level2" number="9.11">
@@ -1318,30 +1275,44 @@ Retomando ideas anteriores, un contraste debe pretender un compromiso razonable 
 <span class="header-section-number">9.11</span> Efecto del tamaño muestral<a class="anchor" aria-label="anchor" href="#efecto-del-tama%C3%B1o-muestral"><i class="fas fa-link"></i></a>
 </h2>
 <p>Los contrastes óptimos para las situaciones aplicadas más habituales ya están completamente resueltos, de modo que usualmente el experimentador solo debe elegir el nivel de significación que desee, (ver por ejemplo el capítulo de contrastes de una población).</p>
-<p>Una vez elegido <span class="math inline">\(\alpha\)</span>, quedan fijadas tanto la región crítica como la potencia del contraste. La única manera de conseguir que un contraste mejore su potencia sin que repercuta en un aumento excesivo de <span class="math inline">\(\alpha\)</span> es incrementar el tamaño muestral <span class="math inline">\(N\)</span>.</p>
-<p>Aumentar <span class="math inline">\(N\)</span> varía la ley de distribución del estadístico de test y generalmente disminuye su varianza. La consecuencia de mantener <span class="math inline">\(\boldsymbol{\alpha}\)</span> constante y aumentar <span class="math inline">\(N\)</span> se traduce en una mejora de las propiedades del test. Una pregunta crucial -abierta, de momento- es: ¿cuánta muestra hace falta?</p>
+<p>Para estudiar el efecto de <span class="math inline">\(n\)</span> conviene especificar qué se mantiene fijo. Si fijamos el nivel nominal y recalibramos el valor crítico cada vez que cambia <span class="math inline">\(n\)</span>, la potencia del contraste normal de este caso aumenta con <span class="math inline">\(n\)</span> para una alternativa fija. Con un valor crítico fijo, en cambio, también puede variar el tamaño del contraste.</p>
 <div id="caso-1" class="section level3" number="9.11.1">
 <h3>
 <span class="header-section-number">9.11.1</span> Caso 1<a class="anchor" aria-label="anchor" href="#caso-1"><i class="fas fa-link"></i></a>
 </h3>
-<p>En el documento interactivo se presenta un applet donde se calcula el error de tipo II cuando aumenta N. Aquí solo se presenta el gráfico donde se representan los dos errores simultáneamente para diferentes regiones críticas de la forma <span class="math inline">\(\{a, a+1, \ldots N\}\)</span>. La hipótesis alternativa está indicada en la leyenda.</p>
-<div class="inline-figure"><img src="images/cap9-SampleSizeEffect-1.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>La figura muestra cómo cambia la potencia al recalibrar el umbral para cada tamaño muestral. En un contraste discreto, el tamaño efectivo puede cambiar incluso con el mismo nivel nominal.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-sample"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-sample-1.png" alt="Con el recuento discreto, la potencia cambia de forma escalonada al aumentar el tamaño muestral." width="633.6"><p class="caption">
+Figure 9.7: Potencia binomial con nivel nominal fijo de 0.05.
+</p>
+</div>
 </div>
 <div id="caso-2" class="section level3" number="9.11.2">
 <h3>
 <span class="header-section-number">9.11.2</span> Caso 2<a class="anchor" aria-label="anchor" href="#caso-2"><i class="fas fa-link"></i></a>
 </h3>
-<p>Veremos aquí solo cómo afecta el tamaño de la muestra (para <span class="math inline">\(N=16\)</span> y <span class="math inline">\(N=30\)</span>) a los dos errores, manteniendo la región crítica constante. En el documento interactivo se pueden consultar otras combinaciones. Al aumentar <span class="math inline">\(N\)</span>, las distribuciones en el muestreo de la media bajo <span class="math inline">\(\mathrm{H}_{0}\)</span> y <span class="math inline">\(\mathrm{H}_{1}\)</span> presentan cada vez un menor solapamiento.</p>
-<div class="inline-figure"><img src="images/cap9-SampleSizeEffect-2.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>Veremos aquí solo cómo afecta el tamaño de la muestra (para <span class="math inline">\(N=16\)</span> y <span class="math inline">\(N=30\)</span>) a los dos errores, manteniendo la región crítica constante. Al aumentar <span class="math inline">\(N\)</span>, las distribuciones en el muestreo de la media bajo <span class="math inline">\(\mathrm{H}_{0}\)</span> y <span class="math inline">\(\mathrm{H}_{1}\)</span> presentan cada vez un menor solapamiento.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-sample"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-sample-1.png" alt="Las densidades se concentran alrededor de sus medias al pasar a 30 observaciones." width="633.6"><p class="caption">
+Figure 9.8: Distribuciones de la media con 30 observaciones y el mismo umbral.
+</p>
+</div>
 <p>En el gráfico siguiente se observa el efecto de <span class="math inline">\(N\)</span> para todo el rango de regiones críticas:</p>
-<div class="inline-figure"><img src="images/cap9-SampleSizeEffect-3.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-sample-errors"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-sample-errors-1.png" alt="Se comparan las probabilidades de los dos errores con dos tamaños muestrales." width="633.6"><p class="caption">
+Figure 9.9: Errores según el umbral para n igual a 16 y a 30.
+</p>
+</div>
 </div>
 </div>
 <div id="hipótesis-simples-vs.-hipótesis-compuestas" class="section level2" number="9.12">
 <h2>
 <span class="header-section-number">9.12</span> Hipótesis simples vs. hipótesis compuestas<a class="anchor" aria-label="anchor" href="#hip%C3%B3tesis-simples-vs.-hip%C3%B3tesis-compuestas"><i class="fas fa-link"></i></a>
 </h2>
-<p>Hasta ahora hemos tratado el caso más sencillo de contraste: dos hipótesis simples. En la práctica, las situaciones realmente interesantes conllevan -al menos- una hipótesis compuesta. Uno de los contrastes de hipótesis más habituales consiste en:</p>
+<p>Hasta ahora hemos trabajado principalmente con dos hipótesis simples. Veamos qué cambia cuando una de las hipótesis permite varias distribuciones.</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp; \mathrm{H}_{0}: \theta=\theta_{0} \\
@@ -1349,7 +1320,7 @@ Retomando ideas anteriores, un contraste debe pretender un compromiso razonable 
 \end{aligned}
 \]</span></p>
 <p>es decir, la hipótesis alternativa es la simple negación de la nula. Este contraste se conoce como el de la alternativa bilateral.</p>
-<p>Los conceptos de estadístico de test, de región crítica, de región de aceptación y de nivel de significación seguirán siendo los mismos. Ahora bien, como se verá a continuación, se debe ampliar la definición de potencia respecto al caso simple contra simple.</p>
+<p>La regla y su calibración bajo <span class="math inline">\(H_0\)</span> se definen como antes. Para una alternativa compuesta, calcularemos la potencia como función del parámetro.</p>
 <div id="caso-1-hipótesis-compuestas" class="section level3" number="9.12.1">
 <h3>
 <span class="header-section-number">9.12.1</span> Caso 1: Hipótesis compuestas<a class="anchor" aria-label="anchor" href="#caso-1-hip%C3%B3tesis-compuestas"><i class="fas fa-link"></i></a>
@@ -1363,32 +1334,32 @@ Retomando ideas anteriores, un contraste debe pretender un compromiso razonable 
 \]</span></p>
 <p>Observemos primero que ya no es consistente mantener una región crítica basada solo en la cola derecha de la distribución, como en el caso simple contra simple, que en resumen consistía en:</p>
 <div class="inline-table"><table class="table table-sm">
-<colgroup>
-<col width="44%">
-<col width="55%">
-</colgroup>
 <thead><tr class="header">
-<th align="left">Regió crítica</th>
-<th align="center"><span class="math inline">\(\mathrm{W}_{\alpha}=\{8,9,10\}\)</span></th>
+<th align="left">Región crítica</th>
+<th align="left"><span class="math inline">\(C=\{8,9,10\}\)</span></th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">Estadístic de test</td>
-<td align="center">
-<span class="math inline">\(\mathrm{T}=\)</span> nombre de femelles totals en els 10 nius</td>
+<td align="left">Estadístico de contraste</td>
+<td align="left">Número de hembras en los diez nidos</td>
 </tr>
 <tr class="even">
-<td align="left">Nivell de significació</td>
-<td align="center"><span class="math inline">\(\alpha=0.0547\)</span></td>
+<td align="left">Tamaño del contraste</td>
+<td align="left"><span class="math inline">\(0.0546875\)</span></td>
 </tr>
 </tbody>
 </table></div>
-<p>Ahora esta región ya no es adecuada. Basta con considerar el ejemplo de obtener una muestra con <span class="math inline">\(\mathrm{T}=0\)</span>. A pesar de ser sumamente improbable bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>, el criterio impone aceptar la hipótesis nula, en contra de otras hipótesis más plausibles (cualquier con p &lt; 0.5).</p>
+<p>Ahora esta región ya no es adecuada. Basta con considerar el ejemplo de obtener una muestra con <span class="math inline">\(\mathrm{T}=0\)</span>. A pesar de ser sumamente improbable bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>, la regla no rechaza la hipótesis nula, en contra de otras hipótesis más plausibles (cualquier con p &lt; 0.5).</p>
 <p>El sentido común indica que la región crítica debe abarcar ahora ambos extremos del soporte. Si tomamos por ejemplo:</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}=\{0,1,2,8,9,10\}
+C=\{0,1,2,8,9,10\}
 \]</span></p>
-<div class="inline-figure"><img src="images/cap9-RCSimpleVsComposta.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-two-tails"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-two-tails-1.png" alt="Barras de 0 a 2 y de 8 a 10 resaltadas en las dos colas." width="633.6"><p class="caption">
+Figure 9.10: Región crítica binomial bilateral bajo p igual a 0.5.
+</p>
+</div>
 <p>la suma siguiente (que corresponde a los valores destacados en la tabla):</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -1396,7 +1367,7 @@ Retomando ideas anteriores, un contraste debe pretender un compromiso razonable 
 &amp; =\left[\binom{10}{0}+\binom{10}{1}+\binom{10}{2}+\binom{10}{8}+\binom{10}{9}+\binom{10}{10}\right] 0.5^{10}
 \end{aligned}
 \]</span></p>
-<p>nos proporciona el nivel de significación de este test bilateral.</p>
+<p>da un tamaño bilateral de <span class="math inline">\(0.109375\)</span>.</p>
 </div>
 <div id="caso-2-hipótesis-compuestas" class="section level3" number="9.12.2">
 <h3>
@@ -1410,13 +1381,18 @@ Retomando ideas anteriores, un contraste debe pretender un compromiso razonable 
 \end{aligned}
 \]</span></p>
 <p>Ya no es consistente mantener una región crítica basada solo en la cola derecha de la distribución, como en el planteamiento original de este caso (que contrastaba una hipótesis simple contra otra simple).</p>
-<p>Para entenderlo se puede considerar por ejemplo una muestra con una media muestral de 5. A pesar de ser sumamente improbable bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>, dado que pertenece a la región de aceptación, el criterio impone aceptar la hipótesis nula, en contra de otras hipótesis más plausibles (cualquiera con <span class="math inline">\(\mu&lt;7\)</span>).</p>
+<p>Para entenderlo se puede considerar por ejemplo una muestra con una media muestral de 5. A pesar de ser sumamente improbable bajo <span class="math inline">\(\mathrm{H}_{0}\)</span>, dado que pertenece a la región de no rechazo, la regla no rechaza la hipótesis nula, en contra de otras hipótesis más plausibles (cualquiera con <span class="math inline">\(\mu&lt;7\)</span>).</p>
 <p>Nuevamente, el sentido común indica que la región crítica debe abarcar ahora ambos extremos del soporte. Si tomamos por ejemplo:</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}=(-\infty, 6.0131] \mathrm{U}[7.9869,+\infty)
+C=(-\infty, 6.0131] \mathrm{U}[7.9869,+\infty)
 \]</span></p>
 <p>Se obtiene <span class="math inline">\(\alpha=0.1\)</span>. En el cuadro siguiente se visualiza la región crítica y se evalúa el nivel de significación resultante:</p>
-<div class="inline-figure"><img src="images/cap9-RCHipotesisComposta.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-two-tails"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-two-tails-1.png" alt="Se destacan ambas colas de la distribución nula." width="633.6"><p class="caption">
+Figure 9.11: Región crítica normal de tamaño 0.10.
+</p>
+</div>
 <p>Simbólicamente, el nivel de significación de este test se calcula de la siguiente forma:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -1435,22 +1411,11 @@ f_{\bar{X}_{16}}(x)=\frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-7)^{2}}{2 \t
 <h2>
 <span class="header-section-number">9.13</span> Función de potencia<a class="anchor" aria-label="anchor" href="#funci%C3%B3n-de-potencia"><i class="fas fa-link"></i></a>
 </h2>
-<p>Una de las diferencias conceptuales más importantes entre el caso de una hipótesis simple contra otra simple y el caso con una alternativa compuesta se encuentra en la definición de potencia. En este segundo caso ya no se presenta un único posible valor del parámetro bajo la hipótesis alternativa, sino que se contempla todo un conjunto. En la mayoría de tests habituales, será un intervalo real o una unión de intervalos reales. Por ejemplo:</p>
+<p>Cuando la alternativa es compuesta, cada valor <span class="math inline">\(\theta\in\Theta_1\)</span> produce una probabilidad de rechazo distinta. La <strong>función de potencia</strong> recoge esas probabilidades para todo el espacio paramétrico:</p>
 <p><span class="math display">\[
-\mathrm{H}_{1}: \theta \neq \theta_{0}
+\beta(\theta)=P_\theta(T\in C), \qquad \theta\in\Theta.
 \]</span></p>
-<p>Desde el punto de vista de la estadística paramétrica clásica, una vez hecho el experimento aleatorio, <span class="math inline">\(\theta\)</span> presenta solo uno de los posibles valores dentro del subconjunto de la alternativa, aunque éste sea desconocido. Por tanto, la definición de potencia enunciada antes:</p>
-<p><span class="math display">\[
-\beta=\operatorname{prob} .\left(\operatorname{aceptar} \mathrm{H}_{1} / \mathrm{H}_{1}\right. \text { cierta) }
-\]</span></p>
-<p>no se puede calcular globalmente para toda <span class="math inline">\(\mathrm{H}_{1}\)</span>, sino que se debe distinguir cada uno de los valores posibles dentro de <span class="math inline">\(\mathrm{H}_{1}\)</span>. De ahí el interés de definir la función de potencia:</p>
-<p><span class="math display">\[
-\beta(\theta)=\operatorname{prob}\left(\operatorname{aceptar} \mathrm{H}_{1} / \theta \text { cierto }\right)
-\]</span></p>
-<p>donde <span class="math inline">\(\theta\)</span> es un valor cualquiera del parámetro, incluso valores correspondientes a <span class="math inline">\(\mathrm{H}_{0}\)</span>. Si <span class="math inline">\(\mathrm{H}_{0}\)</span> es simple (un solo parámetro <span class="math inline">\(\theta_{0}\)</span>), resultará:</p>
-<p><span class="math display">\[
-\beta\left(\theta_{0}\right)=\operatorname{prob}\left(\operatorname{aceptar} \mathrm{H}_{1} / \theta_{0} \text { cierto }\right)=\alpha
-\]</span></p>
+<p>Bajo la alternativa, <span class="math inline">\(\beta(\theta)\)</span> es la probabilidad de rechazar correctamente <span class="math inline">\(H_0\)</span>, y <span class="math inline">\(1-\beta(\theta)\)</span> es la probabilidad de error de tipo II. Bajo la nula, <span class="math inline">\(\beta(\theta)\)</span> es la probabilidad de error de tipo I en ese valor del parámetro. Si <span class="math inline">\(H_0\)</span> es simple, el tamaño es <span class="math inline">\(\beta(\theta_0)\)</span>. Si es compuesta, es <span class="math inline">\(\sup_{\theta\in\Theta_0}\beta(\theta)\)</span>.</p>
 <div id="caso-1-función-de-potencia" class="section level3" number="9.13.1">
 <h3>
 <span class="header-section-number">9.13.1</span> Caso 1: Función de potencia<a class="anchor" aria-label="anchor" href="#caso-1-funci%C3%B3n-de-potencia"><i class="fas fa-link"></i></a>
@@ -1459,10 +1424,20 @@ f_{\bar{X}_{16}}(x)=\frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-7)^{2}}{2 \t
 <p><span class="math display">\[
 1-\beta=p\left(3 \leq X \leq 7 / H_{1}\right)=\sum_{i=3}^{7} p\left(X=i / H_{1}\right)=\sum_{i=3}^{7}\binom{10}{i} p^{i}(1-p)^{10-i}
 \]</span></p>
-<p>dado que la región crítica es <span class="math inline">\(\mathrm{W}_{\alpha}=\{0,1,2,8,9,10\}\)</span>. En los cuadros siguientes se obtiene el valor de la potencia <span class="math inline">\((\beta)\)</span> inicialmente para <span class="math inline">\(p=0.6\)</span> y para <span class="math inline">\(p=0.8\)</span> (en el documento interactivo se puede variar arbitrariamente la proporción bajo <span class="math inline">\(\mathrm{H}_{1}\)</span>):</p>
-<div class="inline-figure"><img src="images/cap9-comparaProbs.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>La región crítica es <span class="math inline">\(C=\{0,1,2,8,9,10\}\)</span>. Los paneles comparan las distribuciones para <span class="math inline">\(p=0.6\)</span> y <span class="math inline">\(p=0.8\)</span>.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-power-points"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-power-points-1.png" alt="Dos paneles muestran la región de rechazo en las distribuciones para p igual a 0.6 y a 0.8." width="633.6"><p class="caption">
+Figure 9.12: Distribuciones binomiales para dos valores de la alternativa.
+</p>
+</div>
 <p>En el gráfico siguiente se representa la función de potencia para todo el rango de parámetros:</p>
-<div class="inline-figure"><img src="images/cap9-FuncPotencia1.png" alt="" width="60%" style="display: block; margin: auto;"></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-power"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-power-1.png" alt="La potencia es menor en p igual a 0.5 y aumenta hacia los extremos." width="633.6"><p class="caption">
+Figure 9.13: Función de potencia de la regla bilateral binomial.
+</p>
+</div>
 </div>
 <div id="caso-2-función-de-potencia" class="section level3" number="9.13.2">
 <h3>
@@ -1476,21 +1451,30 @@ f_{\bar{X}_{16}}(x)=\frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-7)^{2}}{2 \t
 &amp; =F_{z}\left(\frac{6.0131-\mu_{1}}{2.4 / \sqrt{16}}\right)+1-F_{z}\left(\frac{7.9869-\mu_{1}}{2.4 / \sqrt{16}}\right)
 \end{aligned}
 \]</span></p>
-<p>dado que la región crítica es <span class="math inline">\(\mathrm{W}_{\alpha}=(-\infty, 6,0131] \mathrm{U}[7,9869,+\infty)\)</span>.<br>
+<p>dado que la región crítica es <span class="math inline">\(C=(-\infty,6.0131]\cup[7.9869,+\infty)\)</span>.<br>
 En el cuadro siguiente se obtiene el valor de la potencia ( <span class="math inline">\(\beta\)</span> ) inicialmente para <span class="math inline">\(\mu=8.5\)</span>.</p>
-<p>En el documento interactivo representado en la imagen puede cambiar el valor de la alternativa y observar los cambios en los dos errores y en la potencia:</p>
-<div class="inline-figure"><img src="images/cap9-FuncPotencia2.png" alt="" width="60%" style="display: block; margin: auto;"></div>
-<p>En el gráfico siguiente se representan dos funciones de potencia, para <span class="math inline">\(\alpha=0.05, \sigma=\)</span> 2.4 y que respectivamente corresponden a <span class="math inline">\(n=16\)</span> (la situación de este caso 2) y a <span class="math inline">\(n=1\)</span>.
-En el documento interactivo representado en la imagen se pueden variar todos aquellos parámetros que afectan a <span class="math inline">\(\beta: \alpha, \sigma y n\)</span> y compararlos con la situación original.</p>
-<div class="inline-figure"><img src="images/cap9-FuncPotencia3.png" alt="" width="60%" style="display: block; margin: auto;"></div>
+<p>La curva muestra cómo cambia la potencia con el valor de la media.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-power"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-power-1.png" alt="La potencia alcanza su mínimo bajo la nula y sube a ambos lados." width="633.6"><p class="caption">
+Figure 9.14: Función de potencia bilateral para n igual a 16.
+</p>
+</div>
+<p>La figura compara las funciones de potencia bilateral para <span class="math inline">\(n=16\)</span> y <span class="math inline">\(n=1\)</span>, con <span class="math inline">\(\sigma=2.4\)</span> y un mismo nivel <span class="math inline">\(\alpha=0.10\)</span>.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-power-sample"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-power-sample-1.png" alt="Al aumentar n, la curva crece más rápidamente a ambos lados de la media nula." width="633.6"><p class="caption">
+Figure 9.15: Potencia bilateral con n igual a 16 y a 1 al mismo nivel.
+</p>
 </div>
 </div>
-<div id="tests-óptimos" class="section level2" number="9.14">
+</div>
+<div id="contrastes-óptimos" class="section level2" number="9.14">
 <h2>
-<span class="header-section-number">9.14</span> Tests óptimos<a class="anchor" aria-label="anchor" href="#tests-%C3%B3ptimos"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.14</span> Contrastes óptimos<a class="anchor" aria-label="anchor" href="#contrastes-%C3%B3ptimos"><i class="fas fa-link"></i></a>
 </h2>
 <p>En muchas situaciones aplicadas se pueden plantear diferentes reglas de decisión para resolver un mismo contraste, de modo que proporcionen un mismo error de tipo I. Es necesario entonces adoptar un criterio adicional para escoger cuál es el mejor test posible para resolver este contraste. Tal como hemos visto en el caso de hipótesis simple vs. simple, esto ocurre forzosamente por analizar el error de tipo II asociado a cada test. En el caso de una alternativa compuesta, esto lleva a estudiar el comportamiento de la función de potencia en todo el rango de parámetros asociados a la alternativa.</p>
-<p>El estudio de los tests que presentan propiedades óptimas desde el punto de vista de la potencia sobrepasa los objetivos marcados por este curso El lector interesado puede consultar alguna definición más en los complementos, aunque esta información no es estrictamente necesaria para seguir ni el resto de este tema ni los ulteriores. En los próximos capítulos solo se señalará, a título informativo, cuándo un test es óptimo desde el punto de vista de la potencia. En nuestro desarrollo es suficiente conocer que existen resultados generales en estadística matemática que permiten asegurar cuándo existe este tipo de test y cómo obtenerlo.</p>
+<p>En el apartado <a href="construcción-de-contrastes-de-hipótesis.html#u10-construccion">Construcción de contrastes de hipótesis</a> retomaremos esta comparación para estudiar cuándo una regla maximiza la potencia a un nivel dado.</p>
 </div>
 <div id="pruebas-bilaterales-y-pruebas-unilaterales" class="section level2" number="9.15">
 <h2>
@@ -1529,7 +1513,7 @@ En el documento interactivo representado en la imagen se pueden variar todos aqu
 <td align="left"><span class="math inline">\(\mathrm{H}_{1}: \theta&lt;\theta_{0}\)</span></td>
 </tr></tbody>
 </table></div>
-<p>Aunque esta última formulación está relacionada con los contrastes unilaterales simple contra compuesta anteriores, las dos hipótesis no son técnicamente equivalentes. A fin de simplificar la interpretación de los contrastes unilaterales, atendiendo a los casos que se tratan en este curso, se formulan los contrastes de esta última manera (compuesta contra compuesta) y se toma el nivel de significación como si fuera el del contraste simple contra compuesta.</p>
+<p>Una nula compuesta abarca más distribuciones que la nula puntual en la frontera. Para calibrar una regla con nula compuesta buscamos el máximo riesgo de error de tipo I. En los dos ejemplos de cola derecha, la probabilidad de rechazo aumenta con <span class="math inline">\(p\)</span> o con <span class="math inline">\(\mu\)</span>, así que el máximo dentro de la nula se alcanza en la frontera. Por eso el cálculo coincide aquí con el de la nula puntual en ese valor.</p>
 <p>En cualquier caso, es importante entender que solo se ha resuelto uno de los tres contrastes (bilateral o unilateral) con un conjunto de datos concreto. Por ejemplo, es incorrecto desde el punto de vista metodológico comenzar contrastando bilateralmente y hacer después un test unilateral. El contraste que se debe emplear debe decidirse con base en conocimientos previos del problema, o bien siguiendo la cuestión de interés aplicado que se quiere responder.</p>
 <div id="caso-1-prueba-unilateral" class="section level3" number="9.15.1">
 <h3>
@@ -1542,14 +1526,19 @@ En el documento interactivo representado en la imagen se pueden variar todos aqu
 &amp; \mathrm{H}_{1}: \mathrm{p}&gt;0.5
 \end{aligned}
 \]</span></p>
-<p>Respecto al caso general se sustituye el parámetro genérico <span class="math inline">\(\theta\)</span> por p, y el valor <span class="math inline">\(\theta_{0}=0.5\)</span>. Tomando la región crítica como <span class="math inline">\(\mathrm{W}_{\alpha}=\{8,9,10\}\)</span>, en el cuadro siguiente se presenta el nivel de significación:</p>
-<div class="inline-figure"><img src="images/cap9-comparaProbs.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>Para <span class="math inline">\(C=\{8,9,10\}\)</span>, el tamaño se obtiene en la frontera <span class="math inline">\(p=0.5\)</span> y es <span class="math inline">\(0.0546875\)</span>. La regla ilustra el cálculo del tamaño con nula compuesta.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-boundary"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-boundary-1.png" alt="Barras correspondientes a 8, 9 y 10 hembras destacadas bajo p igual a 0.5." width="633.6"><p class="caption">
+Figure 9.16: Cola binomial para la proporción nula menos favorable.
+</p>
+</div>
 </div>
 <div id="caso-2-prueba-unilateral" class="section level3" number="9.15.2">
 <h3>
 <span class="header-section-number">9.15.2</span> Caso 2: Prueba unilateral<a class="anchor" aria-label="anchor" href="#caso-2-prueba-unilateral"><i class="fas fa-link"></i></a>
 </h3>
-<p>El planteamiento siguiente se aproxima más a lo que realmente debería intentar aclarar la asociación de deportistas ADG. Si hacen caso a la fuerte sospecha de que la tasa de statdrolona ha aumentado, es más coherente plantear las siguientes hipótesis:</p>
+<p>El planteamiento siguiente se aproxima más a lo que realmente debería intentar aclarar la asociación de deportistas ADG. Si hacen caso a la fuerte sospecha de que la concentración de statdrolona ha aumentado, es más coherente plantear las siguientes hipótesis:</p>
 <p><span class="math display">\[
 \begin{aligned}
 &amp; \mathrm{H}_{0}: \mu \leq 7 \\
@@ -1558,17 +1547,27 @@ En el documento interactivo representado en la imagen se pueden variar todos aqu
 \]</span></p>
 <p>Tal como ya se ha planteado en el caso 1, ahora se debe considerar una región crítica basada en la cola derecha de la distribución. Se deja al lector razonar por qué debe ser así. Cuando se toma, por ejemplo:</p>
 <p><span class="math display">\[
-\mathrm{W}_{\alpha}=[7,9869,+\infty)
+C=[7.9869,+\infty)
 \]</span></p>
-<p>se obtiene <span class="math inline">\(\alpha=0.05\)</span>. En el cuadro siguiente se presenta la región crítica (en el documento interactivo se puede variar la región crítica y modificar por tanto el nivel de significación):</p>
-<div class="inline-figure"><img src="images/cap9-RCHipotesisComposta2.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>el tamaño es aproximadamente <span class="math inline">\(0.05\)</span>. La figura muestra la región crítica bajo la media nula menos favorable.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-boundary"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-boundary-1.png" alt="Se destaca la cola derecha de la densidad para media 7." width="633.6"><p class="caption">
+Figure 9.17: Región crítica unilateral bajo la media nula menos favorable.
+</p>
+</div>
 <p>Simbólicamente, se calcula:</p>
 <p><span class="math display">\[
 \alpha=p\left(\bar{X}_{16} \geq 7.9869 / H_{0}\right)=\int_{7.9869}^{\infty} \frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-7)^{2}}{2 \times 0.6^{2}}\right) d x=\\ = 1-F_{z}\left(\frac{7.9869-7}{2.4 / \sqrt{16}}\right)
 \]</span></p>
-<p>que nos proporciona el nivel de significación de este test unilateral. Así pues, no hay ninguna diferencia ni en el cálculo ni en el gráfico respecto a lo ya visto en el apartado de hipótesis simple contra simple. En relación con la potencia, se trata de una función que depende de la <span class="math inline">\(\mu\)</span> concreta de la hipótesis alternativa (simple), y por esta razón resulta:</p>
-<div class="inline-figure"><img src="images/cap9-PotenciaHipotesisComposta.png" alt="" width="90%" style="display: block; margin: auto;"></div>
-<p>Una observación final referente a este caso 2. En el planteamiento actual solo queda ya la arbitrariedad consistente en asumir una <span class="math inline">\(\sigma=2.4\)</span> poblacional fija. En el tema <span class="math inline">\(10\)</span>, se estudiará cómo abordar este estudio sin asumir más condición que el modelo de probabilidad Normal.</p>
+<p>La potencia es una función de <span class="math inline">\(\mu\)</span>. Para cada alternativa <span class="math inline">\(\mu&gt;7\)</span> calculamos la probabilidad de superar el mismo valor crítico, con la distribución de la media bajo ese valor de <span class="math inline">\(\mu\)</span>.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-composite-power"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-composite-power-1.png" alt="La probabilidad de rechazo aumenta con la media y alcanza 0.05 en la frontera." width="633.6"><p class="caption">
+Figure 9.18: Función de potencia unilateral con frontera nula en 7.
+</p>
+</div>
+<p>La varianza conocida simplifica este ejemplo. El bloque de contrastes de una muestra recuperará el problema cuando la varianza se estima.</p>
 </div>
 </div>
 <div id="elección-del-nivel-de-significación" class="section level2" number="9.16">
@@ -1580,24 +1579,13 @@ En el documento interactivo representado en la imagen se pueden variar todos aqu
 <p>No obstante, no hay ninguna razón científica que indique que estos valores son forzosamente los más adecuados. Ya hemos visto que la potencia tiene también una importancia capital cuando hay que calificar la bondad del test, sin olvidar la influencia que tiene el tamaño de la muestra sobre <span class="math inline">\(1-\beta\)</span>. La metodología más razonable es obtener el p-valor y, si es posible, definir antes de la obtención de la muestra una diferencia mínima significativa que garantice la potencia deseada (definiremos a continuación estos dos conceptos). Solo con estas tres cantidades el contraste queda satisfactoriamente planteado.</p>
 <p>Desde nuestro punto de vista, hoy en día, exponer las conclusiones de cualquier estudio solo a partir de un nivel de significación fijo para todos los contrastes es un procedimiento estadístico muy rudimentario.</p>
 </div>
-<div id="el-p-valor" class="section level2" number="9.17">
+<div id="u9-pvalor" class="section level2" number="9.17">
 <h2>
-<span class="header-section-number">9.17</span> El p-valor<a class="anchor" aria-label="anchor" href="#el-p-valor"><i class="fas fa-link"></i></a>
+<span class="header-section-number">9.17</span> El p-valor<a class="anchor" aria-label="anchor" href="#u9-pvalor"><i class="fas fa-link"></i></a>
 </h2>
-<p>La elección del nivel de significación, tal como se ha comentado anteriormente, es en cierta manera arbitraria. Sin embargo, una vez obtenida la muestra, se puede calcular una cantidad que sí permite resumir el resultado del experimento de manera objetiva. Esta cantidad es el p-valor, que corresponde al nivel de significación más pequeño posible que se puede elegir, para el cual todavía se aceptaría la hipótesis alternativa con las observaciones actuales. Cualquier nivel de significación elegido inferior al p-valor (simbólicamente <span class="math inline">\(\mathrm{p}_{\mathrm{v}}\)</span>) conlleva aceptar <span class="math inline">\(\mathrm{H}_{0}\)</span>. Obviamente, como es una probabilidad, se cumple que:</p>
-<p><span class="math display">\[
-0 \leq p_{v} \leq 1
-\]</span></p>
-<p>El p-valor es una medida directa de lo inverosímil que resulta obtener una muestra como la actual si es cierta <span class="math inline">\(\mathrm{H}_{0}\)</span>. Los valores pequeños indican que es muy infrecuente obtener una muestra como la actual, en cambio, los valores altos muestran que es frecuente. El p-valor se utiliza para indicar cuánto (o cuán poco) contradice la muestra actual la hipótesis alternativa.</p>
-<p>Informar sobre cuál es el p-valor tiene la ventaja de permitir que cualquiera decida qué hipótesis acepta basándose en su propio nivel de riesgo <span class="math inline">\(\boldsymbol{\alpha}\)</span>. Esto no es posible cuando se informa, como ha sido tradicional, indicando solo el resultado de la decisión, es decir, aceptando o rechazando <span class="math inline">\(\mathrm{H}_{0}\)</span> con un <span class="math inline">\(\alpha\)</span> fijo.</p>
-<p>Cuando se proporciona el p-valor obtenido con la muestra actual, la decisión se hace según la siguiente regla:</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp; \text { si } \mathrm{p}_{\mathrm{v}} \leq \alpha, \text { aceptar } \mathrm{H}_{1} \\
-&amp; \text { si } \mathrm{p}_{\mathrm{v}}&gt;\alpha, \text { aceptar } \mathrm{H}_{0}
-\end{aligned}
-\]</span></p>
-<p>Desde el punto de vista práctico, algunos paquetes estadísticos proporcionan en sus listados el “significance level”, cuya traducción literal es “nivel de significación”, cuando en muchas ocasiones se refieren en realidad al p-valor (“p-value”).</p>
+<p>El <strong>p-valor</strong> es la probabilidad, bajo la hipótesis nula, de obtener un estadístico tan extremo como el observado o más, según la dirección del contraste. Para una nula compuesta usamos el supremo de esa probabilidad sobre los valores nulos. En los ejemplos unilaterales siguientes el supremo se alcanza en la frontera.</p>
+<p>Con una familia anidada de regiones críticas, el p-valor es el ínfimo de los niveles nominales a los que rechazaríamos <span class="math inline">\(H_0\)</span> con la muestra observada. Con la convención usada aquí, rechazamos <span class="math inline">\(H_0\)</span> si <span class="math inline">\(p_{\mathrm v}\le\alpha\)</span>. Elegimos <span class="math inline">\(\alpha\)</span> antes de examinar los datos.</p>
+<p>Un p-valor pequeño indica que el resultado es difícil de conciliar con la distribución nula según el criterio de extremidad elegido. Un p-valor grande deja abierta la compatibilidad con los datos. La decisión depende del nivel fijado y el p-valor tampoco expresa la magnitud del efecto.</p>
 <div id="caso-1-cálculo-del-p-valor-prueba-unilateral" class="section level3" number="9.17.1">
 <h3>
 <span class="header-section-number">9.17.1</span> Caso 1: Cálculo del p-valor (prueba unilateral)<a class="anchor" aria-label="anchor" href="#caso-1-c%C3%A1lculo-del-p-valor-prueba-unilateral"><i class="fas fa-link"></i></a>
@@ -1609,23 +1597,27 @@ En el documento interactivo representado en la imagen se pueden variar todos aqu
 &amp; H_{1}: p&gt;0.5
 \end{aligned}
 \]</span></p>
-<p>Supongamos que, una vez obtenida la muestra de <span class="math inline">\(n=10\)</span> nidos, resulta que en seis de ellos el polluelo corresponde a una hembra. Hay que recordar primeramente que en este caso el estadístico de test T es una variable discreta, y por lo tanto no es posible obtener cualquier <span class="math inline">\(\alpha\)</span>.</p>
-<p>El p-valor es el menor <span class="math inline">\(\alpha\)</span> que permite aceptar <span class="math inline">\(\mathrm{H}_{1}\)</span>. Con la tabla siguiente:</p>
-<div class="inline-figure"><img src="images/cap9-comparaProbs.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>Supongamos que, una vez obtenida la muestra de <span class="math inline">\(n=10\)</span> nidos, resulta que en seis de ellos el polluelo corresponde a una hembra. Hay que recordar primeramente que en este caso el estadístico de contraste T es una variable discreta, y por tanto las regiones de esta familia solo pueden alcanzar ciertos tamaños.</p>
+<p>El p-valor es el menor <span class="math inline">\(\alpha\)</span> que permite rechazar <span class="math inline">\(H_0\)</span>. La figura señala la cola desde el valor observado.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-bin-p-tail"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-bin-p-tail-1.png" alt="La región desde seis hasta diez se destaca bajo la distribución nula." width="633.6"><p class="caption">
+Figure 9.19: Cola binomial para el p-valor asociado a seis hembras.
+</p>
+</div>
 <p>Se obtiene el p-valor asociado a <span class="math inline">\(\mathrm{T}=6\)</span> hembras. Consideremos principalmente los siguientes casos:</p>
 <ol style="list-style-type: decimal">
-<li>Si se escogiera <span class="math inline">\(\alpha=0.1719\)</span>, la región crítica correspondiente sería <span class="math inline">\(\mathrm{W}_{\alpha}=\{7,8,9,10\}\)</span>. Como no se incluyen 6 hembras, habría que aceptar <span class="math inline">\(H_{0}\)</span>. Por tanto, <span class="math inline">\(\alpha\)</span> no cumple la definición de p-valor, ya que se debe rechazar <span class="math inline">\(\mathrm{H}_{0}\)</span>: <span class="math inline">\(\mathrm{p}_{\mathrm{v}}\)</span> debe ser forzosamente mayor.</li>
-<li>Si se eligiera <span class="math inline">\(\alpha^{\prime}=0.3770\)</span>, la región crítica correspondiente sería <span class="math inline">\(W_{\alpha^{\prime}}=\{6,7,8,9,10\}\)</span>. Con <span class="math inline">\(\alpha^{\prime}\)</span> se rechazaría <span class="math inline">\(H_{0}\)</span>.</li>
-<li>Si se seleccionara <span class="math inline">\(\alpha^{\prime\prime}=0.6230\)</span>, la región crítica correspondiente sería <span class="math inline">\(\mathrm{W}_{\alpha^{\prime\prime}}=\{5,6,7,8,9,10\}\)</span>. Con <span class="math inline">\(\alpha^{\prime\prime}\)</span> también se rechazaría <span class="math inline">\(\mathrm{H}_{0}\)</span>.</li>
+<li>Si se escogiera <span class="math inline">\(\alpha=0.1719\)</span>, la región crítica correspondiente sería <span class="math inline">\(C=\{7,8,9,10\}\)</span>. Como no se incluyen 6 hembras, no se rechaza <span class="math inline">\(H_0\)</span>. Por tanto, <span class="math inline">\(\alpha\)</span> no cumple la definición de p-valor, ya que se debe rechazar <span class="math inline">\(\mathrm{H}_{0}\)</span>: <span class="math inline">\(p_{\mathrm v}\)</span> debe ser forzosamente mayor.</li>
+<li>Si se eligiera <span class="math inline">\(\alpha^{\prime}=0.3770\)</span>, la región crítica correspondiente sería <span class="math inline">\(C_{\alpha'}=\{6,7,8,9,10\}\)</span>. Con <span class="math inline">\(\alpha^{\prime}\)</span> se rechazaría <span class="math inline">\(H_{0}\)</span>.</li>
+<li>Si se seleccionara <span class="math inline">\(\alpha^{\prime\prime}=0.6230\)</span>, la región crítica correspondiente sería <span class="math inline">\(C_{\alpha''}=\{5,6,7,8,9,10\}\)</span>. Con <span class="math inline">\(\alpha^{\prime\prime}\)</span> también se rechazaría <span class="math inline">\(\mathrm{H}_{0}\)</span>.</li>
 </ol>
 <p>Observamos que <span class="math inline">\(\alpha^{\prime}&lt;\alpha^{\prime\prime}\)</span>, y entre los dos valores no es posible obtener ningún otro nivel de significación con el test que hemos planteado. Por tanto, <span class="math inline">\(\alpha^{\prime}\)</span> es el nivel de significación mínimo con el que rechazaríamos <span class="math inline">\(H_{0}\)</span> con la muestra actual o, dicho de otro modo, <span class="math inline">\(\alpha^{\prime}\)</span> es el p-valor.</p>
-<p>Este es el detalle de cómo se calcula el p-valor. Usualmente, de esto se encarga software especializado (un paquete estadístico, una hoja de cálculo,…), que devuelve simplemente la información <span class="math inline">\(\mathrm{p}_{\mathrm{v}}=0.3770\)</span>. Ahora bien, lo que no resuelve el programa es qué debe decidir finalmente el experimentador, es decir, en nuestro caso, da Souza o Calves.</p>
-<p>Pues bien, en este momento, se deberá comparar <span class="math inline">\(\mathrm{p}_{\mathrm{v}}\)</span> con el nivel de significación elegido a priori (por ejemplo, <span class="math inline">\(\alpha=0.05\)</span>):</p>
+<p>Este es el detalle de cómo se calcula el p-valor. Usualmente, de esto se encarga software especializado (un paquete estadístico, una hoja de cálculo,…), que devuelve simplemente la información <span class="math inline">\(p_{\mathrm v}=0.3770\)</span>. Ahora bien, lo que no resuelve el programa es qué debe decidir finalmente el experimentador, es decir, en nuestro caso, da Souza o Calves.</p>
+<p>Pues bien, en este momento, se deberá comparar <span class="math inline">\(p_{\mathrm v}\)</span> con el nivel de significación elegido a priori (por ejemplo, <span class="math inline">\(\alpha=0.05\)</span>):</p>
 <p><span class="math display">\[
-\mathrm{p}_{\mathrm{v}}=0.3770&gt;\alpha=0.05 \text { por tanto, aceptar } \mathbf{H}_{\mathbf{0}}.
+p_{\mathrm v}=0.3770&gt;\alpha=0.05 \text{ y no rechazamos } H_0.
 \]</span></p>
-<p>El valor de <span class="math inline">\(p_{v}\)</span> indica que hay una frecuencia del 37.7% de obtener muestras con T <span class="math inline">\(\geq 6\)</span> hembras bajo <span class="math inline">\(\mathrm{H}_{0}\)</span> y, por tanto, que no hay indicios suficientes de discrepancia entre la muestra obtenida y la hipótesis de da Souza consistente en que <span class="math inline">\(\mathrm{p} \leq 0.5\)</span>.</p>
-<p>Una vez más, hay que insistir en que <span class="math inline">\(\mathrm{p}_{\mathrm{v}}\)</span> es un valor objetivo -cualquier experimentador dará el mismo valor una vez obtenida la muestra-, mientras que <span class="math inline">\(\alpha\)</span> es subjetivo, elegido por el experimentador según su experiencia.</p>
+<p>Bajo la nula compuesta <span class="math inline">\(p\le0.5\)</span>, la probabilidad de observar al menos 6 hembras alcanza su máximo en <span class="math inline">\(p=0.5\)</span>, con valor <span class="math inline">\(0.3770\)</span>. Con <span class="math inline">\(\alpha=0.05\)</span>, la muestra aporta evidencia insuficiente para rechazar <span class="math inline">\(H_0\)</span>.</p>
 </div>
 <div id="caso-2-cálculo-del-p-valor-prueba-unilateral" class="section level3" number="9.17.2">
 <h3>
@@ -1635,18 +1627,23 @@ En el documento interactivo representado en la imagen se pueden variar todos aqu
 <p><span class="math display">\[
 \mathrm{H}_{0}: \mu \leq 7 \quad \text { contra } \quad \mathrm{H}_{1}: \mu&gt;7
 \]</span></p>
-<p>En el cuadro siguiente se presentan los datos obtenidos en el experimento, su media y la desviación estándar corregida, así como el p-valor y la decisión final según el nivel de significación 0.05. Como <span class="math inline">\(\mathrm{T}=8.54\)</span>, el p-valor corresponde a la cola de la curva Normal situada a la derecha de T. En el gráfico se superpone el color rojo del p-valor al verde de la zona correspondiente a <span class="math inline">\(\alpha\)</span> en la parte más extrema de la cola.</p>
-<div class="inline-figure"><img src="images/cap9-CalculPvalorUnilateral.png" alt="" width="90%" style="display: block; margin: auto;"></div>
-<p>Así pues, se rechaza <span class="math inline">\(\mathbf{H}_{0}\)</span>, ya que <span class="math inline">\(\alpha=0.05&gt;\mathrm{p}_{\mathrm{v}}=0.00513\)</span>. En el documento interactivo es posible elegir otros niveles de significación. Según el nivel elegido se aceptará o rechazará la hipótesis nula.</p>
+<p>La media observada es <span class="math inline">\(t_{\mathrm{obs}}=8.54\)</span>. La figura muestra el área de la cola derecha que empieza en el valor observado, usando como referencia la distribución nula en <span class="math inline">\(\mu=7\)</span>.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-p-one"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-p-one-1.png" alt="Área nula a la derecha de la media observada 8.54." width="633.6"><p class="caption">
+Figure 9.20: p-valor normal de cola derecha.
+</p>
+</div>
+<p>Así pues, se rechaza <span class="math inline">\(\mathbf{H}_{0}\)</span>, ya que <span class="math inline">\(\alpha=0.05&gt;p_{\mathrm v}=0.00513\)</span>. La comparación usa el nivel fijado antes del análisis.</p>
 <p>El cuadro anterior ilustra la relación entre los conceptos del p-valor y del nivel de significación, ahora bien, el lector NO debe extraer la conclusión de que debe ajustar <span class="math inline">\(\alpha\)</span> en ningún sentido: <span class="math inline">\(\alpha\)</span> se elige siempre a priori (antes del análisis), nunca en función de los datos (o del p-valor). Respecto al cálculo simbólico del p-valor, en el ejemplo se ajusta a la expresión siguiente:</p>
 <p><span class="math display">\[
 \begin{aligned}
-p v &amp; =p\left(\bar{X}_{16} \geq 8.54 / H_{0}\right) \\
+p_{\mathrm v} &amp; =p\left(\bar{X}_{16} \geq 8.54 / H_{0}\right) \\
 &amp; =\int_{8.54}^{\infty} \frac{1}{0.6 \sqrt{2 \pi}} \exp \left(-\frac{(x-7)^{2}}{2 \times 0.6^{2}}\right) d x \\
-&amp; =1-F_{z}\left(\frac{8.54-7}{0.6}\right)=0.0513
+&amp; =1-F_Z\left(\frac{8.54-7}{0.6}\right)=0.00513
 \end{aligned}
 \]</span></p>
-<p>En el documento interactivo se pueden cambiar los datos de los dieciséis atletas, lo que permite resolver algunas de las cuestiones planteadas más adelante. Alternativamente al p-valor, también se puede visualizar la potencia o el error de tipo II.</p>
+<p>Las dos aplicaciones web enlazadas permiten explorar cómo cambian las regiones y probabilidades al variar el contraste.</p>
 </div>
 <div id="caso-2-cálculo-del-p-valor-prueba-bilateral" class="section level3" number="9.17.3">
 <h3>
@@ -1656,21 +1653,26 @@ p v &amp; =p\left(\bar{X}_{16} \geq 8.54 / H_{0}\right) \\
 <p><span class="math display">\[
 \mathrm{H}_{0}: \mu=7 \quad \text { contra } \quad \mathrm{H}_{1}: \mu \neq 7
 \]</span></p>
-<p>El p-valor corresponde ahora a dos colas de la curva Normal: una es la misma que en el caso unilateral, es decir, la situada a la derecha de <span class="math inline">\(\mathrm{T}=8.54\)</span>, la segunda es la cola simétrica a la anterior respecto a <span class="math inline">\(\mu=7\)</span>, es decir, la cola izquierda situada en <span class="math inline">\(2 \mu-\mathrm{T}=5.46\)</span>. Como antes, en el cuadro se superpone el color rojo del p-valor al verde de la zona correspondiente a <span class="math inline">\(\alpha\)</span> en la parte más extrema de las dos colas. En el documento interactivo se pueden cambiar datos, el nivel de significación y el punto donde se calcula la potencia.</p>
-<div class="inline-figure"><img src="images/cap9-CalculPvalorBilateral.png" alt="" width="90%" style="display: block; margin: auto;"></div>
+<p>El p-valor corresponde a dos colas de la distribución normal centrada en <span class="math inline">\(\mu_0=7\)</span>. Una empieza en <span class="math inline">\(t_{\mathrm{obs}}=8.54\)</span> y la otra se extiende hasta el valor simétrico <span class="math inline">\(5.46\)</span>.</p>
+<div class="figure">
+<span style="display:block;" id="fig:u9-normal-p-two"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-normal-p-two-1.png" alt="Dos áreas nulas más allá de las medias 5.46 y 8.54." width="633.6"><p class="caption">
+Figure 9.21: p-valor normal bilateral.
+</p>
+</div>
 <p>El cálculo del p-valor se corresponde, con los datos originales, a:</p>
 <p><span class="math display">\[
 \begin{aligned}
-p v &amp; =p\left(\bar{X}_{16} \leq 5.46 / H_{0}\right)+p\left(\bar{X}_{16} \geq 8.54 / H_{0}\right) \\
+p_{\mathrm v} &amp; =p\left(\bar{X}_{16} \leq 5.46 / H_{0}\right)+p\left(\bar{X}_{16} \geq 8.54 / H_{0}\right) \\
 &amp; =\int_{-\infty}^{5.46} f_{\bar{X}_{16}}(x) d x+\int_{8.54}^{\infty} f_{\bar{X}_{16}}(x) d x \\
 &amp; =2 p\left(\bar{X}_{16} \geq 8.54 / H_{0}\right)=.01027
 \end{aligned}
 \]</span></p>
 <p>Así pues, se rechaza <span class="math inline">\(\mathbf{H}_{\mathbf{0}}\)</span>, puesto que:</p>
 <p><span class="math display">\[
-\alpha=0.05&gt;\mathrm{pv}=0.01027
+\alpha=0.05&gt;p_{\mathrm v}=0.01027
 \]</span></p>
-<p>En general, si la distribución del estadístico es continua, como en este caso, se puede calcular fácilmente el p-valor de la prueba bilateral a partir de la unilateral, y viceversa. Así, si designamos con <span class="math inline">\(\mathrm{p}_{uni}\)</span> y <span class="math inline">\(\mathrm{p}_{bil}\)</span>, respectivamente, los p-valores de la prueba unilateral y bilateral, tendremos que:</p>
+<p>Para este contraste bilateral simétrico de colas iguales, el p-valor bilateral es el doble de la menor probabilidad de cola. Si <span class="math inline">\(p_{\mathrm{uni}}\)</span> es el p-valor de un contraste unilateral concreto:</p>
 <ul>
 <li>Si <span class="math inline">\(\mathrm{p}_{uni} \leq 0.5\)</span>, entonces <span class="math inline">\(\mathrm{p}_{bil}=2 \mathrm{p}_{uni}\)</span>. Es decir, el p-valor es exactamente el doble que el de la prueba unilateral.</li>
 <li>Si <span class="math inline">\(\mathrm{p}_{uni}&gt;0.5\)</span>, entonces <span class="math inline">\(\mathrm{p}_{bil}=2(1-\mathrm{p}_{uni})\)</span>. Es decir, el p-valor es exactamente el doble que el complementario del p-valor de la prueba unilateral.</li>
@@ -1681,16 +1683,14 @@ p v &amp; =p\left(\bar{X}_{16} \leq 5.46 / H_{0}\right)+p\left(\bar{X}_{16} \geq
 <h2>
 <span class="header-section-number">9.18</span> Pruebas exactas y pruebas asintóticas<a class="anchor" aria-label="anchor" href="#pruebas-exactas-y-pruebas-asint%C3%B3ticas"><i class="fas fa-link"></i></a>
 </h2>
-<p>Los dos errores ( <span class="math inline">\(\alpha\)</span> y <span class="math inline">\(1-\beta\)</span> ) implicados en cualquier contraste son probabilidades que se basan en hipótesis sobre el parámetro que queremos contrastar. De manera similar a los intervalos de confianza (véase, por ejemplo, los intervalos para una proporción y para la media de una Normal), se pueden clasificar los tests en relación con la distribución empleada.</p>
-<p>Si se puede establecer explícitamente para cualquier tamaño de muestra <span class="math inline">\(N\)</span> qué distribución tiene el estadístico de test, y además es factible el cálculo de los errores, se obtendrá una fórmula válida para todo <span class="math inline">\(N\)</span>. Este es el caso de los dos ejemplos seguidos en este capítulo. Un test con estas características se denomina prueba exacta. La prueba t de Student para dos muestras y la prueba F de comparación de varianzas son ejemplos de uso cotidiano en experimentos reales.</p>
-<p>En otros casos, cuando existe dificultad para resolver el cálculo de los errores con la verdadera distribución del estadístico, se recurre a las propiedades en el límite de las distribuciones. Un recurso habitual es aplicar el teorema central del límite si la distribución del estadístico tiende a una Normal. En este segundo caso, el test obtenido solo será válido para valores grandes de <span class="math inline">\(N\)</span>, y entonces se denomina prueba asintótica. Los ejemplos más conocidos son las diferentes pruebas de Ji-cuadrado.</p>
+<p>Un contraste <strong>exacto</strong> se calibra a partir de la distribución finita del estadístico bajo la hipótesis nula y las condiciones del modelo. En distribuciones discretas, el tamaño puede quedar por debajo del nivel nominal. Un contraste <strong>asintótico</strong> usa una distribución límite como aproximación. La calidad del calibrado depende del modelo, del tamaño muestral y de la cola que se utiliza.</p>
 <div id="caso-1-test-asintótico" class="section level3" number="9.18.1">
 <h3>
 <span class="header-section-number">9.18.1</span> Caso 1: Test asintótico<a class="anchor" aria-label="anchor" href="#caso-1-test-asint%C3%B3tico"><i class="fas fa-link"></i></a>
 </h3>
-<p>Hasta el momento nos hemos basado para resolver los contrastes en la distribución exacta del estadístico <span class="math inline">\(T=\)</span> número de hembras en diez nidos, que es una Binomial <span class="math inline">\((n, p)\)</span>, con <span class="math inline">\(n=10\)</span> y <span class="math inline">\(p\)</span> desconocida. La distribución exacta de T nos permite calcular p-valores, potencias, etc. para cualquier tamaño de muestra <span class="math inline">\(n\)</span>. No obstante, los cálculos con la distribución Binomial se pueden aproximar mediante la distribución Normal a partir de tamaños de muestra de treinta o mayores. La distribución asintótica de <span class="math inline">\(T\)</span> es:</p>
+<p>El recuento binomial <span class="math inline">\(T\)</span> permite calcular la probabilidad exacta. Una alternativa es la aproximación normal, que suele mejorar cuando <span class="math inline">\(np\)</span> y <span class="math inline">\(n(1-p)\)</span> son suficientemente grandes. La precisión en las colas merece una comprobación separada.</p>
 <p><span class="math display">\[
-T \approx N(n p, \sqrt{n p(1-p)})
+T\approx N(np,np(1-p)).
 \]</span></p>
 <p>Por ejemplo, si se pretende contrastar:</p>
 <p><span class="math display">\[
@@ -1699,11 +1699,7 @@ T \approx N(n p, \sqrt{n p(1-p)})
 &amp; H_{1}: p \neq 0.5
 \end{aligned}
 \]</span></p>
-<p>con <span class="math inline">\(n=36\)</span>, bajo <span class="math inline">\(\mathrm{H}_{0} T\)</span> será aproximadamente <span class="math inline">\(N(18,3)\)</span>. En el documento interactivo se presenta un cuadro donde podemos comprobar las diferencias entre el p-valor exacto y el p-valor según la distribución asintótica para diferentes <span class="math inline">\(n\)</span> y diferentes valores de T. Por ejemplo, para <span class="math inline">\(n=36\)</span> y 28 hembras las diferencias son:</p>
-<p><span class="math display">\[
-\mathrm{p}_{\mathrm{v}}\text{ exacto }-\mathrm{p}_{\mathrm{v}}\text{ asintótico }=0.00119-0.00085&lt;0.004
-\]</span></p>
-<p>¿Qué interés tiene entonces la distribución asintótica si conocemos la exacta? La ventaja se sitúa en el terreno del cálculo: la distribución Normal es más fácil de usar computacionalmente tanto si se evalúa mediante tablas (y calculadora) como si se evalúa con el ordenador. En cambio, la fórmula de la densidad Binomial conlleva dificultades operativas con los factoriales cuando <span class="math inline">\(n&gt;30\)</span>.</p>
+<p>Con <span class="math inline">\(n=36\)</span>, bajo <span class="math inline">\(H_0\)</span> la aproximación es <span class="math inline">\(N(18,9)\)</span>. Para 28 hembras, el p-valor bilateral exacto es <span class="math inline">\(0.001193\)</span>. La aproximación normal sin corrección de continuidad es <span class="math inline">\(0.000858\)</span>. Al incluir el límite <span class="math inline">\(27.5\)</span> en la cola superior normal para aproximar <span class="math inline">\(P(T\ge28)\)</span>, obtenemos <span class="math inline">\(0.001542\)</span>. Los tres valores se calculan directamente con R.</p>
 </div>
 <div id="caso-2-test-exacto" class="section level3" number="9.18.2">
 <h3>
@@ -1711,7 +1707,7 @@ T \approx N(n p, \sqrt{n p(1-p)})
 </h3>
 <p>Ya se ha analizado anteriormente con detalle la distribución de la media de <span class="math inline">\(n\)</span> atletas cuando la variable observada es una Normal. En resumen, la densidad obtenida es una Normal de parámetros:</p>
 <p><span class="math display">\[
-\bar{X}_{n} \approx N(\mu, 2.4 / \sqrt{n})
+\bar{X}_{n} \sim N(\mu, 2.4^2/n)
 \]</span></p>
 <p>Por lo tanto, mediante esta distribución exacta del estadístico para cualquier tamaño de la muestra, se puede plantear sin la necesidad de aproximar a ninguna otra distribución el cálculo del p-valor, de la potencia, etc.</p>
 </div>
@@ -1724,45 +1720,35 @@ T \approx N(n p, \sqrt{n p(1-p)})
 <p><span class="math display">\[
 \mathrm{H}_{0}: \theta=\theta_{0} \quad \text { contra } \quad \mathrm{H}_{1}: \theta \neq \theta_{0}
 \]</span></p>
-<p>se puede resolver planteando el intervalo de confianza para <span class="math inline">\(\theta\)</span>, con coeficiente de confianza <span class="math inline">\(1-\alpha\)</span>. Supongamos que el intervalo obtenido es <span class="math inline">\([a ; b]\)</span>. Entonces, si:</p>
-<p><span class="math display">\[
-\begin{aligned}
-&amp; \text { si } \theta_{0} \in[a ; b] \text { aceptar } \mathrm{H}_{0} \\
-&amp; \text { si } \theta_{0} \notin[a ; b] \text { aceptar } \mathrm{H}_{1}
-\end{aligned}
-\]</span></p>
-<p>Este contraste tendrá como nivel de significación <span class="math inline">\(\alpha\)</span>. Es posible proporcionar incluso el p-valor si se ajusta la anchura del intervalo para que sea el más amplio posible y a la vez excluya <span class="math inline">\(\theta_{0}\)</span>.</p>
-<p>Inversamente, es posible utilizar la región crítica de un contraste para proporcionar una estimación por intervalo del parámetro. Los contrastes bilaterales corresponden a intervalos también bilaterales centrados, mientras que los contrastes unilaterales derechos corresponden a estimaciones unilaterales por exceso y los unilaterales izquierdos, a estimaciones por defecto.</p>
+<p>Tomemos un intervalo de confianza de cobertura al menos <span class="math inline">\(1-\alpha\)</span>. Para contrastar <span class="math inline">\(H_0:\theta=\theta_0\)</span>, rechazamos si <span class="math inline">\(\theta_0\)</span> queda fuera de ese intervalo. Cuando <span class="math inline">\(\theta=\theta_0\)</span>, esta regla rechaza con probabilidad como máximo <span class="math inline">\(\alpha\)</span>. Inversamente, para obtener un intervalo a partir de una familia de contrastes de nivel <span class="math inline">\(\alpha\)</span>, reunimos los valores <span class="math inline">\(\theta_0\)</span> que la regla correspondiente no rechaza.</p>
+<p>Para que esta dualidad reproduzca la misma decisión, hay que emparejar el método de cálculo, las colas y la convención en los extremos. En el contraste normal bilateral, el intervalo central corresponde a un reparto de <span class="math inline">\(\alpha/2\)</span> en cada cola. El contraste unilateral derecho se corresponde con un límite inferior de confianza. El izquierdo, con un límite superior.</p>
 <div id="caso-2-relación-con-los-intervalos-de-confianza" class="section level3" number="9.19.1">
 <h3>
 <span class="header-section-number">9.19.1</span> Caso 2: Relación con los intervalos de confianza<a class="anchor" aria-label="anchor" href="#caso-2-relaci%C3%B3n-con-los-intervalos-de-confianza"><i class="fas fa-link"></i></a>
 </h3>
 <p>En el tema anterior se ha estudiado el intervalo de confianza para la media de una distribución Normal. Continuando con las premisas que se han seguido hasta ahora en el caso de la statdrolona, deberemos considerar el intervalo para la medida cuando la varianza es conocida.</p>
 <p><span class="math display">\[
-\bar{X}_{16}-z_{\alpha / 2} \frac{\sigma}{\sqrt{n}} \leq \mu \leq \bar{X}_{16}+z_{\alpha / 2} \frac{\sigma}{\sqrt{n}}
-\]</span></p>
-<p>Si tomamos como nivel de confianza <span class="math inline">\(1-\alpha=0.95\)</span>, con los datos obtenidos resulta:</p>
-<p><span class="math display">\[
-8.54-1.959 \frac{2.4}{\sqrt{16}} \leq \mu \leq 8.54+1.959 \frac{2.4}{\sqrt{16}}
-\]</span></p>
-<p>Es decir, se obtiene el intervalo <span class="math inline">\([\mathbf{7 , 3 6 4 6};9.7154]\)</span>. Atendiendo a que la media bajo la hipótesis nula es <span class="math inline">\(\mu=7\)</span>, y que no está incluida en el intervalo anterior, se rechaza la hipótesis nula: la media es significativamente diferente de 7. Es la misma conclusión que la que hemos obtenido en el contraste bilateral anterior. Además, dado que se ha calculado un intervalo bilateral, la hipótesis alternativa correspondiente a este intervalo es también bilateral.</p>
+\bar{X}_{16}-z_{1-\alpha/2}\frac{\sigma}{\sqrt n}
+\le \mu \le
+\bar{X}_{16}+z_{1-\alpha/2}\frac{\sigma}{\sqrt n},
+\]</span>
+donde <span class="math inline">\(z_{1-\alpha/2}=\Phi^{-1}(1-\alpha/2)\)</span>. Con <span class="math inline">\(1-\alpha=0.95\)</span> y <span class="math inline">\(\bar x=8.54\)</span>, el intervalo es <span class="math inline">\([7.3640,9.7160]\)</span> ng/ml. El valor <span class="math inline">\(\mu_0=7\)</span> queda fuera del intervalo y el contraste bilateral rechaza <span class="math inline">\(H_0\)</span>. Es el mismo pivote del capítulo de estimación por intervalos.</p>
 </div>
 </div>
 <div id="tamaños-de-muestra.-diferencia-mínima-significativa" class="section level2" number="9.20">
 <h2>
 <span class="header-section-number">9.20</span> Tamaños de muestra. Diferencia mínima significativa<a class="anchor" aria-label="anchor" href="#tama%C3%B1os-de-muestra.-diferencia-m%C3%ADnima-significativa"><i class="fas fa-link"></i></a>
 </h2>
-<p>Una de las preguntas más frecuentes en estadística aplicada se refiere a cuál es el tamaño muestral más adecuado. En primer lugar, si la prueba es asintótica, <span class="math inline">\(N\)</span> debe ser suficientemente grande para que la distribución del estadístico bajo la hipótesis nula esté bien aproximada. En el caso de las aproximaciones normales, valores <span class="math inline">\(N \geq 30\)</span> son usualmente aceptados. Esta consideración no se aplica si la prueba es exacta.</p>
+<p>Cuando el contraste usa una distribución asintótica, hace falta una muestra que permita aproximar bien su ley nula. El tamaño necesario depende del modelo y del estadístico.</p>
 <p>El segundo aspecto que hay que considerar se refiere a la potencia deseada en el contraste. Pero la potencia varía en función del parámetro en los contrastes con alternativa compuesta, así que, para formular correctamente el problema, el experimentador debe proporcionar una cantidad adicional: la diferencia mínima significativa <span class="math inline">\(\Delta\)</span>.</p>
-<p>Para abreviar, ahora se detalla solo el contraste <span class="math inline">\(\mathrm{H}_{0}: \theta=\theta_{0}\)</span> contra <span class="math inline">\(\mathrm{H}_{0}: \theta \neq \theta_{0}\)</span>, pero la base conceptual es parecida para las alternativas unilaterales.</p>
-<p>El significado de <span class="math inline">\(\Delta\)</span> es entonces el siguiente: el experimentador considera que no es importante en la práctica equivocarse aceptando la hipótesis nula (es decir, cometer un error de tipo II) en el rango de alternativas situadas en el intervalo <span class="math inline">\((\theta_{0}-\Delta ; \theta_{0}+\Delta)\)</span>. En cambio, <span class="math inline">\(\theta_{0} \pm \Delta\)</span> son los dos primeros puntos, a medida que <span class="math inline">\(\theta\)</span> se aleja de la hipótesis nula, que el experimentador considera importante diferenciar de <span class="math inline">\(\theta_{0}\)</span>. Es justamente en estos dos puntos donde se ajusta el tamaño de la muestra para garantizar la potencia deseada. Lógicamente, la potencia será todavía más alta si la alternativa finalmente cierta está aún a mayor distancia que <span class="math inline">\(\Delta\)</span>.</p>
+<p>Usamos como ejemplo <span class="math inline">\(H_0:\theta=\theta_0\)</span> frente a <span class="math inline">\(H_1:\theta\ne\theta_0\)</span>. La diferencia mínima significativa <span class="math inline">\(\Delta\)</span> representa el menor efecto de interés práctico para el diseño. Fijaremos la potencia deseada en <span class="math inline">\(\theta_0\pm\Delta\)</span>. En el ejemplo normal bilateral con varianza conocida, al aumentar la distancia a <span class="math inline">\(\theta_0\)</span> aumenta la potencia.</p>
 <p>La elección concreta del valor de <span class="math inline">\(\Delta\)</span> depende de cada situación aplicada, pero en cualquier caso es una cantidad elegida por el experimentador, no dictada por una regla estadística.</p>
 <p>Una vez elegidos <span class="math inline">\(\Delta\)</span> y la potencia deseada en ese punto, es posible indicar cuál es el tamaño mínimo de la muestra para resolver adecuadamente el problema. En algunos casos requerirá un experimento piloto antes de proceder con el experimento definitivo.</p>
 <div id="caso-2-cálculo-del-tamaño-de-la-muestra" class="section level3" number="9.20.1">
 <h3>
 <span class="header-section-number">9.20.1</span> Caso 2: Cálculo del tamaño de la muestra<a class="anchor" aria-label="anchor" href="#caso-2-c%C3%A1lculo-del-tama%C3%B1o-de-la-muestra"><i class="fas fa-link"></i></a>
 </h3>
-<p>El estadístico de test de este caso (la media de los atletas) tiene una distribución exacta conocida para todo <span class="math inline">\(n\)</span> que se ha descrito anteriormente. Por lo tanto, aquí el experimentador debe elegir la diferencia mínima significativa (<span class="math inline">\(\boldsymbol{\Delta}\)</span>) y la potencia (<span class="math inline">\(\boldsymbol{\beta}\)</span>) para determinar el tamaño de la muestra adecuado. Supongamos que se quiere hacer el contraste bilateral:</p>
+<p>El estadístico de contraste de este caso (la media de los atletas) tiene una distribución exacta conocida para todo <span class="math inline">\(n\)</span> que se ha descrito anteriormente. Por lo tanto, aquí el experimentador debe elegir la diferencia mínima significativa (<span class="math inline">\(\boldsymbol{\Delta}\)</span>) y la potencia (<span class="math inline">\(\boldsymbol{\beta}\)</span>) para determinar el tamaño de la muestra adecuado. Supongamos que se quiere hacer el contraste bilateral:</p>
 <p><span class="math display">\[
 \mathrm{H}_{0}: \mu=7 \quad \text { contra } \quad \mathrm{H}_{1}: \mu \neq 7
 \]</span></p>
@@ -1774,28 +1760,29 @@ T \approx N(n p, \sqrt{n p(1-p)})
 <p><span class="math display">\[
 \mu_{0}-\Delta=6.2 \quad \mu_{0}+\Delta=7.8
 \]</span></p>
-<p>Estos son los dos primeros valores (menor y mayor que <span class="math inline">\(\mu_{0}=7\)</span>, respectivamente) que el experimentador no quiere que se confundan con <span class="math inline">\(\mathrm{H}_{0}\)</span>, excepto con un error del 10%. Por tanto, se debe aislar el valor de <span class="math inline">\(n\)</span> que cumpla las siguientes condiciones simultáneamente:</p>
+<p>El estadístico es <span class="math inline">\(Z=(\bar X_n-\mu_0)\sqrt n/\sigma\)</span> y la región crítica es <span class="math inline">\(|Z|\ge z_{1-\alpha/2}\)</span>. Bajo <span class="math inline">\(\mu=\mu_0+\Delta\)</span>, <span class="math inline">\(Z\)</span> sigue una <span class="math inline">\(N(d_n,1)\)</span>, con <span class="math inline">\(d_n=\Delta\sqrt n/\sigma\)</span>. Por simetría, la potencia es la misma en <span class="math inline">\(\mu_0-\Delta\)</span>. Buscamos el primer entero <span class="math inline">\(n\)</span> para el que</p>
 <p><span class="math display">\[
-\left\{\begin{array}{l}
-p\left(\left|\bar{X}_{n}-\mu\right| \sqrt{n} / \sigma \geq z_{\alpha / 2} / \mathrm{H}_{0}\right)=\alpha \\
-p\left(\left|\bar{X}_{n}-\mu\right| \sqrt{n} / \sigma \geq z_{\alpha / 2} / \mathrm{H}_{1 \Delta}\right)=\beta
-\end{array}\right.
+\Phi(-z_{1-\alpha/2}-d_n)+1-\Phi(z_{1-\alpha/2}-d_n)\ge 0.90.
 \]</span></p>
-<p><span class="math inline">\(\mathrm{H}_{1 \Delta}\)</span> corresponde a la hipótesis simple <span class="math inline">\(\mu=\mu_{0}+\Delta\)</span> (7.8 en el ejemplo). Atendiendo a la distribución de la media de <span class="math inline">\(n\)</span> atletas bajo cada una de las hipótesis, la única incógnita es <span class="math inline">\(n\)</span>. Las constantes <span class="math inline">\(z_{\alpha / 2}\)</span> y <span class="math inline">\(z_{1-\beta}\)</span> corresponden a las colas derechas siguientes de la variable aleatoria Normal tipificada Z:</p>
+<p>Si la cola opuesta al efecto aporta poco, podemos despejar <span class="math inline">\(n\)</span> con una sola cola. Para una potencia objetivo <span class="math inline">\(b\)</span> resulta</p>
 <p><span class="math display">\[
-p\left(Z \geq z_{\alpha / 2}\right)=\alpha / 2 \quad p\left(Z \geq z_{1-\beta}\right)=1-\beta
+n\approx \left(\frac{\sigma(z_b+z_{1-\alpha/2})}{\Delta}\right)^2.
 \]</span></p>
-<p>Cuando se resuelve el sistema de ecuaciones anterior se obtiene la fórmula que proporciona el tamaño deseado:</p>
-<p><span class="math display">\[
-n=\left\{\frac{\sigma\left(z_{1-\beta}+z_{\alpha / 2}\right)}{\Delta}\right\}^{2}
-\]</span></p>
-<p>Sustituyendo por los valores concretos del ejemplo:</p>
-<p><span class="math display">\[
-n=\{2.4(1.645+1.960)/0.8\}^{2}=116.964
-\]</span></p>
-<p>Redondeando, el tamaño debe ser de 117 atletas. En el cuadro siguiente se muestra el tamaño de la muestra en función de la diferencia mínima significativa deseada, junto con otros parámetros que afectan el problema:</p>
-<div class="inline-figure"><img src="images/cap9-SampleSize_i_MDS.png" alt="" width="90%" style="display: block; margin: auto;"></div>
-<p>Para los valores extremos de <span class="math inline">\(\alpha(0)\)</span> y de <span class="math inline">\(\beta(1)\)</span>, el valor del tamaño de la muestra se hace infinito y no se puede representar en el cuadro anterior.</p>
+<p>Con <span class="math inline">\(\sigma=2.4\)</span>, <span class="math inline">\(\Delta=0.8\)</span> y <span class="math inline">\(z_{0.90}=1.28155\)</span>, la aproximación da <span class="math inline">\(94.57\)</span>. La comprobación de las dos colas da una potencia de <span class="math inline">\(0.89828\)</span> con <span class="math inline">\(n=94\)</span> y de <span class="math inline">\(0.90130\)</span> con <span class="math inline">\(n=95\)</span>. Por tanto, el mínimo es <strong>95 atletas</strong>.</p>
+<div class="sourceCode" id="cb120"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">n_u9</span> <span class="op">&lt;-</span> <span class="fl">60</span><span class="op">:</span><span class="fl">130</span></span>
+<span><span class="va">z_u9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">qnorm</a></span><span class="op">(</span><span class="fl">0.975</span><span class="op">)</span></span>
+<span><span class="va">d_u9</span> <span class="op">&lt;-</span> <span class="fl">0.8</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/MathFun.html">sqrt</a></span><span class="op">(</span><span class="va">n_u9</span><span class="op">)</span> <span class="op">/</span> <span class="fl">2.4</span></span>
+<span><span class="va">pot_u9</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="op">-</span><span class="va">z_u9</span> <span class="op">-</span> <span class="va">d_u9</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/stats/Normal.html">pnorm</a></span><span class="op">(</span><span class="va">z_u9</span> <span class="op">-</span> <span class="va">d_u9</span>, lower.tail <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html">plot</a></span><span class="op">(</span><span class="va">n_u9</span>, <span class="va">pot_u9</span>, type <span class="op">=</span> <span class="st">"l"</span>, lwd <span class="op">=</span> <span class="fl">2</span>,</span>
+<span>     xlab <span class="op">=</span> <span class="st">"Tamaño muestral"</span>, ylab <span class="op">=</span> <span class="st">"Potencia en el efecto de referencia"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/abline.html">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fl">0.90</span>, v <span class="op">=</span> <span class="fl">95</span>, lty <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<div class="figure">
+<span style="display:block;" id="fig:u9-tamano-normal"></span>
+<img src="FundamentosInferencia-completo_files/figure-html/u9-tamano-normal-1.png" alt="Curva creciente con una línea horizontal en el 90 por ciento y una vertical en 95 observaciones." width="672"><p class="caption">
+Figure 9.22: Potencia bilateral en función del tamaño muestral.
+</p>
+</div>
 </div>
 </div>
 <div id="esquema-de-un-contraste-correctamente-planteado" class="section level2" number="9.21">
@@ -1809,20 +1796,24 @@ n=\{2.4(1.645+1.960)/0.8\}^{2}=116.964
 <col width="50%">
 </colgroup>
 <thead><tr class="header">
-<th align="left">1) nivel de significación <span class="math inline">\(\boldsymbol{\alpha}\)</span>
-</th>
-<th align="left">Si no se tiene un criterio definido, se utilizará el estándar <span class="math inline">\(\alpha=\)</span> <br> 0.05.</th>
+<th align="left">Cantidad de diseño</th>
+<th align="left">Cómo elegirla</th>
 </tr></thead>
 <tbody>
 <tr class="odd">
-<td align="left">2) diferencia mínima <br> significativa <span class="math inline">\(\Delta\)</span>
+<td align="left">Nivel de significación <span class="math inline">\(\alpha\)</span>
 </td>
-<td align="left">Elegida sobre la base de la experiencia en el campo <br> concreto de aplicación.</td>
+<td align="left">Fija un límite para el riesgo de error de tipo I, de acuerdo con las consecuencias de la decisión.</td>
 </tr>
 <tr class="even">
-<td align="left">3) potencia deseada en el <br> punto a distancia <span class="math inline">\(\Delta\)</span>
+<td align="left">Diferencia mínima significativa <span class="math inline">\(\Delta\)</span>
 </td>
-<td align="left">Si no se tiene un criterio definido, se tomará <span class="math inline">\(\beta=0.8\)</span> para <br><span class="math inline">\(\alpha=0.05\)</span>.</td>
+<td align="left">Identifica el menor efecto que interesa detectar.</td>
+</tr>
+<tr class="odd">
+<td align="left">Potencia deseada en <span class="math inline">\(\theta_0\pm\Delta\)</span>
+</td>
+<td align="left">Fija la probabilidad deseada de detección. Valores como <span class="math inline">\(0.80\)</span> o <span class="math inline">\(0.90\)</span> pueden orientar el diseño.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1832,14 +1823,14 @@ n=\{2.4(1.645+1.960)/0.8\}^{2}=116.964
 <h2>
 <span class="header-section-number">9.22</span> Significación estadística y significación aplicada<a class="anchor" aria-label="anchor" href="#significaci%C3%B3n-estad%C3%ADstica-y-significaci%C3%B3n-aplicada"><i class="fas fa-link"></i></a>
 </h2>
-<p>Al final de este tema resulta conveniente distinguir entre significación estadística y significación aplicada. Cuando se resuelve un contraste de hipótesis se indica que hay significación estadística (S.E.) como sinónimo de aceptación de la hipótesis alternativa. A lo largo de este tema se ha visto, en síntesis, que la S.E. se produce cuando los datos obtenidos en el experimento real y la hipótesis nula presentan una discrepancia que no se atribuye al azar, excepto en el porcentaje de casos marcado por el nivel de significación elegido.</p>
-<p>Usualmente, el límite entre la S.E. y la no significación (que técnicamente corresponde a la frontera de la región crítica) depende de la variabilidad del estadístico de test utilizado. Aquí interviene pues de manera directa el tamaño de la muestra <span class="math inline">\(N\)</span> y la varianza del estadístico, como también se ha visto en los dos casos presentados.</p>
+<p>Hay significación estadística al nivel fijado cuando la regla rechaza <span class="math inline">\(H_0\)</span>. El procedimiento acota la frecuencia de falsos rechazos bajo el modelo nulo.</p>
+<p>Usualmente, el límite entre la S.E. y la no significación (que técnicamente corresponde a la frontera de la región crítica) depende de la variabilidad del estadístico de contraste utilizado. Aquí interviene pues de manera directa el tamaño de la muestra <span class="math inline">\(N\)</span> y la varianza del estadístico, como también se ha visto en los dos casos presentados.</p>
 <p>En determinadas situaciones, la variabilidad del estadístico es muy pequeña, de modo que el contraste es muy sensible a desviaciones pequeñas de la hipótesis nula. Puede suceder entonces que, cuando se obtienen los datos, el contraste señale que hay S.E., pero que la desviación respecto a la hipótesis nula sea irrelevante desde el punto de vista práctico. La conclusión es que conviene analizar esta significación aplicada (S.A.) cuando se hace un contraste de hipótesis. En muchos casos, la manera más sencilla es obtener el intervalo de confianza adecuado e interpretar la información del contraste junto con la del intervalo.</p>
 <p>En resumen, cuando se aplica cualquier contraste no debemos conformarnos con la simple lectura del p-valor y decidir en consecuencia, sino que:</p>
 <ul>
 <li>si se ha detectado S.E., hay que valorar la S.A., por ejemplo, mediante un intervalo de confianza. Puede haber S.E. pero que no haya S.A.<br>
 </li>
-<li>si no se ha detectado S.E., hay que valorar si el tamaño de la muestra es suficiente para detectar (estadísticamente) las diferencias deseadas por el experimentador. Puede que no haya S.E. por un tamaño de muestra inadecuado y, por tanto, no se podría concluir sobre la S.A. Si el tamaño de la muestra es suficiente y no hay S.E., entonces tampoco hay S.A.</li>
+<li>Si el contraste no rechaza <span class="math inline">\(H_0\)</span>, examina qué efectos siguen siendo compatibles con el intervalo. Una potencia de diseño alta para un efecto de referencia no basta para establecer que el efecto sea irrelevante.</li>
 </ul>
 <div id="caso-2-significación-estadística-y-aplicada" class="section level3" number="9.22.1">
 <h3>
@@ -1850,10 +1841,9 @@ n=\{2.4(1.645+1.960)/0.8\}^{2}=116.964
 \mathrm{H}_{0}: \mu=7 \quad \text { contra } \quad \mathrm{H}_{1}: \mu \neq 7
 \]</span></p>
 <p>ya hemos visto que la conclusión, para <span class="math inline">\(\alpha=0.05\)</span>, era indicar que hay significación estadística.</p>
-<p>Supongamos que los fisiólogos aceptan que las diferencias en el nivel de la hormona son relevantes cuando hay más de <span class="math inline">\(0.2 \mathrm{ng} / \mathrm{ml}\)</span> de diferencia en la media de la población. El intervalo bilateral en la muestra anterior es:<br>
-y permite afirmar que también hay significación aplicada.<br>
-Supongamos que la población tuviera una desviación estándar de <span class="math inline">\(0.1 \mathrm{ng} / \mathrm{ml}\)</span> (en lugar de la 2.4 planteada hasta ahora), y se hubiera obtenido una media igual a 7.13. El contraste de hipótesis detectaría entonces igualmente que hay S.E., pero en cambio cuando se observa el intervalo de confianza:</p>
-<p>Habría que concluir que no hay S.A. En este segundo caso, la varianza tan pequeña permite que el contraste sea muy sensible a pequeñas variaciones de la media. La S.E. en este último ejemplo no resulta relevante en la práctica.</p>
+<p>Supongamos que una diferencia respecto de 7 es relevante si supera <span class="math inline">\(0.2\)</span> ng/ml en valor absoluto. El intervalo <span class="math inline">\([7.3640,9.7160]\)</span> queda enteramente por encima de <span class="math inline">\(7.2\)</span>. En este caso, el efecto que indican los datos también es relevante según el margen fijado.</p>
+<p>Si, en cambio, <span class="math inline">\(\sigma=0.1\)</span>, <span class="math inline">\(n=16\)</span> y <span class="math inline">\(\bar x=7.13\)</span>, el intervalo sería <span class="math inline">\([7.0810,7.1790]\)</span>. El contraste bilateral rechaza la igualdad con 7 al 5%. El intervalo está dentro del margen práctico <span class="math inline">\([6.8,7.2]\)</span>, lo que permite interpretar la magnitud del efecto en ese contexto.</p>
+<p>Practica estas decisiones en los <a href="ex-contrastes.html#ex-contrastes">ejercicios resueltos</a> y en el <a href="questions/index.html?unit=9">cuestionario de la unidad</a>.</p>
 
 <div style="page-break-after: always;"></div>
 </div>
@@ -1861,13 +1851,13 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 </div>
 <div class="footnotes">
 <hr>
-<ol start="2">
-<li id="fn2"><p>La statdrolona no es ninguna hormona, aquí se ha adaptado la información de hormonas reales.<a href="pruebas-de-hip%C3%B3tesis.html#fnref2" class="footnote-back">↩︎</a></p></li>
+<ol start="1">
+<li id="fn1"><p>La statdrolona no es ninguna hormona, aquí se ha adaptado la información de hormonas reales.<a href="pruebas-de-hip%C3%B3tesis.html#fnref1" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
   <div class="chapter-nav">
 <div class="prev"><a href="estimaci%C3%B3n-por-int%C3%A9rvalos.html"><span class="header-section-number">8</span> Estimación por intérvalos</a></div>
-<div class="next"><a href="construcci%C3%B3n-de-contrastes-de-hip%C3%B3tesis.html"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></div>
+<div class="next"><a href="construcción-de-contrastes-de-hipótesis.html"><span class="header-section-number">10</span> Construcción de contrastes de hipótesis</a></div>
 </div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
     <nav id="toc" data-toggle="toc" aria-label="En esta página"><h2>En esta página</h2>
 <ul class="nav navbar-nav">
@@ -1885,7 +1875,7 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 <li>
 <a class="nav-link" href="#las-hip%C3%B3tesis-del-contraste-de-hip%C3%B3tesis"><span class="header-section-number">9.2</span> Las hipótesis del contraste de hipótesis</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#caso-1-hip%C3%B3tesis-para-dirimir-la-controversia-sobre-el-n%C3%BAmero-de-hembras"><span class="header-section-number">9.2.1</span> Caso 1: Hipótesis para dirimir la controversia sobre el número de hembras</a></li>
-<li><a class="nav-link" href="#caso-2-hip%C3%B3tesis-a-contrastar-en-el-problema-de-la-tasa-de-statdrolona"><span class="header-section-number">9.2.2</span> Caso 2: Hipótesis a contrastar en el problema de la tasa de statdrolona</a></li>
+<li><a class="nav-link" href="#caso-2-hip%C3%B3tesis-a-contrastar-en-el-problema-de-la-concentraci%C3%B3n-de-statdrolona"><span class="header-section-number">9.2.2</span> Caso 2: Hipótesis a contrastar en el problema de la concentración de statdrolona</a></li>
 </ul>
 </li>
 <li>
@@ -1896,12 +1886,12 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 </li>
 <li>
 <a class="nav-link" href="#no-todo-es-igualmente-probable"><span class="header-section-number">9.4</span> No todo es igualmente probable…</a><ul class="nav navbar-nav">
-<li><a class="nav-link" href="#caso-1-una-regi%C3%B3n-con-n%C3%BAmero-de-hembras-con-baja-probabilidad-bajo-mathrmh_0"><span class="header-section-number">9.4.1</span> Caso 1: Una región con número de hembras con baja probabilidad bajo \(\mathrm{H}_{0}\)</a></li>
-<li><a class="nav-link" href="#caso-2-medias-de-las-tasas-de-statdrolona-improbables-si-se-cumple-mathrmh_0"><span class="header-section-number">9.4.2</span> Caso 2: Medias de las tasas de statdrolona improbables si se cumple \(\mathrm{H}_{0}\)</a></li>
+<li><a class="nav-link" href="#u9-cola-binomial"><span class="header-section-number">9.4.1</span> Caso 1: Una región con número de hembras con baja probabilidad bajo \(H_0\)</a></li>
+<li><a class="nav-link" href="#u9-cola-normal"><span class="header-section-number">9.4.2</span> Caso 2: Medias improbables bajo \(H_0\)</a></li>
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#el-papel-privilegiado-de-la-hip%C3%B3tesis-nula-criterio-de-decisi%C3%B3n"><span class="header-section-number">9.5</span> El papel privilegiado de la hipótesis nula: criterio de decisión</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#caso-1-n.%C2%BA-de-nidos-propuestos-ad-hoc-como-inicio-de-regi%C3%B3n-cr%C3%ADtica.-regla-de-decisi%C3%B3n-resultante"><span class="header-section-number">9.5.1</span> Caso 1: N.º de nidos propuestos ad hoc como inicio de región crítica. Regla de decisión resultante</a></li></ul>
+<a class="nav-link" href="#el-papel-privilegiado-de-la-hip%C3%B3tesis-nula-criterio-de-decisi%C3%B3n"><span class="header-section-number">9.5</span> El papel privilegiado de la hipótesis nula: criterio de decisión</a><ul class="nav navbar-nav"><li><a class="nav-link" href="#u9-regla-binomial"><span class="header-section-number">9.5.1</span> Caso 1: Regla de decisión basada en el recuento</a></li></ul>
 </li>
 <li>
 <a class="nav-link" href="#hip%C3%B3tesis-nula-y-nivel-de-significaci%C3%B3n"><span class="header-section-number">9.6</span> Hipótesis nula y nivel de significación</a><ul class="nav navbar-nav">
@@ -1913,7 +1903,7 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 <li>
 <a class="nav-link" href="#regi%C3%B3n-cr%C3%ADtica-y-formalizaci%C3%B3n-del-contraste"><span class="header-section-number">9.7</span> Región crítica y formalización del contraste</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#caso-1-resumen-de-conceptos-asociados-al-contraste.-regi%C3%B3n-cr%C3%ADtica"><span class="header-section-number">9.7.1</span> Caso 1: Resumen de conceptos asociados al contraste. Región crítica</a></li>
-<li><a class="nav-link" href="#caso-2-tabla-resumen-de-la-regi%C3%B3n-cr%C3%ADtica-el-estad%C3%ADstico-de-test-y-del-criterio-de-decisi%C3%B3n"><span class="header-section-number">9.7.2</span> Caso 2: Tabla resumen de la región crítica, el estadístico de test y del criterio de decisión</a></li>
+<li><a class="nav-link" href="#caso-2-tabla-resumen-de-la-regi%C3%B3n-cr%C3%ADtica-el-estad%C3%ADstico-de-contraste-y-del-criterio-de-decisi%C3%B3n"><span class="header-section-number">9.7.2</span> Caso 2: Tabla resumen de la región crítica, el estadístico de contraste y del criterio de decisión</a></li>
 <li><a class="nav-link" href="#regi%C3%B3n-cr%C3%ADtica-frente-a-estad%C3%ADstico-de-test"><span class="header-section-number">9.7.3</span> Región crítica frente a Estadístico de Test</a></li>
 </ul>
 </li>
@@ -1930,7 +1920,7 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 </ul>
 </li>
 <li>
-<a class="nav-link" href="#potencia-y-test-m%C3%A1s-potente"><span class="header-section-number">9.10</span> Potencia y test más potente</a><ul class="nav navbar-nav">
+<a class="nav-link" href="#potencia-y-contraste-m%C3%A1s-potente"><span class="header-section-number">9.10</span> Potencia y contraste más potente</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#caso-1-potencia-en-hip%C3%B3tesis-simple-vs-simple"><span class="header-section-number">9.10.1</span> Caso 1: Potencia en hipótesis simple vs simple</a></li>
 <li><a class="nav-link" href="#caso-2-potencia-en-hip%C3%B3tesis-simple-vs-simple"><span class="header-section-number">9.10.2</span> Caso 2: Potencia en hipótesis simple vs simple</a></li>
 </ul>
@@ -1953,7 +1943,7 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 <li><a class="nav-link" href="#caso-2-funci%C3%B3n-de-potencia"><span class="header-section-number">9.13.2</span> Caso 2: Función de potencia</a></li>
 </ul>
 </li>
-<li><a class="nav-link" href="#tests-%C3%B3ptimos"><span class="header-section-number">9.14</span> Tests óptimos</a></li>
+<li><a class="nav-link" href="#contrastes-%C3%B3ptimos"><span class="header-section-number">9.14</span> Contrastes óptimos</a></li>
 <li>
 <a class="nav-link" href="#pruebas-bilaterales-y-pruebas-unilaterales"><span class="header-section-number">9.15</span> Pruebas bilaterales y pruebas unilaterales</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#caso-1-prueba-unilateral"><span class="header-section-number">9.15.1</span> Caso 1: Prueba unilateral</a></li>
@@ -1962,7 +1952,7 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 </li>
 <li><a class="nav-link" href="#elecci%C3%B3n-del-nivel-de-significaci%C3%B3n"><span class="header-section-number">9.16</span> Elección del nivel de significación</a></li>
 <li>
-<a class="nav-link" href="#el-p-valor"><span class="header-section-number">9.17</span> El p-valor</a><ul class="nav navbar-nav">
+<a class="nav-link" href="#u9-pvalor"><span class="header-section-number">9.17</span> El p-valor</a><ul class="nav navbar-nav">
 <li><a class="nav-link" href="#caso-1-c%C3%A1lculo-del-p-valor-prueba-unilateral"><span class="header-section-number">9.17.1</span> Caso 1: Cálculo del p-valor (prueba unilateral)</a></li>
 <li><a class="nav-link" href="#caso-2-c%C3%A1lculo-del-p-valor-prueba-unilateral"><span class="header-section-number">9.17.2</span> Caso 2: Cálculo del p-valor (prueba unilateral)</a></li>
 <li><a class="nav-link" href="#caso-2-c%C3%A1lculo-del-p-valor-prueba-bilateral"><span class="header-section-number">9.17.3</span> Caso 2: Cálculo del p-valor (prueba bilateral)</a></li>
@@ -1990,7 +1980,7 @@ Supongamos que la población tuviera una desviación estándar de <span class="m
 </div>
 </div>
 <footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
-<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-10-19.</p></div>
+<div class="col-12 col-md-6 mt-3"><p>"<strong>Fundamentos de Inferencia Estadistica</strong>" was written by Alex Sanchez Pla y Santiago Pérez Hoyos. It was last built on 2026-12-13.</p></div>
 <div class="col-12 col-md-6 mt-3"><p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p></div>
 </div></div></footer><script>(function(){var script=document.createElement("script");script.type="text/javascript";var src="true";if(src===""||src==="true")src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";if(location.protocol!=="file:")if(/^https?:/.test(src))src=src.replace(/^https?:/,'');script.src=src;document.getElementsByTagName("head")[0].appendChild(script);})();</script><script type="text/x-mathjax-config">const popovers=document.querySelectorAll('a.footnote-ref[data-toggle="popover"]');for(let popover of popovers){const div=document.createElement('div');div.setAttribute('style','position:absolute;top:0,left:0;width:0,height:0,overflow:hidden;visibility:hidden;');div.innerHTML=popover.getAttribute('data-content');var has_math=div.querySelector("span.math");if(has_math){document.body.appendChild(div);MathJax.Hub.Queue(["Typeset",MathJax.Hub,div]);MathJax.Hub.Queue(function(){popover.setAttribute('data-content',div.innerHTML);document.body.removeChild(div)})}}</script>
 </body>

@@ -1,24 +1,26 @@
-# Contrastes de Hipótesis {#ex-contrastes}
+# Contrastes de hipótesis {#ex-contrastes}
+
+En los tres primeros problemas, modelamos los resultados como ensayos Bernoulli independientes con una misma probabilidad de éxito. Usamos $\beta(p)$ para la potencia y $1-\beta(p)$ para la probabilidad de error de tipo II.
 
 ## Ejercicio 1. 
 <!-- W-M-10.2 -->
 
-Un investigador ha preparado un nivel de dosis de droga que según él, inducirá el sueño en $80 \%$ de las personas que sufren de insomnio. Después de examinar la dosis, pensamos que lo dicho por él respecto a la efectividad de la dosis es exagerado. En un intento por refutar su dicho, administramos la dosis prescrita a 20 personas que padecen de insomnio y observamos $Y$, el número de individuos a quienes la dosis induce el sueño. Deseamos probar la hipótesis $H_{0}: p=.8$ contra la alternativa, $H_{a}: p<.8$. Suponga que se usa la región de rechazo $\{y \leq 12\}$.
+Un investigador ha preparado un nivel de dosis de droga que según él, inducirá el sueño en $80 \%$ de las personas que sufren de insomnio. Después de examinar la dosis, pensamos que lo dicho por él respecto a la efectividad de la dosis es exagerado. En un intento por refutar su dicho, administramos la dosis prescrita a 20 personas que padecen de insomnio y observamos $Y$, el número de individuos a quienes la dosis induce el sueño. Deseamos probar la hipótesis $H_{0}: p=.8$ contra la alternativa, $H_{1}: p<.8$. Suponga que se usa la región de rechazo $\{y \leq 12\}$.
 
-a. De acuerdo con la información de este problema, ¿qué es un error tipo I?
+a. De acuerdo con la información de este problema, ¿qué es un error de tipo I?
 b. Encuentre $\alpha$.
-c. Con base en la información de este problema, ¿qué es un error tipo II?
-d. Encuentre $\beta$ cuando $p=.6$.
-e. Encuentre $\beta$ cuando $p=.4$.
+c. Con base en la información de este problema, ¿qué es un error de tipo II?
+d. Encuentre $1-\beta(p)$ cuando $p=.6$.
+e. Encuentre $1-\beta(p)$ cuando $p=.4$.
 
 
-### SOLUCIÓN
+### Solución
 
-### a. ¿Qué es un error tipo I?
+#### a. ¿Qué es un error tipo I?
 
 Un **error tipo I** ocurre cuando rechazamos la hipótesis nula $H_0$ cuando esta es verdadera. En este caso, sería concluir que la proporción de individuos para los que la dosis induce el sueño es menor al 80% ($p<0.8$), cuando en realidad $p=0.8$.
 
-### b. Encuentre $\alpha$
+#### b. Encuentre $\alpha$
 
 La probabilidad de cometer un error tipo I es $\alpha$. En este caso, $\alpha = P(Y \leq 12 \mid p = 0.8)$, donde $Y$ sigue una distribución binomial con parámetros $n = 20$ y $p = 0.8$.
 
@@ -28,10 +30,10 @@ Calculamos $\alpha$:
 # Parámetros
 n <- 20
 p0 <- 0.8
-c <- 12
+critical <- 12
 
 # Cálculo de alpha
-alpha <- pbinom(c, size = n, prob = p0)
+alpha <- pbinom(critical, size = n, prob = p0)
 alpha
 ```
 
@@ -39,28 +41,28 @@ alpha
 
 $\alpha = P(Y \leq 12 \mid p = 0.8) \approx \texttt{`r alpha`}$ 
 
-### c. ¿Qué es un error tipo II?
+#### c. ¿Qué es un error tipo II?
 
-Un **error tipo II** ocurre cuando no rechazamos la hipótesis nula $H_0$ cuando esta es falsa. En este caso, sería no rechazar que $p = 0.8$ cuando en realidad $p < 0.8$.
+Un **error tipo II** ocurre cuando no rechazamos la hipótesis nula $H_0$ cuando esta es falsa. En este caso, sería no rechazar $H_0$ cuando en realidad $p < 0.8$.
 
-### d. Encuentre $\beta$ cuando $p = 0.6$
+#### d. Encuentre $1-\beta(p)$ cuando $p = 0.6$
 
-La probabilidad de cometer un error tipo II es $\beta = P(Y > 12 \mid p = 0.6)$. Como $Y$ sigue una distribución binomial con $n = 20$ y $p = 0.6$, calculamos:
+La probabilidad de cometer un error tipo II es $1-\beta(p) = P(Y > 12 \mid p = 0.6)$. Como $Y$ sigue una distribución binomial con $n = 20$ y $p = 0.6$, calculamos:
 
 ```{r}
 # Parámetros para p = 0.6
 p1 <- 0.6
 
 # Cálculo de beta para p = 0.6
-beta_06 <- 1 - pbinom(c, size = n, prob = p1)
+beta_06 <- pbinom(critical, size = n, prob = p1, lower.tail = FALSE)
 beta_06
 ```
 
 **Resultado:**
 
-$\beta = P(Y > 12 \mid p = 0.6) \approx \texttt{`r beta_06`}$
+$1-\beta(p) = P(Y > 12 \mid p = 0.6) \approx \texttt{`r beta_06`}$
 
-### e. Encuentre $\beta$ cuando $p = 0.4$
+#### e. Encuentre $1-\beta(p)$ cuando $p = 0.4$
 
 Repetimos el cálculo para $p = 0.4$:
 
@@ -69,34 +71,37 @@ Repetimos el cálculo para $p = 0.4$:
 p2 <- 0.4
 
 # Cálculo de beta para p = 0.4
-beta_04 <- 1 - pbinom(c, size = n, prob = p2)
+beta_04 <- pbinom(critical, size = n, prob = p2, lower.tail = FALSE)
 beta_04
 ```
 
 **Resultado:**
-$$\beta = P(Y > 12 \mid p = 0.4) \approx \texttt{`r beta_04`}$$
+$$1-\beta(p) = P(Y > 12 \mid p = 0.4) \approx \texttt{`r beta_04`}$$
 
 
 ## Ejercicio 2
 <!-- W-M-10.3 -->
 
-Continuando con el ejercicio 1
+Con $Y\sim\mathrm{Bin}(20,p)$ y las hipótesis del ejercicio 1, buscamos el mayor valor crítico $c$ que respete el nivel nominal de $0.01$.
 
-a. Defina la región de rechazo de la forma $\{y \leq c\}$ de modo que $\alpha \approx .01$.
-b. Para la región de rechazo del inciso a, encuentre $\beta$ cuando $p=.6$.
-c. Para la región de rechazo del inciso a, encuentre $\beta$ cuando $p=.4$.
+a. Defina la región de rechazo de la forma $\{y \leq c\}$ de modo que $\alpha=0.01$.
+b. Para la región de rechazo del inciso a, encuentre $1-\beta(p)$ cuando $p=.6$.
+c. Para la región de rechazo del inciso a, encuentre $1-\beta(p)$ cuando $p=.4$.
 
 
 
-### SOLUCIÓN
+### Solución
 
-### a. Defina la región de rechazo de la forma $\{y \leq c\}$ de modo que $\alpha \approx 0.01$
+#### a. Defina la región de rechazo de la forma $\{y \leq c\}$ de modo que $\alpha=0.01$
 
-Queremos encontrar el valor crítico $c$ tal que $\alpha = P(Y \leq c \mid p = 0.8) \approx 0.01$. Para esto, usamos una búsqueda iterativa:
+Buscamos el mayor $c$ tal que $P_{0.8}(Y\le c)\le 0.01$. El cuantil que devuelve R es el primer valor con probabilidad acumulada al menos $0.01$. Comprobamos si es admisible o si debemos bajar un entero.
 
 ```{r}
-# Buscar el valor crítico c para alpha ≈ 0.01
+# Buscar el mayor valor crítico que controla el tamaño
 c_new <- qbinom(0.01, size = n, prob = p0)
+if (pbinom(c_new, size = n, prob = p0) > 0.01) {
+  c_new <- c_new - 1
+}
 c_new
 alpha_new <- pbinom(c_new, size = n, prob = p0)
 alpha_new
@@ -105,46 +110,46 @@ alpha_new
 **Resultado:**
 
 El valor crítico es $c = \texttt{`r c_new`}$, con:
-$$\alpha = P(Y \leq 10 \mid p = 0.8) \approx \texttt{`r alpha_new`}$$
+$$\alpha = P(Y \leq 11 \mid p = 0.8) \approx \texttt{`r alpha_new`}$$
 
-### b. Para la región de rechazo del inciso a, encuentre $\beta$ cuando $p = 0.6$
+#### b. Para la región de rechazo del inciso a, encuentre $1-\beta(p)$ cuando $p = 0.6$
 
-Calculamos $\beta = P(Y > 10 \mid p = 0.6)$:
+Calculamos $1-\beta(p) = P(Y > 11 \mid p = 0.6)$:
 
 ```{r}
-# Cálculo de beta para p = 0.6 con c = 10
-beta_06_new <- 1 - pbinom(c_new, size = n, prob = p1)
+# Cálculo de beta para p = 0.6 con c = 11
+beta_06_new <- pbinom(c_new, size = n, prob = p1, lower.tail = FALSE)
 beta_06_new
 ```
 
 **Resultado:**
-$$\beta = P(Y > 10 \mid p = 0.6) \approx \texttt{`r beta_06_new`}$$
+$$1-\beta(p) = P(Y > 11 \mid p = 0.6) \approx \texttt{`r beta_06_new`}$$
 
-### c. Para la región de rechazo del inciso a, encuentre $\beta$ cuando $p = 0.4$
+#### c. Para la región de rechazo del inciso a, encuentre $1-\beta(p)$ cuando $p = 0.4$
 
 Repetimos el cálculo para $p = 0.4$:
 
 ```{r}
-# Cálculo de beta para p = 0.4 con c = 10
-beta_04_new <- 1 - pbinom(c_new, size = n, prob = p2)
+# Cálculo de beta para p = 0.4 con c = 11
+beta_04_new <- pbinom(c_new, size = n, prob = p2, lower.tail = FALSE)
 beta_04_new
 ```
 
 **Resultado:**
-$$\beta = P(Y > 10 \mid p = 0.4) \approx \texttt{`r beta_04_new`}$$
+$$1-\beta(p) = P(Y > 11 \mid p = 0.4) \approx \texttt{`r beta_04_new`}$$
 
 ## Ejercicio 3. 
 <!-- W-M-10.6 -->
 
-Nos interesa probar si una moneda está o no balanceada, con base en el número de caras $Y$ en 36 tiros de la moneda. ( $H_{0}: p=.5$ contra $H_{a}: p \neq .5$ ). Si usamos la región de rechazo $|y-18| \geq 4$, ¿cuál es
+Nos interesa probar si una moneda está o no balanceada, con base en el número de caras $Y$ en 36 tiros de la moneda. ( $H_{0}: p=.5$ contra $H_{1}: p \neq .5$ ). Si usamos la región de rechazo $|y-18| \geq 4$, ¿cuál es
 
 a. el valor de $\alpha$ ?
-b. el valor de $\beta$ si $p=.7$ ?
+b. el valor de $1-\beta(p)$ si $p=.7$ ?
 
 
-### SOLUCIÓN
+### Solución
 
-### a. Valor de $\alpha$
+#### a. Valor de $\alpha$
 
 La probabilidad de cometer un error tipo I, $\alpha$, se calcula como:
 
@@ -171,66 +176,66 @@ alpha
 Por lo tanto,
 $$\alpha = P(|Y - 18| \geq 4 \mid p = 0.5) \approx \texttt{`r alpha`}$$
 
-### b. Valor de $\beta$ si $p = 0.7$
+#### b. Valor de $1-\beta(p)$ si $p = 0.7$
 
-La probabilidad de cometer un error tipo II, $\beta$, se calcula como:
+La probabilidad de cometer un error tipo II, $1-\beta(p)$, se calcula como:
 
-$$\beta = P(|Y - 18| < 4 \mid p = 0.7)$$
+$$1-\beta(p) = P(|Y - 18| < 4 \mid p = 0.7)$$
 
 Esto equivale a:
 
-$$\beta = P(15 \leq Y \leq 21 \mid p = 0.7)$$
+$$1-\beta(p) = P(15 \leq Y \leq 21 \mid p = 0.7)$$
 
-Calculamos $\beta$ con R:
+Calculamos $1-\beta(p)$ con R:
 
 ```{r}
 # Parámetros para p = 0.7
 p1 <- 0.7
-beta <- pbinom(c_upper - 1, size = n, prob = p1) - pbinom(c_lower - 1, size = n, prob = p1)
+beta <- pbinom(c_upper - 1, size = n, prob = p1) - pbinom(c_lower, size = n, prob = p1)
 beta
 ```
 
 Por lo tanto,
-$$\beta = P(|Y - 18| < 4 \mid p = 0.7) \approx \texttt{`r beta`}$$
+$$1-\beta(p) = P(|Y - 18| < 4 \mid p = 0.7) \approx \texttt{`r beta`}$$
 
 
 ## Ejercicio 4. 
 <!-- W-M-10.7 -->
 
-Verdadero o falso Consulte el Ejercicio 3
+Indica si cada afirmación es verdadera o falsa. Usa la regla del ejercicio 3.
 
 a. El nivel de la prueba calculado en el Ejercicio 3(a) es la probabilidad de que $H_{0}$ sea verdadera.
-b. El valor de $\beta$ calculado en el Ejercicio 3(b) es la probabilidad de que $H_{a}$ sea verdadera.
-c. En el Ejercicio 3(b), $\beta$ se calculó suponiendo que la hipótesis nula era falsa.
-d. Si $\beta$ se calculó cuando $p=0.55$, el valor sería más grande que el valor de $\beta$ obtenido en el Ejercicio 3(b).
-e. La probabilidad de que la prueba equivocadamente rechace $H_{0}$ es $\beta$.
+b. El valor de $1-\beta(p)$ calculado en el Ejercicio 3(b) es la probabilidad de que $H_{1}$ sea verdadera.
+c. En el Ejercicio 3(b), $1-\beta(p)$ se calculó suponiendo que la hipótesis nula era falsa.
+d. Si $1-\beta(p)$ se calculó cuando $p=0.55$, el valor sería más grande que el valor de $1-\beta(p)$ obtenido en el Ejercicio 3(b).
+e. La probabilidad de que la prueba equivocadamente rechace $H_{0}$ es $1-\beta(p)$.
 f. Suponga que la región de rechazo (RR) se cambió a $|y-18| \geq 2$.
 
     1. Esta RR llevaría a rechazar la hipótesis nula con más frecuencia que la RR empleada en el Ejercicio 3
     2. Si $\alpha$ se calculó usando esta nueva RR, el valor sería más grande que el valor obtenido en el Ejercicio 3(a)
-    3. Si $\beta$ se calculó cuando $p=.7$ y usando esta nueva RR , el valor sería más grande que el valor obtenido en el Ejercicio 3(b).
+    3. Si $1-\beta(p)$ se calculó cuando $p=.7$ y usando esta nueva RR , el valor sería más grande que el valor obtenido en el Ejercicio 3(b).
 
-### SOLUCIÓN
+### Solución
 
 #### a. Verdadero o falso: El nivel de la prueba calculado en el Ejercicio 3(a) es la probabilidad de que $H_0$ sea verdadera.
 
 **Falso.** El nivel de la prueba $\alpha$ es la probabilidad de rechazar $H_0$ cuando esta es verdadera, no la probabilidad de que $H_0$ sea verdadera.
 
-#### b. Verdadero o falso: El valor de $\beta$ calculado en el Ejercicio 3(b) es la probabilidad de que $H_a$ sea verdadera.
+#### b. Verdadero o falso: El valor de $1-\beta(p)$ calculado en el Ejercicio 3(b) es la probabilidad de que $H_1$ sea verdadera.
 
-**Falso.** El valor de $\beta$ es la probabilidad de no rechazar $H_0$ cuando esta es falsa. No está relacionado con la probabilidad de que $H_a$ sea verdadera.
+**Falso.** Aquí $1-\beta(p)$ es la probabilidad de no rechazar $H_0$ cuando $p=0.7$.
 
-#### c. Verdadero o falso: En el Ejercicio 3(b), $\beta$ se calculó suponiendo que la hipótesis nula era falsa.
+#### c. Verdadero o falso: En el Ejercicio 3(b), $1-\beta(p)$ se calculó suponiendo que la hipótesis nula era falsa.
 
-**Verdadero.** Por definición, $\beta$ se calcula bajo la suposición de que $H_0$ es falsa.
+**Verdadero.** Por definición, $1-\beta(p)$ se calcula bajo la suposición de que rige el valor de $p$ de la alternativa.
 
-#### d. Verdadero o falso: Si $\beta$ se calculó cuando $p=0.55$, el valor sería más grande que el valor de $\beta$ obtenido en el Ejercicio 3(b).
+#### d. Verdadero o falso: Si $1-\beta(p)$ se calculó cuando $p=0.55$, el valor sería más grande que el valor de $1-\beta(p)$ obtenido en el Ejercicio 3(b).
 
-**Verdadero.** Cuando $p$ está más cerca de $0.5$, la probabilidad de observar valores dentro de la región de aceptación es mayor, lo que incrementa $\beta$.
+**Verdadero.** Al evaluar $P_p(15\le Y\le21)$, encontramos un valor mayor para $p=0.55$ que para $p=0.7$. Esto incrementa $1-\beta(p)$.
 
-#### e. Verdadero o falso: La probabilidad de que la prueba equivocadamente rechace $H_0$ es $\beta$.
+#### e. Verdadero o falso: La probabilidad de que la prueba equivocadamente rechace $H_0$ es $1-\beta(p)$.
 
-**Falso.** La probabilidad de equivocadamente rechazar $H_0$ es $\alpha$, no $\beta$.
+**Falso.** La probabilidad de rechazar por error bajo $p=0.5$ coincide con el tamaño de la regla.
 
 #### f. Suponga que la región de rechazo (RR) se cambió a $|y - 18| \geq 2$.
 
@@ -242,17 +247,160 @@ f. Suponga que la región de rechazo (RR) se cambió a $|y-18| \geq 2$.
 
     **Verdadero.** Como la nueva región de rechazo es más amplia, $\alpha$ será mayor.
 
-3. Si $\beta$ se calculó cuando $p=.7$ y usando esta nueva RR , el valor sería más grande que el valor obtenido en el Ejercicio 3(b).
+3. Si $1-\beta(p)$ se calculó cuando $p=.7$ y usando esta nueva RR , el valor sería más grande que el valor obtenido en el Ejercicio 3(b).
 
-**Falso.** Si $p = 0.7$, la nueva región de rechazo reducirá $\beta$, ya que más valores caerán fuera de la región de aceptación.
+**Falso.** Si $p = 0.7$, la nueva región de rechazo reducirá $1-\beta(p)$, ya que más valores caerán fuera de la región de no rechazo.
 
 
 ## Ejercicio 5. 
 <!-- W-M-10.8 -->
 
-Una prueba clínica en dos etapas está planeada para probar $H_{0}: p=.10$ contra $H_{a}: p>.10$, donde $p$ es la proporción de pacientes que responden a un tratamiento y que fueron tratados según el protocolo. En la primera etapa, 15 pacientes se acumularon y trataron. Si 4 o más de los que responden se observan entre los (primeros) 15 pacientes, $H_{0}$ es rechazada, el estudio se termina y no se acumulan más pacientes. De otro modo, otros 15 pacientes se acumularán y tratarán en la segunda etapa. Si un total de 6 o más de los que responden se observan entre los 30 pacientes acumulados en las dos etapas ( 15 en la primera etapa y 15 más en la segunda etapa), entonces $H_{0}$ es rechazada. Por ejemplo, si 5 de los que responden se encuentran entre los pacientes de la primera etapa, $H_{0}$ es rechazada y el estudio se termina. No obstante, si 2 de los que responden se encuentran entre los pacientes de la primera etapa, se acumulan 15 pacientes de la segunda etapa y se identifican otros 4 o más de los que responden (para un total de 6 o más entre $\operatorname{los} 30$ ), $H_{0}$ es rechazada y el estudio termina. ${ }^{1}$
+Una prueba clínica en dos etapas está planeada para probar $H_{0}: p=.10$ contra $H_{1}: p>.10$, donde $p$ es la proporción de pacientes que responden a un tratamiento y que fueron tratados según el protocolo. En la primera etapa, 15 pacientes se acumularon y trataron. Si 4 o más de los que responden se observan entre los (primeros) 15 pacientes, $H_{0}$ es rechazada, el estudio se termina y no se acumulan más pacientes. De otro modo, otros 15 pacientes se acumularán y tratarán en la segunda etapa. Si un total de 6 o más de los que responden se observan entre los 30 pacientes acumulados en las dos etapas ( 15 en la primera etapa y 15 más en la segunda etapa), entonces $H_{0}$ es rechazada. Por ejemplo, si 5 de los que responden se encuentran entre los pacientes de la primera etapa, $H_{0}$ es rechazada y el estudio se termina. No obstante, si 2 de los que responden se encuentran entre los pacientes de la primera etapa, se acumulan 15 pacientes de la segunda etapa y se identifican otros 4 o más de los que responden (para un total de 6 o más entre $\operatorname{los} 30$ ), $H_{0}$ es rechazada y el estudio termina. $
 
 a. Utilice la tabla binomial para hallar el valor numérico de $\alpha$ para este procedimiento de prueba.
 b. Utilice la tabla binomial para determinar la probabilidad de rechazar la hipótesis nula cuando use esta región de rechazo si $p=.30$.
-c. Para la región de rechazo definida líneas antes, encuentre $\beta$ si $p=.30$.
+c. Para la región de rechazo definida líneas antes, encuentre $1-\beta(p)$ si $p=.30$.
+
+
+
+### Solución
+
+Suponemos que las respuestas son independientes y que todos los pacientes tienen la misma probabilidad $p$ de responder. Sean $Y_1$ y $Y_2$ los recuentos en cohortes independientes de quince pacientes. El segundo recuento solo se observa si continuamos. Los sucesos de rechazo en las dos etapas son disjuntos, así que
+
+$$
+\beta(p)=P_p(Y_1\ge4)+\sum_{y=0}^3 P_p(Y_1=y)P_p(Y_2\ge6-y).
+$$
+
+```{r ex-u9-dos-etapas}
+power_two_stage <- function(p) {
+  y <- 0:3
+  pbinom(3, 15, p, lower.tail = FALSE) +
+    sum(dbinom(y, 15, p) * pbinom(5 - y, 15, p, lower.tail = FALSE))
+}
+size <- power_two_stage(0.10)
+power <- power_two_stage(0.30)
+round(c(tamano = size, potencia = power, error_II = 1 - power), 5)
+```
+
+Bajo $H_0$, el tamaño es $0.09886$. Bajo $p=0.30$, la potencia es $0.93209$ y la probabilidad de error de tipo II es $0.06791$.
+
+
+## Construcción de contrastes {#ex-u10-construccion}
+
+Intenta construir cada regla antes de leer la solución. Justifica qué valores llevan al rechazo y de dónde sale la distribución con la que calibras el contraste.
+
+### Ejercicio 10.1. Neyman–Pearson en un modelo binomial
+
+En ocho ensayos Bernoulli independientes queremos contrastar $H_0:p=0.5$ frente a $H_1:p=0.75$. Construye un contraste de máxima potencia de nivel $9/256$ y calcula su potencia. Si se observan siete éxitos, ¿qué decisión corresponde?
+
+:::::{.ejemplo}
+**Solución.** Sea $T$ el número de éxitos. La razón de verosimilitudes a favor de la alternativa es
+
+$$
+R(x)=\left(\frac{0.75}{0.5}\right)^{T(x)}
+      \left(\frac{0.25}{0.5}\right)^{8-T(x)}
+    =\frac{3^{T(x)}}{2^8}.
+$$
+
+Crece con $T$, así que buscamos una cola derecha. Bajo $H_0$, $P_{0.5}(T\ge7)=(8+1)/2^8=9/256$. La región crítica $C=\{7,8\}$ alcanza exactamente el nivel. El lema garantiza máxima potencia a ese nivel. Si observamos siete éxitos, rechazamos $H_0$.
+
+```{r ex-u10-np-bin}
+pbinom(6, size = 8, prob = 0.75, lower.tail = FALSE)
+```
+
+La potencia es aproximadamente $0.3671$. Si cambiamos el nivel nominal a 0.05, esta misma regla lo controla, pero su tamaño sigue siendo $9/256$. La garantía anterior corresponde al tamaño efectivo.
+:::::
+
+### Ejercicio 10.2. Razón de verosimilitudes en una muestra exponencial
+
+Para 25 tiempos independientes de una distribución exponencial de tasa $\lambda$, la suma observada es 15. Contrasta $H_0:\lambda=1$ frente a $H_1:\lambda\ne1$ mediante la razón de verosimilitudes generalizada. Construye el estadístico y decide al 5% usando la aproximación de Wilks.
+
+:::::{.ejemplo}
+**Solución.** Si $s=\sum_j x_j$, la log-verosimilitud es $\ell(\lambda;x)=n\log\lambda-\lambda s$. El máximo sin restricciones está en $\hat\lambda=n/s$. Bajo $H_0$, la tasa es fija. Para $r=\lambda_0/\hat\lambda$, la pérdida de log-verosimilitud multiplicada por dos es
+
+$$
+G^2=2\{\ell(\hat\lambda;x)-\ell(\lambda_0;x)\}
+   =2n(r-\log r-1).
+$$
+
+Aquí $\hat\lambda=25/15$ y $r=0.6$. Rechazamos para valores grandes de $G^2$. El parámetro nulo es interior y la restricción reduce de uno a cero los parámetros libres. La ley nula de referencia es aproximadamente $\chi^2_1$.
+
+```{r ex-u10-glr-exp}
+rate_ratio <- 15/25
+g_exp <- 2*25*(rate_ratio - log(rate_ratio) - 1)
+c(G2 = g_exp, p_valor = pchisq(g_exp, df = 1, lower.tail = FALSE))
+```
+
+Resulta $G^2\approx5.541$ y $p_{\mathrm v}\approx0.0186$. Rechazamos $H_0$ al 5% con el calibrado asintótico.
+:::::
+
+### Ejercicio 10.3. Razón de verosimilitudes en dos muestras Poisson
+
+Dos grupos independientes contienen 10 y 15 observaciones. En cada grupo los recuentos se modelan como Poisson con una tasa propia. Las sumas observadas son 30 y 30. Construye un contraste de razón de verosimilitudes generalizada para la igualdad de tasas y decide al 5% mediante la ley límite.
+
+:::::{.ejemplo}
+**Solución.** Denotamos las tasas por $(\lambda_A,\lambda_B)$. Para tamaños $(n_A,n_B)$ y sumas $(s_A,s_B)$, la log-verosimilitud, salvo una constante que se cancela, es
+
+$$
+\ell(\lambda_A,\lambda_B;x)
+=s_A\log\lambda_A-n_A\lambda_A+s_B\log\lambda_B-n_B\lambda_B.
+$$
+
+En el modelo completo, las estimaciones son $s_A/n_A=3$ y $s_B/n_B=2$. Bajo $H_0:\lambda_A=\lambda_B$, maximizamos en la tasa común $\hat\lambda_0=(s_A+s_B)/(n_A+n_B)=2.4$. Los términos lineales se cancelan al tomar la diferencia entre ambos máximos. Así,
+
+$$
+G^2=2\sum_{j\in\{A,B\}} s_j\log\frac{s_j}{n_j\hat\lambda_0}.
+$$
+
+Si una suma observada es cero, su término se evalúa por continuidad. El tamaño de cada grupo determina la frecuencia esperada bajo la tasa común. Para tasas verdaderas positivas y ambos tamaños grandes, el modelo pierde un parámetro libre bajo $H_0$ y el calibrado de Wilks usa $\chi^2_1$.
+
+```{r ex-u10-glr-two}
+sizes <- c(10, 15)
+sums <- c(30, 30)
+common_rate <- sum(sums)/sum(sizes)
+g_two <- 2*sum(sums*log(sums/(sizes*common_rate)))
+c(G2 = g_two, p_valor = pchisq(g_two, df = 1, lower.tail = FALSE))
+```
+
+Resulta $G^2\approx2.449$ y $p_{\mathrm v}\approx0.118$. Al 5%, no rechazamos la igualdad de tasas.
+:::::
+
+### Ejercicio 10.4. Enumeración de cambios de signo en una muestra
+
+Tres observaciones independientes aportan desviaciones $(1,2,4)$ respecto a un valor de referencia. Bajo $H_0$ las desviaciones tienen una distribución continua simétrica alrededor de cero. Usa $T=|\sum_i X_i|$ como medida de discrepancia para construir un contraste bilateral por enumeración completa. Calcula el p-valor.
+
+:::::{.ejemplo}
+**Solución.** Bajo la nula, condicionamos en los valores absolutos $(1,2,4)$. Los signos son independientes y equiprobables. Las ocho combinaciones son igualmente probables y generan las sumas $-7,-5,-3,-1,1,3,5,7$. La suma observada es 7 y su valor absoluto es 7.
+
+```{r ex-u10-perm-one}
+signs <- expand.grid(rep(list(c(-1, 1)), 3))
+signed_sums <- drop(as.matrix(signs) %*% c(1, 2, 4))
+mean(abs(signed_sums) >= 7)
+```
+
+Dos combinaciones son tan extremas como la observada, con suma $7$ o $-7$. El p-valor bilateral es $2/8=0.25$. La simetría bajo $H_0$ justifica los cambios de signo. Cambiar únicamente el orden de las tres observaciones deja la suma inalterada.
+:::::
+
+### Ejercicio 10.5. Enumeración de etiquetas en dos muestras
+
+El grupo A da $(1,3)$ y el B da $(4,6,8)$. Las observaciones son independientes y bajo $H_0$ ambos grupos provienen de la misma distribución. Usa $T=\bar X_B-\bar X_A$ para contrastar si B tiende a dar valores mayores. Enumera las asignaciones de etiquetas y decide al 10%.
+
+:::::{.ejemplo}
+**Solución.** Mantenemos fijos los tamaños 2 y 3. Bajo $H_0$, cada elección de dos de los cinco valores para A tiene la misma probabilidad. El valor observado es $6-2=4$. Si la pareja asignada a A suma $s$, la suma de B es $22-s$ y
+
+$$
+T=\frac{22-s}{3}-\frac{s}{2}=\frac{44-5s}{6}.
+$$
+
+Las diez sumas posibles para A, contando las repeticiones, son $4,5,7,9,7,9,11,10,12,14$. Para obtener $T\ge4$ hace falta $s\le4$. Solo la asignación observada cumple esta condición.
+
+```{r ex-u10-perm-two}
+pooled <- c(1, 3, 4, 6, 8)
+pairs_A <- combn(seq_along(pooled), 2)
+permuted <- apply(pairs_A, 2, function(i) mean(pooled[-i]) - mean(pooled[i]))
+mean(permuted >= 4)
+```
+
+El p-valor de cola derecha es $1/10=0.10$. Con la regla $p_{\mathrm v}\le\alpha$, rechazamos al 10%. Esa probabilidad discreta también muestra la resolución limitada de una enumeración con pocas asignaciones.
+:::::
 
